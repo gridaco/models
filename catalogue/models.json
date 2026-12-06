@@ -24671,9 +24671,29 @@
               ]
             }
           ]
+        },
+        "giky": {
+          "provider": "giky",
+          "id": "wan-3-0",
+          "input": "text-or-image",
+          "source_url": "https://gikyapi.com/api/catalog",
+          "url": "https://gikyapi.com/docs/",
+          "pricing": {
+            "type": "per_second",
+            "usd_per_second": {
+              "480p": 0.06,
+              "720p": 0.12,
+              "1080p": 0.24
+            },
+            "source_url": "https://gikyapi.com/api/catalog"
+          }
         }
       },
       "provider_coverage": {
+        "giky": {
+          "disposition": "listed",
+          "source_url": "https://gikyapi.com/api/catalog"
+        },
         "openrouter": {
           "disposition": "listed",
           "source_url": "https://openrouter.ai/api/v1/videos/models"

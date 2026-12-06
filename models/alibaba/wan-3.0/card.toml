@@ -88,6 +88,7 @@ url = "https://www.alibabacloud.com/help/en/model-studio/wan3-0-video"
 pricing = { "type" = "per_second", "region" = "Singapore", "deployment_scope" = "International", "usd_per_second" = { "480p" = 0.05, "720p" = 0.1, "1080p" = 0.2 }, "source_url" = "https://www.alibabacloud.com/help/en/model-studio/wan3-0-video" }
 
 [provider_coverage]
+giky = { "disposition" = "listed", "source_url" = "https://gikyapi.com/api/catalog" }
 openrouter = { "disposition" = "listed", "source_url" = "https://openrouter.ai/api/v1/videos/models" }
 vercel = { "disposition" = "listed", "source_url" = "https://vercel.com/ai-gateway/models/wan-v3.0-video" }
 fal = { "disposition" = "listed", "source_url" = "https://fal.ai/models/alibaba/wan-3.0/image-to-video" }
@@ -225,3 +226,11 @@ maintenance = "manual"
 description = "Calculated from the native Singapore International 720p schedule: five generated video seconds multiplied by USD 0.10 per second."
 reviewed_on = "2026-11-13"
 source_urls = ["https://www.alibabacloud.com/help/en/model-studio/wan3-0-video"]
+
+[providers.giky]
+provider = "giky"
+id = "wan-3-0"
+input = "text-or-image"
+source_url = "https://gikyapi.com/api/catalog"
+url = "https://gikyapi.com/docs/"
+pricing = { "type" = "per_second", "usd_per_second" = { "480p" = 0.06, "720p" = 0.12, "1080p" = 0.24 }, "source_url" = "https://gikyapi.com/api/catalog" }
