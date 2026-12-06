@@ -24681,9 +24681,9 @@
           "pricing": {
             "type": "per_second",
             "usd_per_second": {
-              "480p": 0.06,
-              "720p": 0.12,
-              "1080p": 0.24
+              "480p": 0.071429,
+              "720p": 0.142858,
+              "1080p": 0.285715
             },
             "source_url": "https://gikyapi.com/api/catalog"
           }

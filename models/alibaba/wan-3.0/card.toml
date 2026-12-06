@@ -233,4 +233,4 @@ id = "wan-3-0"
 input = "text-or-image"
 source_url = "https://gikyapi.com/api/catalog"
 url = "https://gikyapi.com/docs/"
-pricing = { "type" = "per_second", "usd_per_second" = { "480p" = 0.06, "720p" = 0.12, "1080p" = 0.24 }, "source_url" = "https://gikyapi.com/api/catalog" }
+pricing = { "type" = "per_second", "usd_per_second" = { "480p" = 0.071429, "720p" = 0.142858, "1080p" = 0.285715 }, "source_url" = "https://gikyapi.com/api/catalog" }
