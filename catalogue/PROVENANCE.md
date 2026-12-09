@@ -1307,6 +1307,40 @@ limits, which remain provider-specific. None of the four new cards claims Grida
 availability before the public service offers them. No paid inference was used
 to establish these facts.
 
+## Gemini Nano Banana 3 (2026-12-09)
+
+The [Google Cloud model specification](https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3)
+dates the model release to December 8, 2026 and documents the native token limits,
+resolutions and input modalities. The
+[Gemini Developer API pricing page](https://aistudio.google.com/docs/pricing#gemini-nano-banana-3)
+publishes separate Standard input, text/thinking output, image output and grounding
+rates. Its SVG output uses the same text and image token rates.
+
+The [Google raster layering guide](https://docs.cloud.google.com/gemini/platform/models/capabilities/transparent-images#decompose-an-image-into-raster-layers)
+documents prompt-directed back-to-front decomposition into aligned raster layers.
+The [Google SVG guide](https://docs.cloud.google.com/gemini/platform/models/capabilities/svg-layering)
+documents a single-turn operation with a self-contained SVG, a flattened PNG
+preview and a preview-only fallback. Its image references are PNG, JPEG or WebP.
+
+fal publishes the same token rates on its
+[generation](https://fal.ai/models/google/nano-banana-3),
+[editing](https://fal.ai/models/google/nano-banana-3/edit),
+[raster decomposition](https://fal.ai/models/google/nano-banana-3/layer-decomposition)
+and [SVG layering](https://fal.ai/models/google/nano-banana-3/svg-layering)
+listings. The [edit OpenAPI schema](https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-3/edit)
+leaves the maximum reference count unspecified. The
+[raster OpenAPI schema](https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-3/layer-decomposition)
+specifies a requested 3–6 layers, with four by default. The
+[SVG OpenAPI schema](https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-3/svg-layering)
+requires an SVG artifact and makes the PNG preview optional. Google's preview-only
+fallback belongs to its native contract.
+
+[OpenRouter's image listing](https://openrouter.ai/api/v1/images/models) specifies
+one output image and up to 14 references for the dedicated image API. The
+[Vercel listing](https://ai-gateway.vercel.sh/v1/models) classifies the binding as
+language with text/image input and output, and publishes image prices by
+resolution. Both entries keep their own documented interfaces and limits.
+
 ## Grida provider discovery — 2026-10-14
 
 Authenticated [Grida model discovery](https://gateway.grida.ai/v1/models),
