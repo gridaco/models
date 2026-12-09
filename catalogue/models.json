@@ -17888,6 +17888,624 @@
       "styles": null,
       "sizes": null
     },
+    "google/gemini-nano-banana-3": {
+      "id": "google/gemini-nano-banana-3",
+      "vendor": "google",
+      "reference_provider": "google",
+      "label": "Gemini Nano Banana 3",
+      "short_description": "Image generation and editing with raster layer decomposition and editable SVG output.",
+      "type": "image",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "text",
+          "image"
+        ]
+      },
+      "source_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3",
+      "release": {
+        "date": "2026-12-08",
+        "basis": "model",
+        "source_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3"
+      },
+      "providers": {
+        "google": {
+          "provider": "google",
+          "id": "gemini-nano-banana-3",
+          "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3",
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3",
+          "pricing": {
+            "type": "per_token",
+            "input": 1.5,
+            "image_input": 1.5,
+            "text_output": 7.5,
+            "output": 30,
+            "source_url": "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3"
+          },
+          "qualifications": [
+            {
+              "source_url": "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
+              "notes": "Gemini Developer API Standard rates are USD per million tokens. Text output includes thinking. Layered SVG output uses the same text and image token rates. Search grounding has separately published pricing."
+            },
+            {
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3",
+              "notes": "Google Cloud documents 1K, 2K, 4K and 8K output and custom dimensions. The maximum number of output images per prompt is governed by the output token limit. Google recommends up to 14 reference images for ordinary prompts and documents a hard 14-image limit for direct upsampling and the console."
+            },
+            {
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3#output-image-tokens-and-multi-layer-billing",
+              "notes": "At 1K, 2K, 4K and 8K, Google Cloud meters each output image at 1120, 1680, 3780 and 11340 tokens respectively. Raster decomposition bills each generated layer as an image at its resolution tier. SVG generation bills newly generated embedded raster layers as image output, and markup as text output. The flattened preview consumes zero image output tokens."
+            },
+            {
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/transparent-images#decompose-an-image-into-raster-layers",
+              "notes": "Google Cloud documents prompt-driven decomposition into aligned PNG layers, starting with an inpainted background and followed by transparent foreground layers."
+            },
+            {
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/svg-layering",
+              "notes": "Google Cloud documents SVG_LAYERING as a single-turn operation. Image references use PNG, JPEG or WebP. The response can include a self-contained SVG with editable text and embedded raster layers, followed by a flattened PNG preview. A preview can be returned alone. Embedded raster layers are capped at 2K."
+            }
+          ],
+          "capabilities": {
+            "source_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3",
+            "image_input": true,
+            "reasoning": true,
+            "structured_output": false
+          },
+          "limits": {
+            "source_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3",
+            "context_tokens": 131072,
+            "max_output_tokens": 65536
+          },
+          "endpoints": [
+            {
+              "id": "gemini-nano-banana-3",
+              "input": "text",
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-nano-banana-3"
+            }
+          ]
+        },
+        "openrouter": {
+          "provider": "openrouter",
+          "id": "google/gemini-nano-banana-3",
+          "url": "https://openrouter.ai/google/gemini-nano-banana-3",
+          "source_url": "https://openrouter.ai/api/v1/models?output_modalities=image",
+          "modalities": {
+            "input": [
+              "image",
+              "text"
+            ],
+            "output": [
+              "image",
+              "text"
+            ]
+          },
+          "pricing": {
+            "type": "per_token",
+            "input": 1.5,
+            "text_output": 7.5,
+            "output": 30,
+            "source_url": "https://openrouter.ai/api/v1/models?output_modalities=image"
+          },
+          "qualifications": [
+            {
+              "source_url": "https://openrouter.ai/api/v1/images/models",
+              "notes": "The dedicated image listing declares 1K, 2K and 4K, one output image per request, and up to 14 reference images. The model description mentions layer decomposition. The image listing publishes neither a layer count parameter nor a layered result shape."
+            }
+          ],
+          "capabilities": {
+            "source_url": "https://openrouter.ai/api/v1/models?output_modalities=image",
+            "image_input": true,
+            "reasoning": true
+          },
+          "limits": {
+            "source_url": "https://openrouter.ai/api/v1/models?output_modalities=image",
+            "context_tokens": 131072,
+            "max_output_tokens": 65536
+          },
+          "endpoints": [
+            {
+              "id": "google/gemini-nano-banana-3",
+              "input": "text",
+              "source_url": "https://openrouter.ai/api/v1/images/models"
+            }
+          ]
+        },
+        "vercel": {
+          "provider": "vercel",
+          "id": "google/gemini-nano-banana-3",
+          "url": "https://vercel.com/ai-gateway/models/google/gemini-nano-banana-3",
+          "source_url": "https://ai-gateway.vercel.sh/v1/models",
+          "type": "language",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text",
+              "image"
+            ]
+          },
+          "pricing": {
+            "type": "per_token",
+            "input": 1.5,
+            "text_output": 7.5,
+            "cached_input": 0.15,
+            "source_url": "https://ai-gateway.vercel.sh/v1/models"
+          },
+          "qualifications": [
+            {
+              "source_url": "https://ai-gateway.vercel.sh/v1/models",
+              "notes": "The listing publishes resolution-dependent image output prices separately from text-token prices. An image-token rate is unrecorded."
+            },
+            {
+              "source_url": "https://vercel.com/changelog/gemini-nano-banana-3-now-available-on-ai-gateway",
+              "notes": "The launch guide documents image output in the AI SDK language interface, including 1K, 2K and 4K resolutions, transparent PNG and upsampling. It does not specify a layer control or layer result shape."
+            }
+          ],
+          "capabilities": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models",
+            "image_input": true,
+            "reasoning": true
+          },
+          "limits": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models",
+            "context_tokens": 131072,
+            "max_output_tokens": 65536
+          },
+          "endpoints": [
+            {
+              "id": "google/gemini-nano-banana-3",
+              "input": "text",
+              "source_url": "https://vercel.com/ai-gateway/models/google/gemini-nano-banana-3"
+            }
+          ]
+        },
+        "fal": {
+          "provider": "fal",
+          "id": "google/nano-banana-3",
+          "url": "https://fal.ai/nano-banana-3",
+          "source_url": "https://fal.ai/nano-banana-3",
+          "pricing": {
+            "type": "per_token",
+            "input": 1.764,
+            "image_input": 1.764,
+            "text_output": 8.823,
+            "output": 35.294,
+            "source_url": "https://fal.ai/models/google/nano-banana-3"
+          },
+          "qualifications": [
+            {
+              "source_url": "https://fal.ai/models/google/nano-banana-3",
+              "notes": "Generation publishes USD 1.764 per million text or image input tokens, USD 8.823 per million text or thinking output tokens, and USD 35.294 per million image output tokens."
+            },
+            {
+              "source_url": "https://fal.ai/models/google/nano-banana-3/edit",
+              "notes": "Editing publishes the same token rates as generation."
+            },
+            {
+              "source_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-3/edit",
+              "notes": "Editing takes image_urls for references and permits video_url or pdf_url as alternative input context. The schema leaves the maximum reference count unspecified."
+            },
+            {
+              "source_url": "https://fal.ai/models/google/nano-banana-3/layer-decomposition/api",
+              "notes": "Raster decomposition takes one image_url and defaults to 2K, high thinking and four layers. Optional ordered layer descriptions override the layer count. The response lists full-canvas PNG layers from background to foreground."
+            },
+            {
+              "source_url": "https://fal.ai/models/google/nano-banana-3/layer-decomposition",
+              "notes": "Raster decomposition publishes the same token rates as generation."
+            },
+            {
+              "source_url": "https://fal.ai/models/google/nano-banana-3/svg-layering",
+              "notes": "SVG layering publishes the same token rates as generation. Its OpenAPI schema requires the SVG artifact and makes the PNG preview optional. SVG layering defaults to 1K and medium thinking."
+            }
+          ],
+          "capabilities": {
+            "source_url": "https://fal.ai/nano-banana-3",
+            "image_input": true,
+            "reasoning": true
+          },
+          "endpoints": [
+            {
+              "id": "google/nano-banana-3",
+              "input": "text",
+              "source_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-3",
+              "request_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-3#/components/schemas/NanoBanana3Input",
+              "result_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-3#/components/schemas/NanoBanana3Output",
+              "parameters": {
+                "prompt": {
+                  "type": "string",
+                  "min_length": 3,
+                  "max_length": 50000
+                },
+                "num_images": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4
+                },
+                "resolution": {
+                  "type": "string",
+                  "enum": [
+                    "1K",
+                    "2K",
+                    "4K",
+                    "8K"
+                  ]
+                },
+                "aspect_ratio": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "21:9",
+                    "16:9",
+                    "3:2",
+                    "4:3",
+                    "5:4",
+                    "1:1",
+                    "4:5",
+                    "3:4",
+                    "2:3",
+                    "9:16",
+                    "4:1",
+                    "1:4",
+                    "8:1",
+                    "1:8"
+                  ]
+                },
+                "thinking_level": {
+                  "type": "string",
+                  "enum": [
+                    "minimal",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "seed": {
+                  "type": "integer"
+                },
+                "sync_mode": {
+                  "type": "boolean"
+                },
+                "safety_tolerance": {
+                  "type": "string",
+                  "enum": [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6"
+                  ]
+                },
+                "background": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "transparent",
+                    "opaque"
+                  ]
+                },
+                "output_format": {
+                  "type": "string",
+                  "enum": [
+                    "jpeg",
+                    "png",
+                    "webp"
+                  ]
+                },
+                "system_prompt": {
+                  "type": "string",
+                  "max_length": 50000
+                },
+                "enable_web_search": {
+                  "type": "boolean"
+                },
+                "enable_image_search": {
+                  "type": "boolean"
+                },
+                "limit_generations": {
+                  "type": "boolean"
+                }
+              }
+            },
+            {
+              "id": "google/nano-banana-3/edit",
+              "input": "multi_image",
+              "source_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-3/edit",
+              "request_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-3/edit#/components/schemas/NanoBanana3EditInput",
+              "result_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-3/edit#/components/schemas/NanoBanana3EditOutput",
+              "parameters": {
+                "prompt": {
+                  "type": "string",
+                  "min_length": 3,
+                  "max_length": 50000
+                },
+                "num_images": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4
+                },
+                "resolution": {
+                  "type": "string",
+                  "enum": [
+                    "1K",
+                    "2K",
+                    "4K",
+                    "8K"
+                  ]
+                },
+                "aspect_ratio": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "21:9",
+                    "16:9",
+                    "3:2",
+                    "4:3",
+                    "5:4",
+                    "1:1",
+                    "4:5",
+                    "3:4",
+                    "2:3",
+                    "9:16",
+                    "4:1",
+                    "1:4",
+                    "8:1",
+                    "1:8"
+                  ]
+                },
+                "thinking_level": {
+                  "type": "string",
+                  "enum": [
+                    "minimal",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "seed": {
+                  "type": "integer"
+                },
+                "sync_mode": {
+                  "type": "boolean"
+                },
+                "safety_tolerance": {
+                  "type": "string",
+                  "enum": [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6"
+                  ]
+                },
+                "background": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "transparent",
+                    "opaque"
+                  ]
+                },
+                "output_format": {
+                  "type": "string",
+                  "enum": [
+                    "jpeg",
+                    "png",
+                    "webp"
+                  ]
+                },
+                "system_prompt": {
+                  "type": "string",
+                  "max_length": 50000
+                },
+                "enable_web_search": {
+                  "type": "boolean"
+                },
+                "enable_image_search": {
+                  "type": "boolean"
+                },
+                "limit_generations": {
+                  "type": "boolean"
+                },
+                "image_urls": {
+                  "type": "array"
+                },
+                "mask_url": {
+                  "type": "string"
+                },
+                "video_url": {
+                  "type": "string"
+                },
+                "pdf_url": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "id": "google/nano-banana-3/layer-decomposition",
+              "input": "image",
+              "source_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-3/layer-decomposition",
+              "request_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-3/layer-decomposition#/components/schemas/NanoBanana3LayerDecompositionInput",
+              "result_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-3/layer-decomposition#/components/schemas/NanoBanana3LayerDecompositionOutput",
+              "parameters": {
+                "resolution": {
+                  "type": "string",
+                  "enum": [
+                    "1K",
+                    "2K",
+                    "4K",
+                    "8K"
+                  ]
+                },
+                "aspect_ratio": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "21:9",
+                    "16:9",
+                    "3:2",
+                    "4:3",
+                    "5:4",
+                    "1:1",
+                    "4:5",
+                    "3:4",
+                    "2:3",
+                    "9:16",
+                    "4:1",
+                    "1:4",
+                    "8:1",
+                    "1:8"
+                  ]
+                },
+                "thinking_level": {
+                  "type": "string",
+                  "enum": [
+                    "minimal",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "seed": {
+                  "type": "integer"
+                },
+                "sync_mode": {
+                  "type": "boolean"
+                },
+                "safety_tolerance": {
+                  "type": "string",
+                  "enum": [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6"
+                  ]
+                },
+                "image_url": {
+                  "type": "string"
+                },
+                "prompt": {
+                  "type": "string",
+                  "max_length": 50000
+                },
+                "num_layers": {
+                  "type": "integer",
+                  "minimum": 3,
+                  "maximum": 6
+                },
+                "layers": {
+                  "type": "array",
+                  "min_items": 3,
+                  "max_items": 6
+                }
+              }
+            },
+            {
+              "id": "google/nano-banana-3/svg-layering",
+              "input": "text",
+              "source_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-3/svg-layering",
+              "request_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-3/svg-layering#/components/schemas/NanoBanana3SvgLayeringInput",
+              "result_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-3/svg-layering#/components/schemas/NanoBanana3SvgLayeringOutput",
+              "parameters": {
+                "resolution": {
+                  "type": "string",
+                  "enum": [
+                    "1K",
+                    "2K",
+                    "4K",
+                    "8K"
+                  ]
+                },
+                "aspect_ratio": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "21:9",
+                    "16:9",
+                    "3:2",
+                    "4:3",
+                    "5:4",
+                    "1:1",
+                    "4:5",
+                    "3:4",
+                    "2:3",
+                    "9:16",
+                    "4:1",
+                    "1:4",
+                    "8:1",
+                    "1:8"
+                  ]
+                },
+                "thinking_level": {
+                  "type": "string",
+                  "enum": [
+                    "minimal",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "seed": {
+                  "type": "integer"
+                },
+                "sync_mode": {
+                  "type": "boolean"
+                },
+                "safety_tolerance": {
+                  "type": "string",
+                  "enum": [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6"
+                  ]
+                },
+                "prompt": {
+                  "type": "string",
+                  "min_length": 3,
+                  "max_length": 50000
+                },
+                "system_prompt": {
+                  "type": "string",
+                  "max_length": 50000
+                },
+                "image_urls": {
+                  "type": "array",
+                  "max_items": 14
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provider_coverage": {
+        "google": {
+          "disposition": "listed",
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3"
+        },
+        "openrouter": {
+          "disposition": "listed",
+          "source_url": "https://openrouter.ai/google/gemini-nano-banana-3"
+        },
+        "vercel": {
+          "disposition": "listed",
+          "source_url": "https://vercel.com/ai-gateway/models/google/gemini-nano-banana-3"
+        },
+        "fal": {
+          "disposition": "listed",
+          "source_url": "https://fal.ai/nano-banana-3"
+        }
+      },
+      "styles": null,
+      "sizes": null
+    },
     "ideogram/ideogram-4.5": {
       "id": "ideogram/ideogram-4.5",
       "vendor": "ideogram",
