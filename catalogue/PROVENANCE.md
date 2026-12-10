@@ -1086,6 +1086,41 @@ resolution, mesh, texture, sampling, guidance and UV parameters retain their
 published units and bounds. These partial parameter maps do not claim to replace
 the providers' complete request schemas or cross-field validation rules.
 
+#### Tripo H3.5 Preview
+
+Tripo announced the [public model preview](https://www.tripo3d.ai/ko/blog/tripo-h3-5)
+on 2026-11-25. Its [English announcement index](https://www.tripo3d.ai/blog/category/announcements)
+confirms the date. The English article shows a December 2 update date. The
+API's `v3.5-20261108` identifies the snapshot.
+
+The [H3.5 Preview API](https://developers.tripo3d.ai/en/docs/h35-model) defines
+the exact binding, the 2M standard and 5M detailed triangle limits, and
+`upscale` (off by default). The 20,000-face recommendation is advisory.
+The preview excludes quad and smart low-poly. The single-image route documents
+PNG, JPEG and WebP up to 20 MB. The native multiview route accepts named views
+with front and at least one other view. Native results document a signed model
+URL and a rendered preview, with a generated concept-image field specific to
+text. The H3.5 result example uses GLB.
+
+Tripo's [global API price list](https://developers.tripo3d.ai/en/pricing) and
+[H3.5 price matrix](https://developers.tripo3d.ai/en/docs/h35-model#pricing-preview-period)
+are the current public pay-as-you-go rates for the Preview. The
+[billing docs](https://developers.tripo3d.ai/en/docs/billing) give the
+$0.01-per-credit conversion. The geometry add-on is 15 credits. Generate Parts
+adds 30 credits and requires `texture=false` and `pbr=false`. The preview price
+matrix lists `upscale` without an extra fee. Post-Preview rates are unknown.
+
+Fal independently quotes $0.30 without textures, $0.40 for standard, $0.50 for
+detailed and $0.60 for extreme textures. These are alternative texture tiers.
+Detailed geometry adds $0.15 on each route.
+[Fal text](https://fal.ai/models/tripo3d/h3.5/text-to-3d) ·
+[Fal image](https://fal.ai/models/tripo3d/h3.5/image-to-3d) ·
+[Fal multiview](https://fal.ai/models/tripo3d/h3.5/multiview-to-3d).
+The [fal multiview schema](https://fal.ai/models/tripo3d/h3.5/multiview-to-3d/api)
+documents a positional array of 2–4 image URLs in front, left, back, right order
+with the front required. Fal documents `model_mesh` as GLB or FBX, with
+`model_urls` for available variants and a preview render field.
+
 ## Published image output calculators and examples (2026-10-13)
 
 The GPT Image 2 and GPT Image 2.5 cards record the calculator in
