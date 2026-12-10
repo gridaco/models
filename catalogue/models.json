@@ -38382,6 +38382,47 @@
     }
   },
   "three_d.model_generation.models": {
+    "meshy/latest": {
+      "id": "meshy/latest",
+      "vendor": "meshy",
+      "provider": "meshy",
+      "reference_provider": "meshy",
+      "feature": "model-generation",
+      "inputs": [
+        "text",
+        "image",
+        "multiview"
+      ],
+      "output": {
+        "primary": "glb"
+      },
+      "label": "Meshy Latest",
+      "binding_id": "latest",
+      "short_description": "Meshy's current standard geometry model, available for text, image and multi-image generation.",
+      "url": "https://docs.meshy.ai/en/api/v2/models",
+      "release": {
+        "basis": "provider_endpoint",
+        "source_url": "https://docs.meshy.ai/en/api/v2/models",
+        "date": null
+      },
+      "endpoints": [
+        {
+          "id": "/openapi/v2/text-to-3d",
+          "input": "text",
+          "source_url": "https://docs.meshy.ai/en/api/v2/text-to-3d"
+        },
+        {
+          "id": "/openapi/v1/image-to-3d",
+          "input": "image",
+          "source_url": "https://docs.meshy.ai/en/api/v2/image-to-3d"
+        },
+        {
+          "id": "/openapi/v1/multi-image-to-3d",
+          "input": "multi_image",
+          "source_url": "https://docs.meshy.ai/en/api/v2/multi-image-to-3d"
+        }
+      ]
+    },
     "tripo/h3.1": {
       "reference_provider": "tripo",
       "id": "tripo/h3.1",

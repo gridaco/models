@@ -1,0 +1,9 @@
+name = "Meshy"
+url = "https://www.meshy.ai/"
+
+# The light-mode wordmark from the Meshy API documentation header.
+[logo]
+file = "logo.svg"
+kind = "wordmark"
+source_url = "https://docs.meshy.ai/en"
+retrieved = "2026-12-10"
