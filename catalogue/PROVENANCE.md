@@ -1341,6 +1341,14 @@ one output image and up to 14 references for the dedicated image API. The
 language with text/image input and output, and publishes image prices by
 resolution. Both entries keep their own documented interfaces and limits.
 
+Grida's [model discovery](https://gateway.grida.ai/v1/models/google/gemini-nano-banana-3)
+and [operation schemas](https://gateway.grida.ai/schemas/operations.json) were verified
+on December 10, 2026. The binding covers image generation, multi-reference editing,
+[raster decomposition](https://gateway.grida.ai/v1/endpoints/image.google.gemini-nano-banana-3.layer-decomposition),
+and [SVG layering](https://gateway.grida.ai/v1/endpoints/image.google.gemini-nano-banana-3.svg-layering).
+All four operations publish a rate of USD 0.001 per measured usage mill. The raster
+result schema leaves layer positions and compositing order unspecified.
+
 ## Grida provider discovery — 2026-10-14
 
 Authenticated [Grida model discovery](https://gateway.grida.ai/v1/models),
