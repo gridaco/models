@@ -1349,6 +1349,11 @@ and [SVG layering](https://gateway.grida.ai/v1/endpoints/image.google.gemini-nan
 All four operations publish a rate of USD 0.001 per measured usage mill. The raster
 result schema leaves layer positions and compositing order unspecified.
 
+Grida's Media cost column shows a USD 0.045 estimate for one 1K generation and a
+USD 0.05 estimate for one 1K edit with two PNG references. Both reflect a single
+reviewed request per scenario, rounded up to the nearest half cent.
+[Grida model catalogue](https://grida.co/ai/models?q=Nano%20Banana%203)
+
 ## Grida provider discovery — 2026-10-14
 
 Authenticated [Grida model discovery](https://gateway.grida.ai/v1/models),

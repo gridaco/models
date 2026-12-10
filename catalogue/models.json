@@ -18513,7 +18513,27 @@
                     "usd_per_unit": "0.001"
                   }
                 ]
-              }
+              },
+              "illustrative_costs": [
+                {
+                  "amount": "0.05",
+                  "currency": "USD",
+                  "scenario": "One 1K image edited with a short instruction and two PNG references.",
+                  "coverage": "One 1024 × 1024 PNG output, a short instruction, and 512 × 512 and 1024 × 1024 PNG inputs. Prompt, reference, and thinking-token usage can vary.",
+                  "unit": "image",
+                  "per_quantity": "1",
+                  "label": "1K · 2 references",
+                  "provenance": {
+                    "maintenance": "manual",
+                    "description": "Manual Gateway estimate based on one settled qualification request for this configuration. The charge was rounded up to the nearest half cent.",
+                    "reviewed_on": "2026-12-10",
+                    "source_urls": [
+                      "https://gateway.grida.ai/v1/models/google/gemini-nano-banana-3",
+                      "https://gateway.grida.ai/schemas/operations.json#/$defs/image.google.gemini-nano-banana-3.references.input"
+                    ]
+                  }
+                }
+              ]
             },
             {
               "id": "image.google.gemini-nano-banana-3.text",
@@ -18539,7 +18559,27 @@
                     "usd_per_unit": "0.001"
                   }
                 ]
-              }
+              },
+              "illustrative_costs": [
+                {
+                  "amount": "0.045",
+                  "currency": "USD",
+                  "scenario": "One 1K image generated from a short text prompt.",
+                  "coverage": "One 1344 × 756 PNG output at the 1K tier and a short text prompt. Prompt and thinking-token usage can vary.",
+                  "unit": "image",
+                  "per_quantity": "1",
+                  "label": "1K",
+                  "provenance": {
+                    "maintenance": "manual",
+                    "description": "Manual Gateway estimate based on one settled qualification request for this configuration. The charge was rounded up to the nearest half cent.",
+                    "reviewed_on": "2026-12-10",
+                    "source_urls": [
+                      "https://gateway.grida.ai/v1/models/google/gemini-nano-banana-3",
+                      "https://gateway.grida.ai/schemas/operations.json#/$defs/image.google.gemini-nano-banana-3.text.input"
+                    ]
+                  }
+                }
+              ]
             },
             {
               "id": "image.google.gemini-nano-banana-3.layer-decomposition",
