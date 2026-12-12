@@ -1,0 +1,314 @@
+id = "openai/gpt-6.3-astra"
+section = "text.catalog"
+vendor = "openai"
+reference_provider = "openai"
+
+label = "GPT-6.3 Astra"
+type = "language"
+modalities = { input = ["text", "image", "audio"], output = ["text"] }
+source_url = "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+multimodal = true
+image_input_mimes = ["image/png", "image/jpeg", "image/webp", "image/gif"]
+tool_call = true
+context_window = 1050000
+output_limit = 128000
+
+[release]
+date = "2026-12-11"
+basis = "model"
+source_url = "https://developers.openai.com/api/docs/changelog"
+
+[cost]
+input = 8
+output = 40
+cache_read = 0.4
+cache_write = 10
+
+[cost.long_context]
+input_tokens_above = 272000
+input_multiplier = 2
+output_multiplier = 1.5
+
+[providers.openai]
+provider = "openai"
+id = "gpt-6.3-astra"
+url = "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+source_url = "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+type = "language"
+modalities = { input = ["text", "image", "audio"], output = ["text"] }
+qualifications = [
+  { source_url = "https://developers.openai.com/api/docs/models/gpt-6.3-astra", notes = "OpenAI publishes a separate 922,000-token input limit and fixed reasoning efforts low, medium, high, xhigh and max." },
+  { source_url = "https://developers.openai.com/api/docs/models/gpt-6.3-astra", notes = "The model is available through Chat Completions, Responses and Batch. Batch token rates are half of Standard for the same context band." },
+  { source_url = "https://developers.openai.com/api/docs/guides/audio-understanding", notes = "Native audio input uses the Responses API. OpenAI bills 20 input tokens per second of audio, including the audio multiplier." },
+  { source_url = "https://developers.openai.com/api/docs/guides/tools-video-understanding", notes = "Responses exposes the video_read tool. Its frame and audio usage is billed at model input rates." },
+  { source_url = "https://developers.openai.com/api/docs/guides/persistent-reasoning", notes = "Responses offers beta persistent reasoning. It uses a deadline and clock tool with fixed reasoning effort omitted." },
+  { source_url = "https://developers.openai.com/api/docs/pricing.md", notes = "OpenAI also publishes 12-hour cache-write rates of $20 for short context and $40 for long context per million tokens at Standard speed." },
+]
+
+[providers.openai.capabilities]
+source_url = "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+image_input = true
+tools = true
+reasoning = true
+structured_output = true
+streaming = true
+
+[providers.openai.limits]
+source_url = "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+context_tokens = 1050000
+max_output_tokens = 128000
+
+[[providers.openai.endpoints]]
+id = "gpt-6.3-astra"
+input = "text"
+interface = "responses"
+source_url = "https://developers.openai.com/api/reference/resources/responses/methods/create"
+
+[providers.openai.token_pricing]
+source_url = "https://developers.openai.com/api/docs/pricing.md"
+unit = "usd_per_token"
+scope = "Regular global Standard text token rates with 30-minute cache writes. Long-context rates apply to the entire request above 272,000 input tokens."
+input = "0.000008"
+output = "0.00004"
+input_cache_read = "0.0000004"
+input_cache_write = "0.00001"
+tiers = [
+  { meter = "input", minimum_input_tokens = 0, maximum_input_tokens = 272001, usd_per_token = "0.000008" },
+  { meter = "input", minimum_input_tokens = 272001, usd_per_token = "0.000016" },
+  { meter = "output", minimum_input_tokens = 0, maximum_input_tokens = 272001, usd_per_token = "0.00004" },
+  { meter = "output", minimum_input_tokens = 272001, usd_per_token = "0.00006" },
+  { meter = "input_cache_read", minimum_input_tokens = 0, maximum_input_tokens = 272001, usd_per_token = "0.0000004" },
+  { meter = "input_cache_read", minimum_input_tokens = 272001, usd_per_token = "0.0000008" },
+  { meter = "input_cache_write", minimum_input_tokens = 0, maximum_input_tokens = 272001, usd_per_token = "0.00001" },
+  { meter = "input_cache_write", minimum_input_tokens = 272001, usd_per_token = "0.00002" },
+]
+
+[providers.openai.modes.fast]
+source_url = "https://developers.openai.com/api/docs/guides/fast-mode"
+request = { service_tier = "fast" }
+qualifications = [
+  { source_url = "https://developers.openai.com/api/docs/pricing.md#fast-pricing-data", notes = "OpenAI also publishes 12-hour cache-write rates of $40 for short context and $80 for long context per million tokens at Fast speed." },
+  { source_url = "https://developers.openai.com/api/docs/models/gpt-6.3-astra", notes = "The model publishes a separate 922,000-token input limit." },
+]
+
+[providers.openai.modes.fast.limits]
+source_url = "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+context_tokens = 1050000
+max_output_tokens = 128000
+
+[providers.openai.modes.fast.token_pricing]
+source_url = "https://developers.openai.com/api/docs/pricing.md#fast-pricing-data"
+unit = "usd_per_token"
+scope = "Regular global Fast text token rates with 30-minute cache writes. Long-context rates apply to the entire request above 272,000 input tokens."
+input = "0.000016"
+output = "0.00008"
+input_cache_read = "0.0000008"
+input_cache_write = "0.00002"
+tiers = [
+  { meter = "input", minimum_input_tokens = 0, maximum_input_tokens = 272001, usd_per_token = "0.000016" },
+  { meter = "input", minimum_input_tokens = 272001, usd_per_token = "0.000032" },
+  { meter = "output", minimum_input_tokens = 0, maximum_input_tokens = 272001, usd_per_token = "0.00008" },
+  { meter = "output", minimum_input_tokens = 272001, usd_per_token = "0.00012" },
+  { meter = "input_cache_read", minimum_input_tokens = 0, maximum_input_tokens = 272001, usd_per_token = "0.0000008" },
+  { meter = "input_cache_read", minimum_input_tokens = 272001, usd_per_token = "0.0000016" },
+  { meter = "input_cache_write", minimum_input_tokens = 0, maximum_input_tokens = 272001, usd_per_token = "0.00002" },
+  { meter = "input_cache_write", minimum_input_tokens = 272001, usd_per_token = "0.00004" },
+]
+
+[provider_coverage.openai]
+disposition = "listed"
+source_url = "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+
+[providers.openrouter]
+provider = "openrouter"
+id = "openai/gpt-6.3-astra"
+url = "https://openrouter.ai/openai/gpt-6.3-astra"
+source_url = "https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints"
+type = "language"
+modalities = { input = ["text", "image", "pdf", "audio"], output = ["text"] }
+qualifications = [
+  { source_url = "https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints", notes = "The global Standard endpoints publish a maximum of 922,000 prompt tokens and a long-context override starting at 272,000 prompt tokens. Discovery advertises audio and generic file input at the model level." },
+  { source_url = "https://openrouter.ai/openai/gpt-6.3-astra", notes = "The model API page documents PDF input. Supported request fields depend on the interface." },
+  { source_url = "https://openrouter.ai/openai/gpt-6.3-astra:batch", notes = "OpenRouter separately lists this model for asynchronous Batch, with its own rates. Its Batch example uses the base model ID in POST /api/v1/batches." },
+  { source_url = "https://openrouter.ai/blog/announcements/batch-api/", notes = "Batch image and file inputs require public URLs. Batch does not accept audio or video inputs." },
+]
+
+[providers.openrouter.token_pricing]
+source_url = "https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints"
+unit = "usd_per_token"
+scope = "Regular global Standard synchronous token rates. Optional tools, regional premiums and alternate service tiers are excluded."
+input = "0.000008"
+output = "0.00004"
+input_cache_read = "0.0000004"
+input_cache_write = "0.00001"
+tiers = [
+  { meter = "input", minimum_input_tokens = 0, maximum_input_tokens = 272000, usd_per_token = "0.000008" },
+  { meter = "input", minimum_input_tokens = 272000, usd_per_token = "0.000016" },
+  { meter = "output", minimum_input_tokens = 0, maximum_input_tokens = 272000, usd_per_token = "0.00004" },
+  { meter = "output", minimum_input_tokens = 272000, usd_per_token = "0.00006" },
+  { meter = "input_cache_read", minimum_input_tokens = 0, maximum_input_tokens = 272000, usd_per_token = "0.0000004" },
+  { meter = "input_cache_read", minimum_input_tokens = 272000, usd_per_token = "0.0000008" },
+  { meter = "input_cache_write", minimum_input_tokens = 0, maximum_input_tokens = 272000, usd_per_token = "0.00001" },
+  { meter = "input_cache_write", minimum_input_tokens = 272000, usd_per_token = "0.00002" },
+]
+
+[providers.openrouter.capabilities]
+source_url = "https://openrouter.ai/openai/gpt-6.3-astra"
+image_input = true
+tools = true
+reasoning = true
+structured_output = true
+streaming = true
+
+[providers.openrouter.limits]
+source_url = "https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints"
+context_tokens = 1050000
+max_output_tokens = 128000
+
+[[providers.openrouter.endpoints]]
+id = "openai/gpt-6.3-astra"
+input = "text"
+source_url = "https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints"
+
+[providers.openrouter.modes.fast]
+source_url = "https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints"
+request = { service_tier = "fast", provider = { only = ["openai/fast"] } }
+qualifications = [
+  { source_url = "https://openrouter.ai/docs/guides/features/service-tiers", notes = "The provider.only tag selects the OpenAI Fast endpoint. The service_tier request accepts fast or priority, and the response reports the actual Fast tier as priority." },
+  { source_url = "https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints", notes = "The Fast endpoint publishes a maximum of 922,000 prompt tokens. The discovery response lists modalities for the model as a whole." },
+]
+
+[providers.openrouter.modes.fast.limits]
+source_url = "https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints"
+context_tokens = 1050000
+max_output_tokens = 128000
+
+[providers.openrouter.modes.fast.capabilities]
+source_url = "https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints"
+tools = true
+reasoning = true
+structured_output = true
+
+[providers.openrouter.modes.fast.token_pricing]
+source_url = "https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints"
+unit = "usd_per_token"
+scope = "Regular global token rates for requests served on the OpenRouter Fast endpoint. Optional tools and regional premiums are excluded."
+input = "0.000016"
+output = "0.00008"
+input_cache_read = "0.0000008"
+input_cache_write = "0.00002"
+tiers = [
+  { meter = "input", minimum_input_tokens = 0, maximum_input_tokens = 272000, usd_per_token = "0.000016" },
+  { meter = "input", minimum_input_tokens = 272000, usd_per_token = "0.000032" },
+  { meter = "output", minimum_input_tokens = 0, maximum_input_tokens = 272000, usd_per_token = "0.00008" },
+  { meter = "output", minimum_input_tokens = 272000, usd_per_token = "0.00012" },
+  { meter = "input_cache_read", minimum_input_tokens = 0, maximum_input_tokens = 272000, usd_per_token = "0.0000008" },
+  { meter = "input_cache_read", minimum_input_tokens = 272000, usd_per_token = "0.0000016" },
+  { meter = "input_cache_write", minimum_input_tokens = 0, maximum_input_tokens = 272000, usd_per_token = "0.00002" },
+  { meter = "input_cache_write", minimum_input_tokens = 272000, usd_per_token = "0.00004" },
+]
+
+[provider_coverage.openrouter]
+disposition = "listed"
+source_url = "https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints"
+
+[providers.vercel]
+provider = "vercel"
+id = "openai/gpt-6.3-astra"
+url = "https://vercel.com/ai-gateway/models/openai/gpt-6.3-astra"
+source_url = "https://vercel.com/ai-gateway/models/openai/gpt-6.3-astra"
+type = "language"
+modalities = { input = ["text", "image", "pdf"], output = ["text"] }
+qualifications = [
+  { source_url = "https://ai-gateway.vercel.sh/v1/models/openai/gpt-6.3-astra/endpoints", notes = "The global token schedule is the same on the OpenAI and Bedrock endpoints. Vercel lists fixed reasoning efforts low, medium, high, xhigh and max. The endpoint metadata has no separate maximum input token count." },
+  { source_url = "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway", notes = "Vercel documents AI SDK, Chat Completions and Responses access." },
+]
+
+[providers.vercel.capabilities]
+source_url = "https://vercel.com/ai-gateway/models/openai/gpt-6.3-astra"
+image_input = true
+tools = true
+reasoning = true
+structured_output = true
+streaming = true
+
+[providers.vercel.limits]
+source_url = "https://ai-gateway.vercel.sh/v1/models/openai/gpt-6.3-astra/endpoints"
+context_tokens = 1050000
+max_output_tokens = 128000
+
+[[providers.vercel.endpoints]]
+id = "openai/gpt-6.3-astra"
+input = "text"
+source_url = "https://ai-gateway.vercel.sh/v1/models/openai/gpt-6.3-astra/endpoints"
+
+[providers.vercel.token_pricing]
+source_url = "https://ai-gateway.vercel.sh/v1/models/openai/gpt-6.3-astra/endpoints"
+unit = "usd_per_token"
+scope = "Regular global Standard token rates. Optional tools and regional rates are separate."
+input = "0.000008"
+output = "0.00004"
+input_cache_read = "0.0000004"
+input_cache_write = "0.00001"
+tiers = [
+  { meter = "input", minimum_input_tokens = 0, maximum_input_tokens = 272001, usd_per_token = "0.000008" },
+  { meter = "input", minimum_input_tokens = 272001, usd_per_token = "0.000016" },
+  { meter = "output", minimum_input_tokens = 0, maximum_input_tokens = 272001, usd_per_token = "0.00004" },
+  { meter = "output", minimum_input_tokens = 272001, usd_per_token = "0.00006" },
+  { meter = "input_cache_read", minimum_input_tokens = 0, maximum_input_tokens = 272001, usd_per_token = "0.0000004" },
+  { meter = "input_cache_read", minimum_input_tokens = 272001, usd_per_token = "0.0000008" },
+  { meter = "input_cache_write", minimum_input_tokens = 0, maximum_input_tokens = 272001, usd_per_token = "0.00001" },
+  { meter = "input_cache_write", minimum_input_tokens = 272001, usd_per_token = "0.00002" },
+]
+
+[providers.vercel.offerings."openai/gpt-6.3-astra-fast"]
+id = "openai/gpt-6.3-astra-fast"
+canonical_model_id = "openai/gpt-6.3-astra"
+mode = "fast"
+label = "GPT-6.3 Astra (Fast)"
+source_url = "https://ai-gateway.vercel.sh/v1/models/openai/gpt-6.3-astra-fast/endpoints"
+qualifications = [
+  { source_url = "https://vercel.com/ai-gateway/models/openai/gpt-6.3-astra-fast", notes = "The Fast listing documents text, image and PDF input and text output." },
+  { source_url = "https://vercel.com/docs/ai-gateway/models-and-providers/fast-mode", notes = "When Fast capacity is unavailable, Vercel may serve the base route at Standard speed. Fast prices apply to requests served Fast." },
+]
+
+[providers.vercel.offerings."openai/gpt-6.3-astra-fast".limits]
+source_url = "https://ai-gateway.vercel.sh/v1/models/openai/gpt-6.3-astra-fast/endpoints"
+context_tokens = 1050000
+max_output_tokens = 128000
+
+[providers.vercel.offerings."openai/gpt-6.3-astra-fast".capabilities]
+source_url = "https://vercel.com/ai-gateway/models/openai/gpt-6.3-astra-fast"
+image_input = true
+tools = true
+reasoning = true
+structured_output = true
+streaming = true
+
+[providers.vercel.offerings."openai/gpt-6.3-astra-fast".token_pricing]
+source_url = "https://ai-gateway.vercel.sh/v1/models/openai/gpt-6.3-astra-fast/endpoints"
+unit = "usd_per_token"
+scope = "Regular global token rates for requests served Fast. Optional tools and regional rates are separate."
+input = "0.000016"
+output = "0.00008"
+input_cache_read = "0.0000008"
+input_cache_write = "0.00002"
+tiers = [
+  { meter = "input", minimum_input_tokens = 0, maximum_input_tokens = 272001, usd_per_token = "0.000016" },
+  { meter = "input", minimum_input_tokens = 272001, usd_per_token = "0.000032" },
+  { meter = "output", minimum_input_tokens = 0, maximum_input_tokens = 272001, usd_per_token = "0.00008" },
+  { meter = "output", minimum_input_tokens = 272001, usd_per_token = "0.00012" },
+  { meter = "input_cache_read", minimum_input_tokens = 0, maximum_input_tokens = 272001, usd_per_token = "0.0000008" },
+  { meter = "input_cache_read", minimum_input_tokens = 272001, usd_per_token = "0.0000016" },
+  { meter = "input_cache_write", minimum_input_tokens = 0, maximum_input_tokens = 272001, usd_per_token = "0.00002" },
+  { meter = "input_cache_write", minimum_input_tokens = 272001, usd_per_token = "0.00004" },
+]
+
+[provider_coverage.vercel]
+disposition = "listed"
+source_url = "https://ai-gateway.vercel.sh/v1/models/openai/gpt-6.3-astra/endpoints"
+
+[provider_coverage.fal]
+disposition = "excluded"
+source_url = "https://fal.ai/models"
+reason = "The provider coverage policy includes fal for media models only."

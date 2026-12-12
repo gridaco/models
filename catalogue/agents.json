@@ -162,6 +162,16 @@
               "source_url": "https://learn.chatgpt.com/docs/agent-configuration/speed#ultrafast-mode"
             }
           }
+        },
+        "gpt-6.3-astra": {
+          "canonical_model_id": "openai/gpt-6.3-astra",
+          "source_url": "https://github.com/openai/codex/blob/58a34cdec07973026e933ce8ee6d436df11d22b9/codex-rs/models-manager/models.json#L3-L177",
+          "service_tiers": {
+            "fast": {
+              "service_tier": "priority",
+              "source_url": "https://github.com/openai/codex/blob/58a34cdec07973026e933ce8ee6d436df11d22b9/codex-rs/models-manager/models.json#L168-L175"
+            }
+          }
         }
       }
     }

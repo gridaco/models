@@ -2285,3 +2285,37 @@ per million tokens. The binding records these as exact USD-per-token rates.
 Each component uses one-token quantities with no additional rounding.
 [Grida model discovery](https://gateway.grida.ai/v1/models),
 [Grida model details](https://gateway.grida.ai/v1/models/google/gemini-4-neon).
+
+## GPT-6.3 Astra (2026-12-12)
+
+The [OpenAI API changelog](https://developers.openai.com/api/docs/changelog)
+dates the public API release to December 11, 2026. The
+[native model reference](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+publishes a 1,050,000-token context window, a 922,000-token maximum input and a
+128,000-token maximum output. The
+[vision guide](https://developers.openai.com/api/docs/guides/images-vision#image-input-requirements)
+documents the accepted image formats and limits GIF input to non-animated files.
+
+The native Responses contract adds
+[audio input](https://developers.openai.com/api/docs/guides/audio-understanding),
+tool-mediated [video understanding](https://developers.openai.com/api/docs/guides/tools-video-understanding)
+and beta [persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning).
+Audio uses about 600 context tokens per minute, with 1,200 billed input tokens
+per minute after OpenAI's audio multiplier. Video understanding bills the
+frames and audio read by the tool. The native model produces text.
+
+[OpenAI's regular pricing table](https://developers.openai.com/api/docs/pricing.md)
+and Vercel's exact
+[Standard](https://ai-gateway.vercel.sh/v1/models/openai/gpt-6.3-astra/endpoints)
+and [Fast](https://ai-gateway.vercel.sh/v1/models/openai/gpt-6.3-astra-fast/endpoints)
+endpoints place the whole-request long-context band at 272,001 input tokens.
+[OpenRouter's endpoints](https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints)
+publish their override at 272,000 prompt tokens. The structured native rates
+use 30-minute cache writes. OpenAI separately lists 12-hour writes at $20 and
+$40 per million tokens for short and long Standard requests, and $40 and $80
+for short and long Fast requests.
+
+[ChatGPT Learn](https://learn.chatgpt.com/docs/models) documents the
+`gpt-6.3-astra` Codex selector for eligible signed-in accounts. The
+[Codex CLI 0.177.3 bundle](https://github.com/openai/codex/blob/58a34cdec07973026e933ce8ee6d436df11d22b9/codex-rs/models-manager/models.json#L3-L177)
+marks it picker-visible and records Fast as `priority`.
