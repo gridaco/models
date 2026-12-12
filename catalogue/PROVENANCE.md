@@ -2319,3 +2319,13 @@ for short and long Fast requests.
 `gpt-6.3-astra` Codex selector for eligible signed-in accounts. The
 [Codex CLI 0.177.3 bundle](https://github.com/openai/codex/blob/58a34cdec07973026e933ce8ee6d436df11d22b9/codex-rs/models-manager/models.json#L3-L177)
 marks it picker-visible and records Fast as `priority`.
+
+Grida Gateway confirmed the Standard and Fast IDs on December 12, 2026. Both
+accept text input on Chat Completions and Responses, with function tools in
+Responses. Each route publishes a separate 922,000-token input limit, a
+1,050,000-token combined context limit, and a 128,000-token output limit.
+Grida applies its long-context band to the entire request from 272,001 total
+input tokens. The Fast offering records the rates for requests served Fast.
+[Standard discovery](https://gateway.grida.ai/v1/models/openai/gpt-6.3-astra) ·
+[Fast discovery](https://gateway.grida.ai/v1/models/openai/gpt-6.3-astra-fast) ·
+[Grida Gateway reference](https://gateway.grida.ai/llms.txt#fast-mode).
