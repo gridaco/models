@@ -107,3 +107,11 @@ source_url = "https://github.com/openai/codex/blob/ccf9be8cc458bd6b8336fe84d68d8
 [models."gpt-6.2-sol".service_tiers.ultrafast]
 service_tier = "ultrafast"
 source_url = "https://learn.chatgpt.com/docs/agent-configuration/speed#ultrafast-mode"
+
+[models."gpt-6.3-astra"]
+canonical_model_id = "openai/gpt-6.3-astra"
+source_url = "https://github.com/openai/codex/blob/58a34cdec07973026e933ce8ee6d436df11d22b9/codex-rs/models-manager/models.json#L3-L177"
+
+[models."gpt-6.3-astra".service_tiers.fast]
+service_tier = "priority"
+source_url = "https://github.com/openai/codex/blob/58a34cdec07973026e933ce8ee6d436df11d22b9/codex-rs/models-manager/models.json#L168-L175"
