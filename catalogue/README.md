@@ -138,6 +138,7 @@ license, and are used under each owner's guidelines.
 | Agent `label` and `source_url`              | Agent display name and first-party source for the access surface.                                                                  |
 | `models`                                    | Map keyed by the exact selectable ID for that agent. Preserve spelling and case. Order carries no meaning.                         |
 | Model `canonical_model_id` and `source_url` | The referenced `text.catalog` ID in the same snapshot's `models.json` and first-party evidence for the selector on this surface.   |
+| `minimal_client_version`                    | Optional minimum Codex client version published for this exact selector. The selector's `source_url` covers the value.             |
 | `service_tiers`                             | Optional map with `fast`, `ultrafast`, or both. Each entry records the native `service_tier` value and a first-party `source_url`. |
 
 Agent cards contain only reviewed entries. An omitted selector or service tier is
@@ -145,6 +146,16 @@ unrecorded. The Codex card covers the primary `model` choice in the CLI and App
 Server. Codex Fast (`priority`) and Ultrafast (`ultrafast`) use the same model selector.
 Tier availability depends on the account and workspace. The image generation tool selects
 GPT Image internally. [Codex speed](https://learn.chatgpt.com/docs/agent-configuration/speed) · [Codex image generation](https://learn.chatgpt.com/docs/image-generation)
+
+Codex sends `client_version` during model discovery. `minimal_client_version` preserves
+OpenAI's published value as a string of three dot-separated numeric components. Omission
+means unknown. Compare components numerically. An older client version can help explain
+why a selector is missing. The live signed-in model list determines availability, and
+each client decides which version its implementation supports. [Codex discovery request](https://github.com/openai/codex/blob/58a34cdec07973026e933ce8ee6d436df11d22b9/codex-rs/codex-api/src/endpoint/models.rs)
+
+Existing cards remain valid. Validators pinned to the previous closed selector schema
+need the updated `schemas/agents.schema.json` before reading populated records. Use
+`agents.json` and its schema from the same snapshot.
 
 Claude Code exposes Fast through `/fast` and the `fastMode` setting. Its card lists model
 selectors only. [Claude Code Fast mode](https://code.claude.com/docs/en/fast-mode#toggle-fast-mode)

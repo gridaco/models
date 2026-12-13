@@ -44,6 +44,18 @@ def test_exact_selectors_can_share_a_canonical_model(agent_models):
     assert list(check.agent_model_errors(agent_models, SCHEMA, FACTS)) == []
 
 
+@pytest.mark.parametrize(
+    "version",
+    [None, 177, "", "0.177", "0.177.0.1", "v0.177.0", "0.177.0-rc.1", "0.177.0\n", "０.177.0"],
+)
+def test_rejects_malformed_minimal_client_version(agent_models, version):
+    model = agent_models["agents"][AGENT_ID]["models"][SELECTOR]
+    model["minimal_client_version"] = version
+    errors = list(check.agent_model_errors(agent_models, SCHEMA, FACTS))
+    path = f"schema: agents/{AGENT_ID}/models/{SELECTOR}/minimal_client_version:"
+    assert errors and all(error.startswith(path) for error in errors)
+
+
 @pytest.mark.parametrize("agent_id", ["example/agent", f"{AGENT_ID}\n"])
 def test_rejects_invalid_agent_ids(agent_models, agent_id):
     agents = agent_models["agents"]
@@ -113,7 +125,7 @@ def test_speed_tier_requires_evidence_and_keeps_the_base_selector(agent_models, 
     assert any("'model' was unexpected" in error for error in errors)
 
 
-def test_build_sorts_selectors_without_normalizing_them(tmp_path, monkeypatch):
+def test_build_preserves_selector_metadata_and_sorts_exact_keys(tmp_path, monkeypatch, agent_models):
     root = tmp_path / "agents"
     root.mkdir()
     card_path = root / f"{AGENT_ID}.toml"
@@ -126,12 +138,22 @@ source_url = "{SOURCE_URL}"
 [models."{SELECTOR}"]
 canonical_model_id = "{TEXT_ID}"
 source_url = "{SOURCE_URL}"
+minimal_client_version = "0.177.0"
+[models."{SELECTOR}".service_tiers.fast]
+service_tier = "priority"
+source_url = "{SOURCE_URL}"
+[models."{SELECTOR}".service_tiers.ultrafast]
+service_tier = "ultrafast"
+source_url = "{SOURCE_URL}"
 ''', encoding="utf-8")
     monkeypatch.setattr(build, "AGENTS_SOURCE", root)
     outputs, errors = build.build()
     assert errors == []
     document = json.loads(outputs[build.AGENTS_JSON])
-    assert list(document["agents"][AGENT_ID]["models"]) == [SELECTOR, "example/alias"]
+    models = document["agents"][AGENT_ID]["models"]
+    assert list(models) == [SELECTOR, "example/alias"]
+    expected = agent_models["agents"][AGENT_ID]["models"]
+    assert models == {**expected, SELECTOR: {**expected[SELECTOR], "minimal_client_version": "0.177.0"}}
     assert list(check.agent_model_errors(document, SCHEMA, FACTS)) == []
 
 

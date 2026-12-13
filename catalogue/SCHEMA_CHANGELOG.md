@@ -11,6 +11,24 @@ An entry linked to an open PR does not mean the change has been released. See
 
 ## Schema v2
 
+### 2026-12-13 — Codex selector minimum client version
+
+References [issue #76](https://github.com/gridaco/models/issues/76) and
+[PR #77](https://github.com/gridaco/models/pull/77).
+
+**Change** adds optional `minimal_client_version` to Agent Models selector records.
+For Codex, this preserves the minimum version published for the exact selector
+as a string of three dot-separated numeric components. The selector's `source_url`
+covers the value. Omission means unknown.
+
+**Compatibility** is additive within schema v2. Existing cards, canonical IDs,
+exact selector keys, and service tiers retain their meanings.
+
+**Migration** uses the updated `schemas/agents.schema.json` with `agents.json` from
+the same snapshot. The previous closed selector schema rejects records that carry
+the new field. Compare version components numerically and use live discovery for
+account availability.
+
 ### 2026-11-21 — Agent Models catalogue
 
 References [issue #64](https://github.com/gridaco/models/issues/64) and
