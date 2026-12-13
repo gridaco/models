@@ -53,6 +53,12 @@
           "minLength": 1
         },
         "source_url": { "$ref": "#/$defs/source_url" },
+        "minimal_client_version": {
+          "description": "The minimum client version published for this exact selector, covered by its source_url. Omission means unknown.",
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "not": { "pattern": "[^0-9.]" }
+        },
         "service_tiers": {
           "description": "Documented service tiers for this selector. Omission leaves tiers unrecorded.",
           "type": "object",
