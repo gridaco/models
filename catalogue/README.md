@@ -136,6 +136,7 @@ license, and are used under each owner's guidelines.
 | `$schema`                                   | `https://grida.co/schemas/ai-agents-v2.json`                                                                                       |
 | `agents`                                    | Agent cards keyed by agent ID. An empty map records no agents.                                                                     |
 | Agent `label` and `source_url`              | Agent display name and first-party source for the access surface.                                                                  |
+| Agent `client_version`                      | Optional latest observed stable client release, with a three-part numeric `version` string and a release-specific `source_url`.    |
 | `models`                                    | Map keyed by the exact selectable ID for that agent. Preserve spelling and case. Order carries no meaning.                         |
 | Model `canonical_model_id` and `source_url` | The referenced `text.catalog` ID in the same snapshot's `models.json` and first-party evidence for the selector on this surface.   |
 | `minimal_client_version`                    | Optional minimum Codex client version published for this exact selector. The selector's `source_url` covers the value.             |
@@ -153,15 +154,21 @@ means unknown. Compare components numerically. An older client version can help 
 why a selector is missing. The live signed-in model list determines availability, and
 each client decides which version its implementation supports. [Codex discovery request](https://github.com/openai/codex/blob/58a34cdec07973026e933ce8ee6d436df11d22b9/codex-rs/codex-api/src/endpoint/models.rs)
 
-Existing cards remain valid. Validators pinned to the previous closed selector schema
-need the updated `schemas/agents.schema.json` before reading populated records. Use
-`agents.json` and its schema from the same snapshot.
+Read `agents["openai-codex"].client_version.version` for the standalone CLI release
+observed when the card was reviewed. A patch can affect discovery even when the
+selector minima stay the same. A missing field means the release is unknown.
+See [release evidence](./PROVENANCE.md#agentsopenai-codexclient_version) and
+[how to evaluate a candidate](../CONTRIBUTING.md#codex-client-updates).
+
+Existing cards remain valid. Older closed schemas can reject new fields on agents
+and selectors. Use `agents.json` and `schemas/agents.schema.json` from the same
+snapshot and update strict decoders before reading populated records.
 
 Claude Code exposes Fast through `/fast` and the `fastMode` setting. Its card lists model
 selectors only. [Claude Code Fast mode](https://code.claude.com/docs/en/fast-mode#toggle-fast-mode)
 
 Author one card per agent at `agents/<agent-id>.toml`. The filename supplies the agent ID.
-The card accepts `label`, `source_url`, and `models`. For Claude Code, check its supported
+The card requires `label`, `source_url`, and `models`. For Claude Code, check its supported
 model list for exact IDs and monitor its changelog and the Claude Platform model lifecycle
 for additions and retirements that apply to Claude plan sign-in. [Claude Code changelog](https://code.claude.com/docs/en/changelog) · [Claude model lifecycle](https://platform.claude.com/docs/en/about-claude/model-deprecations) · [Catalogue skill](../.agents/skills/catalogue/SKILL.md#agent-models)
 

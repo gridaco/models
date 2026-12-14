@@ -11,6 +11,19 @@ first written as in [gridaco/grida](https://github.com/gridaco/grida), so they
 keep that historical spelling (for example `imageInputMimes` rather than
 `image_input_mimes`).
 
+## `agents.openai-codex.client_version`
+
+Use the [latest stable Codex CLI release](https://github.com/openai/codex/releases/latest)
+when its `rust-vX.Y.Z` tag agrees with [`@openai/codex` on npm](https://www.npmjs.com/package/@openai/codex)
+under `latest`. Cite that exact GitHub release on the card. Exclude drafts and
+prereleases. Bundled clients can ship on a different schedule. Hold the recorded
+value if the channels disagree, either source is unavailable, or the version recedes.
+
+Codex [derives a discovery version from the running package](https://github.com/openai/codex/blob/8b7448bd1489ccff187abb4d59a35809f9fd020d/codex-rs/models-manager/src/lib.rs#L26-L32)
+and [requests the catalogue once for that version](https://github.com/openai/codex/blob/8b7448bd1489ccff187abb4d59a35809f9fd020d/codex-rs/models-manager/src/manager.rs#L932-L940).
+The selector minima in the upstream model catalogue answer a separate question.
+Never compute the CLI release from their maximum.
+
 ## `const OPENAI_IMAGE_INPUT_MIMES = [`
 
 Provider-family capabilities are kept private so catalogue entries remain

@@ -15,6 +15,25 @@ update for changed JSON Schemas; reviewers must also check semantic changes
 implemented elsewhere. Catalogue-only model, provider and price changes need no
 schema entry.
 
+## Codex client updates
+
+The [scheduled check](./.github/workflows/codex-client.yml) compares stable
+[release evidence](./catalogue/PROVENANCE.md#agentsopenai-codexclient_version)
+daily. A patch alone can warrant an update. Run `uv run scripts/update_codex_client.py`
+locally to propose the same card edit, then regenerate with `uv run scripts/build.py`.
+The workflow checks the generated files, tests and formatting before opening a
+data-only PR. It skips versions already proposed, including closed proposals.
+Maintainers review the source and diff and approve any pending CI runs.
+
+- Confirm both upstream sources agree on the full version. Review only the
+  client release and its source. Keep selector and service tier edits separate.
+- Land schema changes first. Check a consumer that reads the old snapshot and
+  the new one. Update readers pinned to closed schemas before publishing data.
+- Consumers own adoption and rollback for each adapter. Compare live discovery
+  on the same account for both versions, then verify a streamed reply and a tool
+  call through its result for an existing model and each newly offered model.
+  Check that the previous version can be restored. Keep account data private.
+
 ## Principles
 
 - **Every fact has a source.** Prices, limits, and release dates cite a first-party page.
