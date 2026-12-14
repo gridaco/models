@@ -11,6 +11,22 @@ An entry linked to an open PR does not mean the change has been released. See
 
 ## Schema v2
 
+### 2026-12-14 — Agent client release
+
+References [issue #79](https://github.com/gridaco/models/issues/79).
+
+**Change** adds an optional `client_version` object on an agent. Its `version`
+records a stable release including the patch. Its `source_url` identifies that
+release. The Codex card uses the matching OpenAI GitHub release.
+
+**Compatibility** is additive within v2. Existing documents remain valid. Omission
+means unknown. Per-selector `minimal_client_version` keeps its original meaning.
+
+**Migration** requires strict readers to admit the new agent field before
+adopting populated records. Use the schema from the same snapshot. Treat the
+observed release as a candidate for compatibility testing. Account discovery
+determines availability.
+
 ### 2026-12-13 — Codex selector minimum client version
 
 References [issue #76](https://github.com/gridaco/models/issues/76) and

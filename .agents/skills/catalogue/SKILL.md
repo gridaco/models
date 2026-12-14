@@ -53,6 +53,12 @@ the account and workspace. Record removals when first-party evidence shows a sel
 has retired for the agent on the documented access surface. A change in one account's
 picker can be a lead for research. [Codex speed](https://learn.chatgpt.com/docs/agent-configuration/speed)
 
+When refreshing Codex, follow [Codex client updates](../../../CONTRIBUTING.md#codex-client-updates).
+Compare the stable CLI release including its patch with the recorded agent
+`client_version`. Check the published `minimal_client_version` separately on
+each selector. A bundled app can have a different version. Keep the agent release
+update separate from selector, schema and consumer compatibility changes.
+
 Use public documents and tagged source for review. Catalogue maintenance uses no paid
 inference calls. Regenerate and check the JSON, and cite the additions and removals in the
 PR description.

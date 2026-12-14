@@ -35,6 +35,7 @@ from jsonschema.exceptions import SchemaError
 
 import build
 import cards
+from update_codex_client import codex_release_url
 
 ROOT = Path(__file__).resolve().parent.parent
 MODELS_JSON = ROOT / "catalogue" / "models.json"
@@ -620,6 +621,10 @@ def agent_model_errors(agent_models: Any, schema: Any, facts: Any) -> Iterator[s
     for agent_id, agent in agent_models["agents"].items():
         where = f"agents/{agent_id}"
         yield from source_url_errors(agent["source_url"], where)
+        if client := agent.get("client_version"):
+            yield from source_url_errors(client["source_url"], f"{where}/client_version")
+            if agent_id == "openai-codex" and client["source_url"] != codex_release_url(client["version"]):
+                yield f"{where}/client_version: expected the official Codex release URL for this version"
         for selector, model in agent["models"].items():
             model_where = f"{where}/models/{selector}"
             if model["canonical_model_id"] not in text_models:

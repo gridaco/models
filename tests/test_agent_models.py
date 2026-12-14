@@ -45,6 +45,35 @@ def test_exact_selectors_can_share_a_canonical_model(agent_models):
 
 
 @pytest.mark.parametrize(
+    "client",
+    [
+        None,
+        {"version": "0.177.4"},
+        {"source_url": SOURCE_URL},
+        {"version": "0.177.4", "source_url": "https://user@example.com/selection"},
+        *(
+            {"version": value, "source_url": SOURCE_URL}
+            for value in [177, "0.177", "0.177.4-rc", "0.177.04", "0.177.4\n", "０.177.4"]
+        ),
+    ],
+)
+def test_rejects_invalid_client_version(agent_models, client):
+    agent_models["agents"][AGENT_ID]["client_version"] = client
+    errors = list(check.agent_model_errors(agent_models, SCHEMA, FACTS))
+    assert errors and all(f"agents/{AGENT_ID}/client_version" in error for error in errors)
+
+
+def test_codex_requires_pinned_source_for_the_exact_release(agent_models):
+    agent = agent_models["agents"].pop(AGENT_ID)
+    agent_models["agents"]["openai-codex"] = agent
+    agent["client_version"] = {
+        "version": "0.177.4",
+        "source_url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
+    }
+    assert "official Codex release URL" in next(check.agent_model_errors(agent_models, SCHEMA, FACTS))
+
+
+@pytest.mark.parametrize(
     "version",
     [None, 177, "", "0.177", "0.177.0.1", "v0.177.0", "0.177.0-rc.1", "0.177.0\n", "０.177.0"],
 )
@@ -132,6 +161,9 @@ def test_build_preserves_selector_metadata_and_sorts_exact_keys(tmp_path, monkey
     card_path.write_text(f'''
 label = "Example Agent"
 source_url = "{SOURCE_URL}"
+[client_version]
+version = "0.177.4"
+source_url = "{SOURCE_URL}"
 [models."example/alias"]
 canonical_model_id = "{TEXT_ID}"
 source_url = "{SOURCE_URL}"
@@ -150,6 +182,7 @@ source_url = "{SOURCE_URL}"
     outputs, errors = build.build()
     assert errors == []
     document = json.loads(outputs[build.AGENTS_JSON])
+    assert document["agents"][AGENT_ID]["client_version"] == {"version": "0.177.4", "source_url": SOURCE_URL}
     models = document["agents"][AGENT_ID]["models"]
     assert list(models) == [SELECTOR, "example/alias"]
     expected = agent_models["agents"][AGENT_ID]["models"]

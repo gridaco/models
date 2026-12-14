@@ -30,6 +30,20 @@
       "properties": {
         "label": { "type": "string", "minLength": 1 },
         "source_url": { "$ref": "#/$defs/source_url" },
+        "client_version": {
+          "description": "Latest observed stable client release for this agent. Omission means unknown. Consumers verify compatibility before adoption.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["version", "source_url"],
+          "properties": {
+            "version": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+              "not": { "pattern": "[^0-9.]" }
+            },
+            "source_url": { "$ref": "#/$defs/source_url" }
+          }
+        },
         "models": {
           "description": "Model records keyed by exact primary selector for this agent card.",
           "type": "object",

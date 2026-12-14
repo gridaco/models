@@ -1,0 +1,83 @@
+name: Check for stable Codex releases
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: codex-client
+
+jobs:
+  propose:
+    if: github.repository == 'gridaco/models' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare the stable CLI release and npm package
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(python3 scripts/update_codex_client.py)"
+          if [[ -z "$version" ]]; then
+            echo "The recorded client is current."
+            exit 0
+          fi
+          branch="chore/codex-client-$version"
+          existing="$(gh pr list --state all --base main --head "$branch" --json url --jq '.[].url')"
+          if [[ -n "$existing" ]]; then
+            echo "Already proposed: $existing"
+            exit 0
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: astral-sh/setup-uv@v6
+        if: steps.candidate.outputs.version
+      # Token-created PRs may need maintainer approval before pull_request checks run.
+      - name: Regenerate and verify before proposing
+        if: steps.candidate.outputs.version
+        run: |
+          uv sync --locked
+          uv run scripts/build.py
+          uv run scripts/check.py
+          uv run scripts/build.py --check
+          uv run pytest
+          npx -y oxfmt@0.71.0 --check
+      - name: Propose a data-only update for maintainer review
+        if: steps.candidate.outputs.version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.candidate.outputs.version }}
+        run: |
+          branch="chore/codex-client-$VERSION"
+          gh auth setup-git
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          git add -- agents/openai-codex.toml catalogue/agents.json
+          if git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
+            # A previous run may have pushed but failed to open its PR. Only
+            # resume when the entire proposed diff still matches this run.
+            git diff --binary "HEAD...origin/$branch" > "$RUNNER_TEMP/proposal.diff"
+            git diff --cached --binary | cmp - "$RUNNER_TEMP/proposal.diff"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Record Codex CLI $VERSION"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          gh pr create --base main --head "$branch" --title "Record Codex CLI $VERSION" --body-file - <<EOF
+          The [Codex release](https://github.com/openai/codex/releases/tag/rust-v$VERSION) and
+          [npm package](https://www.npmjs.com/package/@openai/codex/v/$VERSION) agree.
+          This patch leaves the selector minima unchanged. Before adopting the candidate,
+          consumers should compare discovery on the same account and verify streaming
+          and a tool-call round trip on an existing model and each newly offered model.
+
+          Generation, catalogue checks, tests and formatting passed in the
+          [proposal run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID).
+          EOF
