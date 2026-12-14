@@ -38414,12 +38414,12 @@
         {
           "id": "/openapi/v1/image-to-3d",
           "input": "image",
-          "source_url": "https://docs.meshy.ai/en/api/v2/image-to-3d"
+          "source_url": "https://docs.meshy.ai/en/api/image-to-3d"
         },
         {
           "id": "/openapi/v1/multi-image-to-3d",
           "input": "multi_image",
-          "source_url": "https://docs.meshy.ai/en/api/v2/multi-image-to-3d"
+          "source_url": "https://docs.meshy.ai/en/api/multi-image-to-3d"
         }
       ]
     },
