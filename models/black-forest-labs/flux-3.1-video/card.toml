@@ -349,8 +349,200 @@ qualifications = [
   { source_url = "https://vercel.com/ai-gateway/models/bfl/flux-3.1-video", notes = "For 720p, 1080p, 2k and 4k, videoListDimensionPricing lists USD 0.12, 0.22, 0.28 and 0.41 per second for the base rows and 0.13, 0.23, 0.30 and 0.44 with hasVideoInput true. The rows lack a mode selector. Fast and image-only or audio-only reference prices remain unassigned." },
 ]
 
+[providers.grida]
+provider = "grida"
+id = "bfl/flux-3.1-video"
+url = "https://gateway.grida.ai/v1/models"
+
+[[providers.grida.endpoints]]
+id = "video.bfl.flux-3.1-video.quality.text"
+operation = "video.bfl.flux-3.1-video.quality.text"
+input = "text"
+source_url = "https://gateway.grida.ai/schemas/operations.json"
+request_schema_url = "https://gateway.grida.ai/schemas/operations.json#/$defs/video.bfl.flux-3.1-video.quality.text.input"
+result_schema_url = "https://gateway.grida.ai/schemas/operations.json#/$defs/single_video_result"
+interface = "videos"
+published_pricing = { "source_url" = "https://gateway.grida.ai/v1/models", "currency" = "USD", "components" = [
+  { "id" = "fal_output_units", "meter" = "fal_output_units", "unit" = "provider_unit", "per_quantity" = "1", "when" = {}, "quantity_rounding" = { "mode" = "none" }, "usd_per_unit" = "0.12" },
+] }
+
+[[providers.grida.endpoints.illustrative_costs]]
+amount = "0.60"
+currency = "USD"
+scenario = "One 5-second 720p quality video from text with synchronized audio."
+coverage = "One video. Actual measured units may vary. Other resolutions and operations are excluded."
+unit = "video"
+per_quantity = "1"
+label = "5s · 720p · Quality · text"
+
+[providers.grida.endpoints.illustrative_costs.provenance]
+description = "Manual GG estimate using five output seconds at the regular 720p rate of USD 0.12 per second. Actual charges depend on measured units."
+maintenance = "manual"
+reviewed_on = "2026-12-16"
+source_urls = [
+  "https://gateway.grida.ai/v1/models",
+  "https://gateway.grida.ai/schemas/operations.json#/$defs/video.bfl.flux-3.1-video.quality.text.input",
+  "https://fal.ai/flux-3.1-video",
+]
+
+[[providers.grida.endpoints]]
+id = "video.bfl.flux-3.1-video.quality.image"
+operation = "video.bfl.flux-3.1-video.quality.image"
+input = "image"
+source_url = "https://gateway.grida.ai/schemas/operations.json"
+request_schema_url = "https://gateway.grida.ai/schemas/operations.json#/$defs/video.bfl.flux-3.1-video.quality.image.input"
+result_schema_url = "https://gateway.grida.ai/schemas/operations.json#/$defs/single_video_result"
+interface = "videos"
+published_pricing = { "source_url" = "https://gateway.grida.ai/v1/models", "currency" = "USD", "components" = [
+  { "id" = "fal_output_units", "meter" = "fal_output_units", "unit" = "provider_unit", "per_quantity" = "1", "when" = {}, "quantity_rounding" = { "mode" = "none" }, "usd_per_unit" = "0.12" },
+] }
+
+[[providers.grida.endpoints.illustrative_costs]]
+amount = "0.60"
+currency = "USD"
+scenario = "One 5-second 720p quality video from one opening frame with synchronized audio."
+coverage = "One video. Actual measured units may vary. Other resolutions and operations are excluded."
+unit = "video"
+per_quantity = "1"
+label = "5s · 720p · Quality · one opening frame"
+
+[providers.grida.endpoints.illustrative_costs.provenance]
+description = "Manual GG estimate using five output seconds at the regular 720p rate of USD 0.12 per second. Actual charges depend on measured units."
+maintenance = "manual"
+reviewed_on = "2026-12-16"
+source_urls = [
+  "https://gateway.grida.ai/v1/models",
+  "https://gateway.grida.ai/schemas/operations.json#/$defs/video.bfl.flux-3.1-video.quality.image.input",
+  "https://fal.ai/flux-3.1-video",
+]
+
+[[providers.grida.endpoints]]
+id = "video.bfl.flux-3.1-video.quality.references"
+operation = "video.bfl.flux-3.1-video.quality.references"
+input = "text"
+source_url = "https://gateway.grida.ai/schemas/operations.json"
+request_schema_url = "https://gateway.grida.ai/schemas/operations.json#/$defs/video.bfl.flux-3.1-video.quality.references.input"
+result_schema_url = "https://gateway.grida.ai/schemas/operations.json#/$defs/single_video_result"
+interface = "videos"
+published_pricing = { "source_url" = "https://gateway.grida.ai/v1/models", "currency" = "USD", "components" = [
+  { "id" = "fal_output_units", "meter" = "fal_output_units", "unit" = "provider_unit", "per_quantity" = "1", "when" = {}, "quantity_rounding" = { "mode" = "none" }, "usd_per_unit" = "0.13" },
+] }
+
+[[providers.grida.endpoints.illustrative_costs]]
+amount = "0.65"
+currency = "USD"
+scenario = "One 5-second 720p quality video from one image reference with synchronized audio."
+coverage = "One video. Actual measured units may vary. Other resolutions and operations are excluded."
+unit = "video"
+per_quantity = "1"
+label = "5s · 720p · Quality · one image reference"
+
+[providers.grida.endpoints.illustrative_costs.provenance]
+description = "Manual GG estimate using five output seconds at the regular 720p rate of USD 0.13 per second. Actual charges depend on measured units."
+maintenance = "manual"
+reviewed_on = "2026-12-16"
+source_urls = [
+  "https://gateway.grida.ai/v1/models",
+  "https://gateway.grida.ai/schemas/operations.json#/$defs/video.bfl.flux-3.1-video.quality.references.input",
+  "https://fal.ai/flux-3.1-video",
+]
+
+[[providers.grida.endpoints]]
+id = "video.bfl.flux-3.1-video.fast.text"
+operation = "video.bfl.flux-3.1-video.fast.text"
+input = "text"
+source_url = "https://gateway.grida.ai/schemas/operations.json"
+request_schema_url = "https://gateway.grida.ai/schemas/operations.json#/$defs/video.bfl.flux-3.1-video.fast.text.input"
+result_schema_url = "https://gateway.grida.ai/schemas/operations.json#/$defs/single_video_result"
+interface = "videos"
+published_pricing = { "source_url" = "https://gateway.grida.ai/v1/models", "currency" = "USD", "components" = [
+  { "id" = "fal_output_units", "meter" = "fal_output_units", "unit" = "provider_unit", "per_quantity" = "1", "when" = {}, "quantity_rounding" = { "mode" = "none" }, "usd_per_unit" = "0.1" },
+] }
+
+[[providers.grida.endpoints.illustrative_costs]]
+amount = "0.50"
+currency = "USD"
+scenario = "One 5-second 720p fast video from text with synchronized audio."
+coverage = "One video. Actual measured units may vary. Other resolutions and operations are excluded."
+unit = "video"
+per_quantity = "1"
+label = "5s · 720p · Fast · text"
+
+[providers.grida.endpoints.illustrative_costs.provenance]
+description = "Manual GG estimate using five output seconds at the regular 720p rate of USD 0.10 per second. Actual charges depend on measured units."
+maintenance = "manual"
+reviewed_on = "2026-12-16"
+source_urls = [
+  "https://gateway.grida.ai/v1/models",
+  "https://gateway.grida.ai/schemas/operations.json#/$defs/video.bfl.flux-3.1-video.fast.text.input",
+  "https://fal.ai/flux-3.1-video",
+]
+
+[[providers.grida.endpoints]]
+id = "video.bfl.flux-3.1-video.fast.image"
+operation = "video.bfl.flux-3.1-video.fast.image"
+input = "image"
+source_url = "https://gateway.grida.ai/schemas/operations.json"
+request_schema_url = "https://gateway.grida.ai/schemas/operations.json#/$defs/video.bfl.flux-3.1-video.fast.image.input"
+result_schema_url = "https://gateway.grida.ai/schemas/operations.json#/$defs/single_video_result"
+interface = "videos"
+published_pricing = { "source_url" = "https://gateway.grida.ai/v1/models", "currency" = "USD", "components" = [
+  { "id" = "fal_output_units", "meter" = "fal_output_units", "unit" = "provider_unit", "per_quantity" = "1", "when" = {}, "quantity_rounding" = { "mode" = "none" }, "usd_per_unit" = "0.1" },
+] }
+
+[[providers.grida.endpoints.illustrative_costs]]
+amount = "0.50"
+currency = "USD"
+scenario = "One 5-second 720p fast video from one opening frame with synchronized audio."
+coverage = "One video. Actual measured units may vary. Other resolutions and operations are excluded."
+unit = "video"
+per_quantity = "1"
+label = "5s · 720p · Fast · one opening frame"
+
+[providers.grida.endpoints.illustrative_costs.provenance]
+description = "Manual GG estimate using five output seconds at the regular 720p rate of USD 0.10 per second. Actual charges depend on measured units."
+maintenance = "manual"
+reviewed_on = "2026-12-16"
+source_urls = [
+  "https://gateway.grida.ai/v1/models",
+  "https://gateway.grida.ai/schemas/operations.json#/$defs/video.bfl.flux-3.1-video.fast.image.input",
+  "https://fal.ai/flux-3.1-video",
+]
+
+[[providers.grida.endpoints]]
+id = "video.bfl.flux-3.1-video.fast.references"
+operation = "video.bfl.flux-3.1-video.fast.references"
+input = "text"
+source_url = "https://gateway.grida.ai/schemas/operations.json"
+request_schema_url = "https://gateway.grida.ai/schemas/operations.json#/$defs/video.bfl.flux-3.1-video.fast.references.input"
+result_schema_url = "https://gateway.grida.ai/schemas/operations.json#/$defs/single_video_result"
+interface = "videos"
+published_pricing = { "source_url" = "https://gateway.grida.ai/v1/models", "currency" = "USD", "components" = [
+  { "id" = "fal_output_units", "meter" = "fal_output_units", "unit" = "provider_unit", "per_quantity" = "1", "when" = {}, "quantity_rounding" = { "mode" = "none" }, "usd_per_unit" = "0.11" },
+] }
+
+[[providers.grida.endpoints.illustrative_costs]]
+amount = "0.55"
+currency = "USD"
+scenario = "One 5-second 720p fast video from one image reference with synchronized audio."
+coverage = "One video. Actual measured units may vary. Other resolutions and operations are excluded."
+unit = "video"
+per_quantity = "1"
+label = "5s · 720p · Fast · one image reference"
+
+[providers.grida.endpoints.illustrative_costs.provenance]
+description = "Manual GG estimate using five output seconds at the regular 720p rate of USD 0.11 per second. Actual charges depend on measured units."
+maintenance = "manual"
+reviewed_on = "2026-12-16"
+source_urls = [
+  "https://gateway.grida.ai/v1/models",
+  "https://gateway.grida.ai/schemas/operations.json#/$defs/video.bfl.flux-3.1-video.fast.references.input",
+  "https://fal.ai/flux-3.1-video",
+]
+
 [provider_coverage]
 bfl = { disposition = "listed", source_url = "https://docs.bfl.ai/flux_3_1/flux31_video_overview" }
 fal = { disposition = "listed", source_url = "https://api.fal.ai/v1/models?q=flux-3.1&limit=100" }
 openrouter = { disposition = "listed", source_url = "https://openrouter.ai/api/v1/videos/models" }
 vercel = { disposition = "listed", source_url = "https://ai-gateway.vercel.sh/v1/models/bfl/flux-3.1-video/endpoints" }
+grida = { disposition = "listed", source_url = "https://gateway.grida.ai/v1/models" }
