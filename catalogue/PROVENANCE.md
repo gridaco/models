@@ -2362,3 +2362,21 @@ style or revise lyrics. A downloaded track alone cannot resume an edit.
 [Google](https://aistudio.google.com/docs/music-generation#billing) and [OpenRouter](https://openrouter.ai/api/v1/models/google/lyria-4/endpoints) charge per request. OpenRouter’s
 zero token rates coexist with a positive request price. [Replicate](https://replicate.com/google/lyria-4)
 charges per output audio file and [returns audio alone](https://replicate.com/google/lyria-4/readme).
+
+## Gemini Decision 2 (2026-12-16)
+
+[Google released Decision 2 alongside Decision 1](https://aistudio.google.com/docs/changelog#12-15-2026) on
+December 15. The [dedicated model](https://aistudio.google.com/docs/models/gemini-decision-2) has no documented parent.
+[Google’s migration guide](https://aistudio.google.com/docs/decisions-api#calibration-migration) removes the former
+0.01–0.99 bounds for yes/no probabilities and replaces peak probability with
+spread-aware confidence for scores.
+
+The [Developer API](https://aistudio.google.com/api-reference/decisions/create-decision) uses `POST /v1beta/decisions`. Its
+[input-only price](https://aistudio.google.com/docs/pricing#gemini-decision-2) covers shared input and questions.
+[Cloud Preview](https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions) has distinct endpoints. Its [regional and Priority
+rates](https://cloud.google.com/model-garden/pricing) depend on location and request headers outside the JSON body.
+
+Use the [Vercel Decisions contract](https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-decisions) and [OpenRouter v1 schemas](https://openrouter.ai/openapi.json#/components/schemas/DecisionsV1Request)
+for the respective interfaces. Generic [Vercel](https://ai-gateway.vercel.sh/v1/models/google/gemini-decision-2/endpoints) reasoning metadata and
+[OpenRouter](https://openrouter.ai/api/v1/models/google/gemini-decision-2/endpoints) web search and completion metadata do not establish
+support for those operations on Decisions.

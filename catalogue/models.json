@@ -37066,6 +37066,291 @@
         }
       }
     },
+    "google/gemini-decision-2": {
+      "id": "google/gemini-decision-2",
+      "vendor": "google",
+      "label": "Gemini Decision 2",
+      "reference_provider": "google",
+      "release": {
+        "date": "2026-12-15",
+        "basis": "model",
+        "source_url": "https://aistudio.google.com/docs/changelog#12-15-2026"
+      },
+      "providers": {
+        "google": {
+          "provider": "google",
+          "id": "gemini-decision-2",
+          "url": "https://aistudio.google.com/docs/models/gemini-decision-2",
+          "source_url": "https://aistudio.google.com/docs/decisions-api",
+          "qualifications": [
+            {
+              "source_url": "https://aistudio.google.com/docs/decisions-api#input",
+              "notes": "Shared input can be a string, Content or Content[] containing text, images, audio, video and PDFs. Only the string shorthand fits input_forms. Question instructions are text only."
+            },
+            {
+              "source_url": "https://aistudio.google.com/docs/decisions-api#request",
+              "notes": "The response includes answers keyed by question name and usage. Blocked input returns a request-level HTTP 400."
+            },
+            {
+              "source_url": "https://aistudio.google.com/docs/decisions-api#calibration-migration",
+              "notes": "noul probabilities span [0, 1]. The score is the probability-weighted mean of zero-based level indices. Confidence reflects concentration around that score. Recalibrate thresholds when migrating from Decision 1."
+            },
+            {
+              "source_url": "https://aistudio.google.com/docs/decisions-api#limitations",
+              "notes": "Context caching, Batch, Flex and Priority are unavailable on the Developer API for Decisions."
+            }
+          ],
+          "capabilities": {
+            "source_url": "https://aistudio.google.com/docs/models/gemini-decision-2",
+            "image_input": true
+          },
+          "limits": {
+            "source_url": "https://aistudio.google.com/docs/decisions-api#limits",
+            "context_tokens": 262144
+          },
+          "endpoints": [
+            {
+              "id": "gemini-decision-2",
+              "input": "text",
+              "interface": "gemini_decisions",
+              "source_url": "https://aistudio.google.com/api-reference/decisions/create-decision"
+            }
+          ],
+          "token_pricing": {
+            "source_url": "https://aistudio.google.com/docs/pricing#gemini-decision-2",
+            "unit": "usd_per_token",
+            "scope": "Standard paid input across modalities. Shared content counts once plus instructions, criteria and formatting for each question. Output usage is zero and output pricing is inapplicable.",
+            "input": "0.0000001"
+          },
+          "decision_contract": {
+            "source_url": "https://aistudio.google.com/docs/decisions-api",
+            "input_forms": [
+              "string"
+            ],
+            "question_types": [
+              "noul",
+              "choice",
+              "score"
+            ],
+            "question_container": "named_object",
+            "maximum_questions": 1000,
+            "minimum_choices": 2,
+            "maximum_choices": 255,
+            "minimum_score_levels": 2,
+            "maximum_score_levels": 255
+          }
+        },
+        "vertex": {
+          "provider": "vertex",
+          "id": "gemini-decision-2",
+          "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/decision",
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions",
+          "qualifications": [
+            {
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions",
+              "notes": "Google Cloud Preview uses project and location scoped Decisions endpoints for global, us and eu. Shared input supports text, image, audio, video and PDF blocks. Questions form a named map."
+            },
+            {
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/decision",
+              "notes": "Priority PayGo uses the X-Vertex-AI-LLM-Shared-Request-Type: priority header. Preview does not include a data residency commitment for us or eu."
+            },
+            {
+              "source_url": "https://cloud.google.com/model-garden/pricing",
+              "notes": "USD per million input tokens (global, non-global) is 0.10 and 0.11 for Standard, 0.18 and 0.198 for Priority. Content and questions count toward usage."
+            }
+          ],
+          "capabilities": {
+            "source_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/decision",
+            "image_input": true
+          },
+          "limits": {
+            "source_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/decision",
+            "context_tokens": 262144
+          },
+          "endpoints": [
+            {
+              "id": "/v1beta1/projects/{project}/locations/{location}/decisions",
+              "input": "text",
+              "interface": "gemini_decisions",
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions"
+            }
+          ],
+          "token_pricing": {
+            "source_url": "https://cloud.google.com/model-garden/pricing",
+            "unit": "usd_per_token",
+            "scope": "Standard global input only. Non-global and Priority rates are specified in the binding qualifications.",
+            "input": "0.0000001"
+          },
+          "decision_contract": {
+            "source_url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions",
+            "question_types": [
+              "noul",
+              "choice",
+              "score"
+            ],
+            "question_container": "named_object",
+            "maximum_questions": 1000,
+            "minimum_choices": 2,
+            "maximum_choices": 255,
+            "minimum_score_levels": 2,
+            "maximum_score_levels": 255
+          }
+        },
+        "vercel": {
+          "provider": "vercel",
+          "id": "google/gemini-decision-2",
+          "url": "https://vercel.com/ai-gateway/models/gemini-decision-2",
+          "source_url": "https://vercel.com/changelog/gemini-decision-2-now-available-on-ai-gateway",
+          "qualifications": [
+            {
+              "source_url": "https://vercel.com/changelog/gemini-decision-2-now-available-on-ai-gateway",
+              "notes": "OpenAI-compatible Decisions and TypeSafe-compatible requests accept text and images. AI SDK 7 also accepts audio, video and PDFs. Up to 1,000 questions share the context window."
+            },
+            {
+              "source_url": "https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-decisions",
+              "notes": "The Decisions facade takes inline image data URLs. Choices accept strings and booleans but reject collisions between a boolean and its string spelling. A refusal can occupy an answer position and input is still billed."
+            }
+          ],
+          "capabilities": {
+            "source_url": "https://vercel.com/changelog/gemini-decision-2-now-available-on-ai-gateway",
+            "image_input": true
+          },
+          "limits": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models/google/gemini-decision-2/endpoints",
+            "context_tokens": 262144
+          },
+          "endpoints": [
+            {
+              "id": "google/gemini-decision-2",
+              "input": "text",
+              "interface": "decisions",
+              "source_url": "https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-decisions"
+            }
+          ],
+          "token_pricing": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models/google/gemini-decision-2/endpoints",
+            "unit": "usd_per_token",
+            "scope": "Published Decisions input and completion rates.",
+            "input": "0.0000001",
+            "output": "0"
+          },
+          "decision_contract": {
+            "source_url": "https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-decisions",
+            "question_types": [
+              "predicate",
+              "choice",
+              "score"
+            ],
+            "input_forms": [
+              "string",
+              "user_messages"
+            ],
+            "question_container": "array",
+            "image_input_forms": [
+              "data_url"
+            ],
+            "image_details": [
+              "low",
+              "high",
+              "auto",
+              "original"
+            ],
+            "maximum_images": 128,
+            "minimum_choices": 1,
+            "maximum_choices": 255,
+            "minimum_score_levels": 2,
+            "maximum_score_levels": 10,
+            "typed_choice_values": false,
+            "partial_refusals": true
+          }
+        },
+        "openrouter": {
+          "provider": "openrouter",
+          "id": "google/gemini-decision-2",
+          "url": "https://openrouter.ai/google/gemini-decision-2",
+          "source_url": "https://openrouter.ai/api/v1/models/google/gemini-decision-2/endpoints",
+          "qualifications": [
+            {
+              "source_url": "https://openrouter.ai/docs/guides/features/decisions",
+              "notes": "POST /api/v1/decisions uses state and keyed questions. The predicate alias returns an answer of type noul."
+            },
+            {
+              "source_url": "https://openrouter.ai/docs/guides/community/multimodal-decisions",
+              "notes": "Gemini Decision accepts image_url, input_audio, video_url and file in top-level state. Images and videos can use public HTTPS URLs. Document support includes PDF, CSV, Office and OpenDocument files subject to MIME and URL extension rules."
+            }
+          ],
+          "capabilities": {
+            "source_url": "https://openrouter.ai/docs/guides/community/multimodal-decisions",
+            "image_input": true
+          },
+          "limits": {
+            "source_url": "https://openrouter.ai/api/v1/models/google/gemini-decision-2/endpoints",
+            "context_tokens": 262144
+          },
+          "endpoints": [
+            {
+              "id": "google/gemini-decision-2",
+              "input": "text",
+              "interface": "openrouter_decisions",
+              "source_url": "https://openrouter.ai/docs/guides/features/decisions",
+              "request_schema_url": "https://openrouter.ai/openapi.json#/components/schemas/DecisionsV1Request",
+              "result_schema_url": "https://openrouter.ai/openapi.json#/components/schemas/DecisionsV1Response"
+            }
+          ],
+          "token_pricing": {
+            "source_url": "https://openrouter.ai/api/v1/models/google/gemini-decision-2/endpoints",
+            "unit": "usd_per_token",
+            "scope": "Published Decisions input and completion rates for both Google endpoints.",
+            "input": "0.0000001",
+            "output": "0"
+          },
+          "decision_contract": {
+            "source_url": "https://openrouter.ai/docs/guides/community/multimodal-decisions",
+            "question_types": [
+              "noul",
+              "choice",
+              "score"
+            ],
+            "input_forms": [
+              "state"
+            ],
+            "question_container": "named_object",
+            "image_input_forms": [
+              "data_url",
+              "http_url"
+            ],
+            "image_details": [
+              "auto",
+              "low",
+              "high"
+            ]
+          }
+        }
+      },
+      "provider_coverage": {
+        "google": {
+          "disposition": "listed",
+          "source_url": "https://aistudio.google.com/docs/models/gemini-decision-2"
+        },
+        "vertex": {
+          "disposition": "listed",
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/decision"
+        },
+        "vercel": {
+          "disposition": "listed",
+          "source_url": "https://ai-gateway.vercel.sh/v1/models/google/gemini-decision-2/endpoints"
+        },
+        "openrouter": {
+          "disposition": "listed",
+          "source_url": "https://openrouter.ai/api/v1/models/google/gemini-decision-2/endpoints"
+        },
+        "fal": {
+          "disposition": "excluded",
+          "source_url": "https://fal.ai/models",
+          "reason": "Catalogue coverage includes fal for media models only."
+        }
+      }
+    },
     "openai/gpt-6-luna-decisions": {
       "id": "openai/gpt-6-luna-decisions",
       "vendor": "openai",
