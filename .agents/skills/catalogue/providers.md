@@ -27,6 +27,23 @@ change a `basis: "model"` release date.
 On fal, the capability is often part of the ID (`…/image-to-video`, `…/edit`). A different
 capability on fal is a different endpoint, so it is a different binding.
 
+## Unversioned tools and discovery
+
+Match an unversioned tool by publisher and specific operation. Check existing
+cards, including endpoint-shaped IDs, before adding one. A new reseller or
+alias usually changes coverage. Compare the resolved endpoint IDs and contracts.
+Revisit the identity if the publisher documents a separately selectable version
+or variant. A shared card does not establish identical weights or results.
+Scope each call ID to its provider, even when two providers use the same string.
+
+Check the provider’s modality-specific list before recording an absence.
+For example, [OpenRouter’s default list](https://openrouter.ai/api/v1/models)
+can omit tools found in [Images](https://openrouter.ai/api/v1/images/models)
+or [all modalities](https://openrouter.ai/api/v1/models?output_modalities=all).
+Follow the discovery link to the [endpoint details](https://openrouter.ai/api/v1/images/models/recraft/remove-background/endpoints)
+and verify the operation, input count, formats, streaming and billing unit.
+A dated alias alone cannot establish the release of the original tool.
+
 ## Where to verify
 
 | source            | URL                                                                                                        |

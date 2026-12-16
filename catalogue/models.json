@@ -37998,9 +37998,20 @@
       "reference_provider": "recraft",
       "id": "recraft-ai/recraft-remove-background",
       "label": "Recraft Remove Background",
+      "vendor": "recraft-ai",
       "url": "https://replicate.com/recraft-ai/recraft-remove-background",
       "category": "image/tool/remove-background",
       "cost_usd": 0.01,
+      "type": "image",
+      "modalities": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "source_url": "https://www.recraft.ai/docs/api-reference/tools/remove-background",
       "release": {
         "basis": "provider_endpoint",
         "source_url": "https://replicate.com/recraft-ai/recraft-remove-background/versions",
@@ -38016,14 +38027,105 @@
             "type": "per_run_flat",
             "usd": 0.01,
             "source_url": "https://www.recraft.ai/docs/api-reference/tools/remove-background"
-          }
+          },
+          "qualifications": [
+            {
+              "source_url": "https://www.recraft.ai/docs/api-reference/tools/remove-background",
+              "notes": "One PNG, JPG, WebP or SVG under 20 MB and up to 16 MP, with sides of 256–4096 pixels. Smaller SVGs are scaled up. Send a URL or data URL as image_url, or upload an image file. Raster output defaults to lossless WebP with optional PNG. SVG input returns SVG."
+            }
+          ],
+          "endpoints": [
+            {
+              "id": "/v1/images/removeBackground",
+              "input": "image",
+              "source_url": "https://www.recraft.ai/docs/api-reference/openapi.json",
+              "request_schema_url": "https://www.recraft.ai/docs/api-reference/openapi.json#/paths/~1v1~1images~1removeBackground/post/requestBody/content/application~1json/schema",
+              "result_schema_url": "https://www.recraft.ai/docs/api-reference/openapi.json#/components/schemas/ProcessImageResponse"
+            }
+          ]
+        },
+        "openrouter": {
+          "provider": "openrouter",
+          "id": "recraft/remove-background",
+          "url": "https://openrouter.ai/recraft/remove-background",
+          "source_url": "https://openrouter.ai/api/v1/images/models/recraft/remove-background/endpoints",
+          "pricing": {
+            "type": "per_image_flat",
+            "usd": 0.01,
+            "source_url": "https://openrouter.ai/api/v1/images/models/recraft/remove-background/endpoints"
+          },
+          "qualifications": [
+            {
+              "source_url": "https://openrouter.ai/recraft/remove-background",
+              "notes": "No prompt required. Accepts one PNG, JPG, WebP or SVG up to 20 MB and 16 MP with a minimum short edge of 256 pixels. SVG output is unconfirmed."
+            },
+            {
+              "source_url": "https://openrouter.ai/api/v1/images/models/recraft/remove-background/endpoints",
+              "notes": "One input reference and one transparent result. No streaming. The billing unit is one output image."
+            }
+          ],
+          "endpoints": [
+            {
+              "id": "recraft/remove-background",
+              "input": "image",
+              "source_url": "https://openrouter.ai/api/v1/images/models/recraft/remove-background/endpoints",
+              "request_schema_url": "https://openrouter.ai/openapi.json#/components/schemas/ImageGenerationRequest",
+              "result_schema_url": "https://openrouter.ai/openapi.json#/components/schemas/ImageGenerationResponse"
+            }
+          ]
+        },
+        "fal": {
+          "provider": "fal",
+          "id": "recraft/remove-background",
+          "url": "https://fal.ai/models/recraft/remove-background",
+          "source_url": "https://fal.ai/models/recraft/remove-background/api",
+          "pricing": {
+            "type": "per_image_flat",
+            "usd": 0.01,
+            "source_url": "https://fal.ai/models/recraft/remove-background"
+          },
+          "qualifications": [
+            {
+              "source_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=recraft%2Fremove-background",
+              "notes": "image_url takes one PNG, JPG, WebP or SVG under 20 MB and up to 16 MP, with sides of 256–4096 pixels. Smaller SVGs are scaled up. The image field returns lossless WebP by default or PNG for raster input and SVG for SVG input. sync_mode requests a data URI."
+            }
+          ],
+          "endpoints": [
+            {
+              "id": "recraft/remove-background",
+              "input": "image",
+              "source_url": "https://fal.ai/models/recraft/remove-background/api",
+              "request_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=recraft%2Fremove-background#/components/schemas/RemoveBackgroundInput",
+              "result_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=recraft%2Fremove-background#/components/schemas/RemoveBackgroundOutput"
+            }
+          ]
+        },
+        "replicate": {
+          "provider": "replicate",
+          "id": "recraft-ai/recraft-remove-background",
+          "url": "https://replicate.com/recraft-ai/recraft-remove-background",
+          "source_url": "https://replicate.com/recraft-ai/recraft-remove-background/api/schema",
+          "pricing": {
+            "type": "per_image_flat",
+            "usd": 0.01,
+            "source_url": "https://replicate.com/recraft-ai/recraft-remove-background/api"
+          },
+          "qualifications": [
+            {
+              "source_url": "https://replicate.com/recraft-ai/recraft-remove-background/api/schema",
+              "notes": "The image URI accepts PNG, JPG or WebP up to 5 MB and 16 MP with sides of 256–4096 pixels. The result is one URI."
+            },
+            {
+              "source_url": "https://replicate.com/recraft-ai/recraft-remove-background",
+              "notes": "The output image is a transparent PNG. Pricing is per output image."
+            }
+          ]
         }
       },
       "provider_coverage": {
         "openrouter": {
-          "disposition": "not_listed",
-          "source_url": "https://openrouter.ai/api/v1/models",
-          "reason": "No matching model/version is listed in the inspected public model catalogue."
+          "disposition": "listed",
+          "source_url": "https://openrouter.ai/api/v1/images/models/recraft/remove-background/endpoints"
         },
         "vercel": {
           "disposition": "not_listed",
@@ -38031,13 +38133,16 @@
           "reason": "No matching model/version is listed in the inspected public Gateway model catalogue."
         },
         "fal": {
-          "disposition": "not_listed",
-          "source_url": "https://fal.ai/models",
-          "reason": "No matching model/version is listed in the inspected public media catalogue."
+          "disposition": "listed",
+          "source_url": "https://fal.ai/models/recraft/remove-background"
         },
         "recraft": {
           "disposition": "listed",
           "source_url": "https://www.recraft.ai/docs/api-reference/tools/remove-background"
+        },
+        "replicate": {
+          "disposition": "listed",
+          "source_url": "https://replicate.com/recraft-ai/recraft-remove-background"
         }
       }
     }
