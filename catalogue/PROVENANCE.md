@@ -2342,3 +2342,23 @@ input tokens. The Fast offering records the rates for requests served Fast.
 [Standard discovery](https://gateway.grida.ai/v1/models/openai/gpt-6.3-astra) ·
 [Fast discovery](https://gateway.grida.ai/v1/models/openai/gpt-6.3-astra-fast) ·
 [Grida Gateway reference](https://gateway.grida.ai/llms.txt#fast-mode).
+
+## Google Lyria 4 (2026-12-16)
+
+[Google’s release notes](https://aistudio.google.com/docs/changelog#12-15-2026) establish general availability on
+December 15. [Duration](https://aistudio.google.com/docs/music-generation) is prompt-guided. Streaming buffers the song until
+completion on both APIs. Edits can replace sections, extend either end, change
+style or revise lyrics. A downloaded track alone cannot resume an edit.
+
+- [Interactions](https://aistudio.google.com/docs/music-generation) returns text and base64 audio in model output steps.
+  WAV uses an audio response format with `mime_type` set to `audio/wav`.
+  Chaining with `previous_interaction_id` requires storage. Turns last 55 days,
+  but references to Files API uploads can break after 48 hours.
+- [generateContent](https://aistudio.google.com/docs/music-generation?generate-content=true) returns candidate parts. For WAV, set
+  `generationConfig.responseFormat.audio.mimeType` to `AUDIO_WAV`. Editing
+  requires the complete audio part including its encrypted `thought_signature`
+  (up to about 5 MB).
+
+[Google](https://aistudio.google.com/docs/music-generation#billing) and [OpenRouter](https://openrouter.ai/api/v1/models/google/lyria-4/endpoints) charge per request. OpenRouter’s
+zero token rates coexist with a positive request price. [Replicate](https://replicate.com/google/lyria-4)
+charges per output audio file and [returns audio alone](https://replicate.com/google/lyria-4/readme).

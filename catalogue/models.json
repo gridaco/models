@@ -31096,6 +31096,209 @@
         }
       }
     },
+    "google/lyria-4": {
+      "id": "google/lyria-4",
+      "vendor": "google",
+      "label": "Lyria 4",
+      "reference_provider": "google",
+      "type": "speech",
+      "modalities": {
+        "input": [
+          "text",
+          "audio"
+        ],
+        "output": [
+          "audio",
+          "text"
+        ]
+      },
+      "source_url": "https://aistudio.google.com/docs/models/lyria-4.md",
+      "url": "https://aistudio.google.com/docs/music-generation",
+      "short_description": "Generate or edit stereo songs with vocals, lyrics and optional instrumental references.",
+      "duration_label": "~45 seconds to 5 minutes",
+      "sample_rate_label": "48 kHz stereo",
+      "release": {
+        "date": "2026-12-15",
+        "basis": "model",
+        "source_url": "https://aistudio.google.com/docs/changelog#12-15-2026"
+      },
+      "output": {
+        "default_format": "mp3",
+        "formats": [
+          "mp3",
+          "wav"
+        ],
+        "sample_rate_hz": 48000,
+        "channels": 2
+      },
+      "providers": {
+        "google": {
+          "provider": "google",
+          "id": "lyria-4",
+          "url": "https://aistudio.google.com/docs/models/lyria-4.md",
+          "source_url": "https://aistudio.google.com/docs/music-generation",
+          "modalities": {
+            "input": [
+              "text",
+              "audio"
+            ],
+            "output": [
+              "audio",
+              "text"
+            ]
+          },
+          "limits": {
+            "source_url": "https://aistudio.google.com/docs/models/lyria-4.md",
+            "max_output_tokens": 65536
+          },
+          "qualifications": [
+            {
+              "source_url": "https://aistudio.google.com/docs/models/lyria-4.md",
+              "notes": "Requires v1beta. The input limit is 1,048,576 tokens. One optional instrumental MP3 or WAV can guide style (about 30 seconds) or supply the timeline for an arrangement."
+            },
+            {
+              "source_url": "https://aistudio.google.com/docs/music-generation#audio-reference",
+              "notes": "Upload one clip of 3–307 seconds. Singing, speech and humming in raw uploads are prohibited. Generated tracks can include vocals."
+            },
+            {
+              "source_url": "https://aistudio.google.com/docs/music-generation#output-format",
+              "notes": "One stereo track with a song plan and lyrics where applicable. Default MP3 is 192 kbps CBR, optional WAV is 16-bit PCM. Both carry SynthID and C2PA metadata."
+            },
+            {
+              "source_url": "https://aistudio.google.com/docs/music-generation#stem-edits",
+              "notes": "Isolate, add, remove or replace one stem per turn. The result is a single stereo track."
+            },
+            {
+              "source_url": "https://aistudio.google.com/docs/music-generation#billing",
+              "notes": "Paid tier only. Each generation, edit or branch is billed separately regardless of duration, even with zero output tokens. Safety blocks without audio are unbilled."
+            }
+          ],
+          "endpoints": [
+            {
+              "id": "/v1beta/interactions",
+              "input": "text",
+              "interface": "interactions",
+              "source_url": "https://aistudio.google.com/docs/music-generation"
+            },
+            {
+              "id": "/v1beta/models/lyria-4:generateContent",
+              "input": "text",
+              "interface": "generateContent",
+              "source_url": "https://aistudio.google.com/docs/music-generation?generate-content=true"
+            }
+          ],
+          "published_pricing": {
+            "source_url": "https://aistudio.google.com/docs/pricing#lyria-4",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "requests",
+                "unit": "request",
+                "usd_per_unit": "0.10"
+              }
+            ]
+          }
+        },
+        "openrouter": {
+          "provider": "openrouter",
+          "id": "google/lyria-4",
+          "url": "https://openrouter.ai/google/lyria-4",
+          "source_url": "https://openrouter.ai/api/v1/models/google/lyria-4/endpoints",
+          "modalities": {
+            "input": [
+              "text",
+              "audio"
+            ],
+            "output": [
+              "text",
+              "audio"
+            ]
+          },
+          "limits": {
+            "source_url": "https://openrouter.ai/api/v1/models/google/lyria-4/endpoints",
+            "context_tokens": 1048576,
+            "max_output_tokens": 65536
+          },
+          "qualifications": [
+            {
+              "source_url": "https://openrouter.ai/google/lyria-4",
+              "notes": "The model page describes stereo MP3 and optional instrumental references. WAV output and native edit continuation are unverified."
+            }
+          ],
+          "published_pricing": {
+            "source_url": "https://openrouter.ai/api/v1/models/google/lyria-4/endpoints",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "requests",
+                "unit": "request",
+                "usd_per_unit": "0.10"
+              }
+            ]
+          }
+        },
+        "replicate": {
+          "provider": "replicate",
+          "id": "google/lyria-4",
+          "url": "https://replicate.com/google/lyria-4",
+          "source_url": "https://replicate.com/google/lyria-4/api/schema",
+          "modalities": {
+            "input": [
+              "text",
+              "audio"
+            ],
+            "output": [
+              "audio"
+            ]
+          },
+          "qualifications": [
+            {
+              "source_url": "https://replicate.com/google/lyria-4/api/schema",
+              "notes": "Required prompt, optional audio URI, integer seed and output_format (mp3 by default or wav). The output is one audio URI."
+            },
+            {
+              "source_url": "https://replicate.com/google/lyria-4/readme",
+              "notes": "The song plan and lyrics appear in prediction logs only. Each prediction generates a new song without multi-turn editing."
+            }
+          ],
+          "published_pricing": {
+            "source_url": "https://replicate.com/google/lyria-4",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "output_audio_files",
+                "unit": "file",
+                "usd_per_unit": "0.10"
+              }
+            ]
+          }
+        }
+      },
+      "provider_coverage": {
+        "google": {
+          "disposition": "listed",
+          "source_url": "https://aistudio.google.com/docs/models/lyria-4.md"
+        },
+        "openrouter": {
+          "disposition": "listed",
+          "source_url": "https://openrouter.ai/api/v1/models/google/lyria-4/endpoints"
+        },
+        "replicate": {
+          "disposition": "listed",
+          "source_url": "https://replicate.com/google/lyria-4"
+        },
+        "fal": {
+          "disposition": "not_listed",
+          "source_url": "https://api.fal.ai/v1/models?q=lyria&limit=100",
+          "reason": "The Lyria search lists earlier releases through 3.5."
+        },
+        "vercel": {
+          "disposition": "not_listed",
+          "source_url": "https://ai-gateway.vercel.sh/v1/models",
+          "reason": "No Lyria 4 entry in the public model list."
+        }
+      }
+    },
     "music_v1": {
       "reference_provider": "elevenlabs",
       "id": "music_v1",
