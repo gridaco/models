@@ -2429,3 +2429,20 @@ For [Vercel](https://vercel.com/ai-gateway/models/bfl/flux-3.1-video), the list 
 selectors to resolve all [supported operations](https://ai-gateway.vercel.sh/v1/models/bfl/flux-3.1-video/endpoints) by mode. Keep those
 rows in qualifications. The live endpoint rates alone do not establish
 regular prices.
+
+## Grida FLUX 3.1 Video (2026-12-17)
+
+[Grida discovery](https://gateway.grida.ai/v1/models/bfl/flux-3.1-video)
+lists six operations on `POST /v1/videos`. Quality and Fast each support a
+prompt alone, an opening frame in `image`, or a prompt with one to eight
+`inputReferences`. The reference operations use the catalogue's `text` input
+category. Their [request schemas](https://gateway.grida.ai/schemas/operations.json)
+require references and accept images, video and audio. A single image in
+`inputReferences` selects reference pricing even when the same image could
+serve as an opening frame.
+
+The [published rates](https://gateway.grida.ai/v1/models) apply to measured
+provider units. Each endpoint records the rate selected by its mode and
+input form. The six estimates cover one five-second 720p video each.
+The schemas also accept 1080p, 1440p and 2160p, with durations from 5 to
+20 whole seconds. Actual charges depend on measured usage.
