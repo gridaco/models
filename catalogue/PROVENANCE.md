@@ -2397,6 +2397,20 @@ for the respective interfaces. Generic [Vercel](https://ai-gateway.vercel.sh/v1/
 [OpenRouter](https://openrouter.ai/api/v1/models/google/gemini-decision-2/endpoints) web search and completion metadata do not establish
 support for those operations on Decisions.
 
+## Grida Gemini Decision 2 discovery (2026-12-16)
+
+On December 16, [Grida discovery](https://gateway.grida.ai/v1/models) listed
+[`google/gemini-decision-2`](https://gateway.grida.ai/v1/models/google/gemini-decision-2)
+with a 262,144-token context, up to 32 questions and eight inline images.
+The only published rate is 0.0001 mills per input token, or USD 0.0000001
+per token (USD 0.10 per million). The unit is one token with no rounding.
+
+The [Decisions schema](https://gateway.grida.ai/schemas/decisions.json) and
+[API reference](https://gateway.grida.ai/llms.txt) describe `POST /v1/decisions`
+with string or user-message input and ordered predicate, choice and score
+questions. A choice accepts strings and booleans but rejects a boolean and its
+string spelling together. Individual answers can be refusals.
+
 ## FLUX 3.1 Video (2026-12-16)
 
 The [BFL release index](https://bfl.ai/blog) dates the [API launch](https://bfl.ai/blog/flux-3-1-video) to December 9.
