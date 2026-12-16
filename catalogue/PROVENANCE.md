@@ -2342,3 +2342,60 @@ input tokens. The Fast offering records the rates for requests served Fast.
 [Standard discovery](https://gateway.grida.ai/v1/models/openai/gpt-6.3-astra) ·
 [Fast discovery](https://gateway.grida.ai/v1/models/openai/gpt-6.3-astra-fast) ·
 [Grida Gateway reference](https://gateway.grida.ai/llms.txt#fast-mode).
+
+## Google Lyria 4 (2026-12-16)
+
+[Google’s release notes](https://aistudio.google.com/docs/changelog#12-15-2026) establish general availability on
+December 15. [Duration](https://aistudio.google.com/docs/music-generation) is prompt-guided. Streaming buffers the song until
+completion on both APIs. Edits can replace sections, extend either end, change
+style or revise lyrics. A downloaded track alone cannot resume an edit.
+
+- [Interactions](https://aistudio.google.com/docs/music-generation) returns text and base64 audio in model output steps.
+  WAV uses an audio response format with `mime_type` set to `audio/wav`.
+  Chaining with `previous_interaction_id` requires storage. Turns last 55 days,
+  but references to Files API uploads can break after 48 hours.
+- [generateContent](https://aistudio.google.com/docs/music-generation?generate-content=true) returns candidate parts. For WAV, set
+  `generationConfig.responseFormat.audio.mimeType` to `AUDIO_WAV`. Editing
+  requires the complete audio part including its encrypted `thought_signature`
+  (up to about 5 MB).
+
+[Google](https://aistudio.google.com/docs/music-generation#billing) and [OpenRouter](https://openrouter.ai/api/v1/models/google/lyria-4/endpoints) charge per request. OpenRouter’s
+zero token rates coexist with a positive request price. [Replicate](https://replicate.com/google/lyria-4)
+charges per output audio file and [returns audio alone](https://replicate.com/google/lyria-4/readme).
+
+## Gemini Decision 2 (2026-12-16)
+
+[Google released Decision 2 alongside Decision 1](https://aistudio.google.com/docs/changelog#12-15-2026) on
+December 15. The [dedicated model](https://aistudio.google.com/docs/models/gemini-decision-2) has no documented parent.
+[Google’s migration guide](https://aistudio.google.com/docs/decisions-api#calibration-migration) removes the former
+0.01–0.99 bounds for yes/no probabilities and replaces peak probability with
+spread-aware confidence for scores.
+
+The [Developer API](https://aistudio.google.com/api-reference/decisions/create-decision) uses `POST /v1beta/decisions`. Its
+[input-only price](https://aistudio.google.com/docs/pricing#gemini-decision-2) covers shared input and questions.
+[Cloud Preview](https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions) has distinct endpoints. Its [regional and Priority
+rates](https://cloud.google.com/model-garden/pricing) depend on location and request headers outside the JSON body.
+
+Use the [Vercel Decisions contract](https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-decisions) and [OpenRouter v1 schemas](https://openrouter.ai/openapi.json#/components/schemas/DecisionsV1Request)
+for the respective interfaces. Generic [Vercel](https://ai-gateway.vercel.sh/v1/models/google/gemini-decision-2/endpoints) reasoning metadata and
+[OpenRouter](https://openrouter.ai/api/v1/models/google/gemini-decision-2/endpoints) web search and completion metadata do not establish
+support for those operations on Decisions.
+
+## FLUX 3.1 Video (2026-12-16)
+
+The [BFL release index](https://bfl.ai/blog) dates the [API launch](https://bfl.ai/blog/flux-3-1-video) to December 9.
+Quality and Fast share [one native request schema](https://api.bfl.ai/openapi.json#/components/schemas/Flux31VideoInputs).
+The [poll result](https://api.bfl.ai/openapi.json#/paths/~1v1~1get_result) differs from the submission
+acknowledgment. [BFL list prices](https://bfl.ai/pricing) round partial output seconds up.
+[Reference billing](https://docs.bfl.ai/quick_start/pricing) applies even with only image references.
+
+[fal’s list prices](https://fal.ai/flux-3.1-video) apply separately to [six queue endpoints](https://api.fal.ai/v1/models?q=flux-3.1&limit=100).
+The reference routes use the required text prompt plus a mixed set of media.
+Each result link describes the completed video. [OpenRouter](https://openrouter.ai/black-forest-labs/flux-3-1-video) uses
+`quality` and [separate output and reference SKUs](https://openrouter.ai/api/v1/videos/models). Rounding is
+provider-specific. Only BFL’s components specify ceiling to a whole second.
+
+For [Vercel](https://vercel.com/ai-gateway/models/bfl/flux-3.1-video), the list rows distinguish video input but lack the
+selectors to resolve all [supported operations](https://ai-gateway.vercel.sh/v1/models/bfl/flux-3.1-video/endpoints) by mode. Keep those
+rows in qualifications. The live endpoint rates alone do not establish
+regular prices.

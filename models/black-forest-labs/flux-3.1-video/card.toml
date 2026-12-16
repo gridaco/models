@@ -1,0 +1,356 @@
+id = "bfl/flux-3.1-video"
+section = "video.models"
+vendor = "black-forest-labs"
+label = "FLUX 3.1 Video"
+reference_provider = "bfl"
+type = "video"
+modalities = { input = ["text", "image", "video", "audio"], output = ["video"] }
+source_url = "https://docs.bfl.ai/flux_3_1/flux31_video_overview"
+url = "https://bfl.ai/blog/flux-3-1-video"
+short_description = "Generate or edit video with synchronized sound from a prompt, opening frame or mixed references."
+audio = true
+min_duration = 5
+max_duration = 20
+
+[release]
+date = "2026-12-09"
+basis = "model"
+source_url = "https://bfl.ai/blog"
+
+[providers.bfl]
+provider = "bfl"
+id = "flux-3.1-video"
+url = "https://docs.bfl.ai/flux_3_1/flux31_video_overview"
+source_url = "https://api.bfl.ai/openapi.json"
+qualifications = [
+  { source_url = "https://docs.bfl.ai/flux_3_1/flux31_video_overview", notes = "One 24 fps MP4 with synchronized sound. Duration and aspect ratio default to auto. Specify 5–20 whole seconds and one of eight ratios. HD at 16:9 is 1280 × 704. Higher classes use upsampling. Poll the supplied URL or use a webhook. The signed result.sample link expires after one hour." },
+  { source_url = "https://api.bfl.ai/openapi.json#/components/schemas/Flux31VideoInputs", notes = "A prompt is required. Omit media for text generation, supply one start_frame or send references. Mode defaults to quality and resolution to hd. No input seed or generate_audio switch is defined." },
+  { source_url = "https://docs.bfl.ai/flux_3_1/flux31_video_references", notes = "Send 1–8 mixed references by URL or base64, numbered from 1 within each type. Maximum file sizes are 20 MB for images or audio and 50 MB for video. Only the first 20 seconds of each clip are used. Long references and output can exceed a combined budget. Sending start_frame with references returns HTTP 422." },
+  { source_url = "https://docs.bfl.ai/flux_3_1/flux31_video_edit_and_animate", notes = "To edit a clip, include it as a video reference and describe the changes in the prompt." },
+  { source_url = "https://docs.bfl.ai/quick_start/pricing", notes = "Any references, including images alone, select reference rates. A start frame uses the text rate. Sound and individual references add no separate fees. Automatic duration settles on generated length." },
+]
+
+[[providers.bfl.endpoints]]
+id = "flux-3.1-video"
+input = "text"
+source_url = "https://docs.bfl.ai/flux_3_1/flux31_video_overview"
+request_schema_url = "https://api.bfl.ai/openapi.json#/components/schemas/Flux31VideoInputs"
+result_schema_url = "https://api.bfl.ai/openapi.json#/paths/~1v1~1get_result/get/responses/200/content/application~1json/schema"
+
+[providers.bfl.published_pricing]
+source_url = "https://bfl.ai/pricing"
+currency = "USD"
+components = [
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.12", when = { properties = { resolution = { const = "hd" }, mode = { const = "quality" }, references = { type = "null" } } }, quantity_rounding = { mode = "ceil", increment = "1" } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.22", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "fhd" }, mode = { const = "quality" }, references = { type = "null" } } }, quantity_rounding = { mode = "ceil", increment = "1" } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.28", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "qhd" }, mode = { const = "quality" }, references = { type = "null" } } }, quantity_rounding = { mode = "ceil", increment = "1" } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.41", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "uhd" }, mode = { const = "quality" }, references = { type = "null" } } }, quantity_rounding = { mode = "ceil", increment = "1" } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.10", when = { required = [
+    "mode",
+  ], properties = { resolution = { const = "hd" }, mode = { const = "fast" }, references = { type = "null" } } }, quantity_rounding = { mode = "ceil", increment = "1" } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.20", when = { required = [
+    "resolution",
+    "mode",
+  ], properties = { resolution = { const = "fhd" }, mode = { const = "fast" }, references = { type = "null" } } }, quantity_rounding = { mode = "ceil", increment = "1" } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.26", when = { required = [
+    "resolution",
+    "mode",
+  ], properties = { resolution = { const = "qhd" }, mode = { const = "fast" }, references = { type = "null" } } }, quantity_rounding = { mode = "ceil", increment = "1" } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.39", when = { required = [
+    "resolution",
+    "mode",
+  ], properties = { resolution = { const = "uhd" }, mode = { const = "fast" }, references = { type = "null" } } }, quantity_rounding = { mode = "ceil", increment = "1" } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.13", when = { required = [
+    "references",
+  ], properties = { resolution = { const = "hd" }, mode = { const = "quality" }, references = { type = "array", minItems = 1 } } }, quantity_rounding = { mode = "ceil", increment = "1" } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.23", when = { required = [
+    "resolution",
+    "references",
+  ], properties = { resolution = { const = "fhd" }, mode = { const = "quality" }, references = { type = "array", minItems = 1 } } }, quantity_rounding = { mode = "ceil", increment = "1" } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.30", when = { required = [
+    "resolution",
+    "references",
+  ], properties = { resolution = { const = "qhd" }, mode = { const = "quality" }, references = { type = "array", minItems = 1 } } }, quantity_rounding = { mode = "ceil", increment = "1" } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.44", when = { required = [
+    "resolution",
+    "references",
+  ], properties = { resolution = { const = "uhd" }, mode = { const = "quality" }, references = { type = "array", minItems = 1 } } }, quantity_rounding = { mode = "ceil", increment = "1" } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.11", when = { required = [
+    "mode",
+    "references",
+  ], properties = { resolution = { const = "hd" }, mode = { const = "fast" }, references = { type = "array", minItems = 1 } } }, quantity_rounding = { mode = "ceil", increment = "1" } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.21", when = { required = [
+    "resolution",
+    "mode",
+    "references",
+  ], properties = { resolution = { const = "fhd" }, mode = { const = "fast" }, references = { type = "array", minItems = 1 } } }, quantity_rounding = { mode = "ceil", increment = "1" } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.28", when = { required = [
+    "resolution",
+    "mode",
+    "references",
+  ], properties = { resolution = { const = "qhd" }, mode = { const = "fast" }, references = { type = "array", minItems = 1 } } }, quantity_rounding = { mode = "ceil", increment = "1" } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.42", when = { required = [
+    "resolution",
+    "mode",
+    "references",
+  ], properties = { resolution = { const = "uhd" }, mode = { const = "fast" }, references = { type = "array", minItems = 1 } } }, quantity_rounding = { mode = "ceil", increment = "1" } },
+]
+
+[providers.fal]
+provider = "fal"
+id = "blackforestlabs/flux-3.1/text-to-video"
+url = "https://fal.ai/flux-3.1-video"
+source_url = "https://api.fal.ai/v1/models?q=flux-3.1&limit=100"
+qualifications = [
+  { source_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Fimage-to-video", notes = "The opening frame uses image_url. Submission returns queue status. The final result includes video.url and may include a seed." },
+  { source_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Freference-to-video", notes = "The reference endpoints require a prompt and 1–8 total items across image_urls, video_urls and audio_urls. A video reference allows editing. Audio clips can be up to 60 seconds. Only the first 20 seconds of each video or audio clip are used." },
+]
+
+[[providers.fal.endpoints]]
+id = "blackforestlabs/flux-3.1/text-to-video"
+input = "text"
+source_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Ftext-to-video"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Ftext-to-video#/components/schemas/Flux31TextToVideoInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Ftext-to-video#/components/schemas/Flux31TextToVideoOutput"
+
+[providers.fal.endpoints.published_pricing]
+source_url = "https://fal.ai/flux-3.1-video"
+currency = "USD"
+components = [
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.12", when = { properties = { resolution = { const = "720p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.22", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1080p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.28", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1440p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.41", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "2160p" } } } },
+]
+
+[[providers.fal.endpoints]]
+id = "blackforestlabs/flux-3.1/image-to-video"
+input = "image"
+source_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Fimage-to-video"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Fimage-to-video#/components/schemas/Flux31ImageToVideoInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Fimage-to-video#/components/schemas/Flux31ImageToVideoOutput"
+
+[providers.fal.endpoints.published_pricing]
+source_url = "https://fal.ai/flux-3.1-video"
+currency = "USD"
+components = [
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.12", when = { properties = { resolution = { const = "720p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.22", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1080p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.28", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1440p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.41", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "2160p" } } } },
+]
+
+[[providers.fal.endpoints]]
+id = "blackforestlabs/flux-3.1/reference-to-video"
+input = "text"
+source_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Freference-to-video"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Freference-to-video#/components/schemas/Flux31ReferenceToVideoInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Freference-to-video#/components/schemas/Flux31ReferenceToVideoOutput"
+
+[providers.fal.endpoints.published_pricing]
+source_url = "https://fal.ai/flux-3.1-video"
+currency = "USD"
+components = [
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.13", when = { properties = { resolution = { const = "720p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.23", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1080p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.30", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1440p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.44", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "2160p" } } } },
+]
+
+[[providers.fal.endpoints]]
+id = "blackforestlabs/flux-3.1/fast/text-to-video"
+input = "text"
+source_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Ffast%2Ftext-to-video"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Ffast%2Ftext-to-video#/components/schemas/Flux31FastTextToVideoInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Ffast%2Ftext-to-video#/components/schemas/Flux31FastTextToVideoOutput"
+
+[providers.fal.endpoints.published_pricing]
+source_url = "https://fal.ai/flux-3.1-video"
+currency = "USD"
+components = [
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.10", when = { properties = { resolution = { const = "720p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.20", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1080p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.26", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1440p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.39", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "2160p" } } } },
+]
+
+[[providers.fal.endpoints]]
+id = "blackforestlabs/flux-3.1/fast/image-to-video"
+input = "image"
+source_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Ffast%2Fimage-to-video"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Ffast%2Fimage-to-video#/components/schemas/Flux31FastImageToVideoInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Ffast%2Fimage-to-video#/components/schemas/Flux31FastImageToVideoOutput"
+
+[providers.fal.endpoints.published_pricing]
+source_url = "https://fal.ai/flux-3.1-video"
+currency = "USD"
+components = [
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.10", when = { properties = { resolution = { const = "720p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.20", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1080p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.26", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1440p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.39", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "2160p" } } } },
+]
+
+[[providers.fal.endpoints]]
+id = "blackforestlabs/flux-3.1/fast/reference-to-video"
+input = "text"
+source_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Ffast%2Freference-to-video"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Ffast%2Freference-to-video#/components/schemas/Flux31FastReferenceToVideoInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs%2Fflux-3.1%2Ffast%2Freference-to-video#/components/schemas/Flux31FastReferenceToVideoOutput"
+
+[providers.fal.endpoints.published_pricing]
+source_url = "https://fal.ai/flux-3.1-video"
+currency = "USD"
+components = [
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.11", when = { properties = { resolution = { const = "720p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.21", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1080p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.28", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1440p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.42", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "2160p" } } } },
+]
+
+[providers.openrouter]
+provider = "openrouter"
+id = "black-forest-labs/flux-3-1-video"
+url = "https://openrouter.ai/black-forest-labs/flux-3-1-video"
+source_url = "https://openrouter.ai/api/v1/videos/models"
+qualifications = [
+  { source_url = "https://openrouter.ai/black-forest-labs/flux-3-1-video", notes = "quality defaults to high (Quality). Set low for Fast. Supplying references selects the higher reference rate." },
+  { source_url = "https://openrouter.ai/api/v1/videos/models", notes = "The model supports first_frame in frame_images, mixed input_references and resolutions 720p, 1080p, 2K and 4K. The price components use the published cents per output second converted to USD for explicit resolutions." },
+]
+
+[[providers.openrouter.endpoints]]
+id = "black-forest-labs/flux-3-1-video"
+input = "text"
+source_url = "https://openrouter.ai/black-forest-labs/flux-3-1-video"
+request_schema_url = "https://openrouter.ai/openapi.json#/components/schemas/VideoGenerationRequest"
+result_schema_url = "https://openrouter.ai/openapi.json#/components/schemas/VideoGenerationResponse"
+
+[providers.openrouter.published_pricing]
+source_url = "https://openrouter.ai/api/v1/videos/models"
+currency = "USD"
+components = [
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.12", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "720p" }, quality = { const = "high" }, input_references = { type = "array", maxItems = 0 } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.22", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1080p" }, quality = { const = "high" }, input_references = { type = "array", maxItems = 0 } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.28", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "2K" }, quality = { const = "high" }, input_references = { type = "array", maxItems = 0 } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.41", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "4K" }, quality = { const = "high" }, input_references = { type = "array", maxItems = 0 } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.10", when = { required = [
+    "resolution",
+    "quality",
+  ], properties = { resolution = { const = "720p" }, quality = { const = "low" }, input_references = { type = "array", maxItems = 0 } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.20", when = { required = [
+    "resolution",
+    "quality",
+  ], properties = { resolution = { const = "1080p" }, quality = { const = "low" }, input_references = { type = "array", maxItems = 0 } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.26", when = { required = [
+    "resolution",
+    "quality",
+  ], properties = { resolution = { const = "2K" }, quality = { const = "low" }, input_references = { type = "array", maxItems = 0 } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.39", when = { required = [
+    "resolution",
+    "quality",
+  ], properties = { resolution = { const = "4K" }, quality = { const = "low" }, input_references = { type = "array", maxItems = 0 } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.13", when = { required = [
+    "resolution",
+    "input_references",
+  ], properties = { resolution = { const = "720p" }, quality = { const = "high" }, input_references = { type = "array", minItems = 1 } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.23", when = { required = [
+    "resolution",
+    "input_references",
+  ], properties = { resolution = { const = "1080p" }, quality = { const = "high" }, input_references = { type = "array", minItems = 1 } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.30", when = { required = [
+    "resolution",
+    "input_references",
+  ], properties = { resolution = { const = "2K" }, quality = { const = "high" }, input_references = { type = "array", minItems = 1 } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.44", when = { required = [
+    "resolution",
+    "input_references",
+  ], properties = { resolution = { const = "4K" }, quality = { const = "high" }, input_references = { type = "array", minItems = 1 } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.11", when = { required = [
+    "resolution",
+    "quality",
+    "input_references",
+  ], properties = { resolution = { const = "720p" }, quality = { const = "low" }, input_references = { type = "array", minItems = 1 } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.21", when = { required = [
+    "resolution",
+    "quality",
+    "input_references",
+  ], properties = { resolution = { const = "1080p" }, quality = { const = "low" }, input_references = { type = "array", minItems = 1 } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.28", when = { required = [
+    "resolution",
+    "quality",
+    "input_references",
+  ], properties = { resolution = { const = "2K" }, quality = { const = "low" }, input_references = { type = "array", minItems = 1 } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.42", when = { required = [
+    "resolution",
+    "quality",
+    "input_references",
+  ], properties = { resolution = { const = "4K" }, quality = { const = "low" }, input_references = { type = "array", minItems = 1 } } } },
+]
+
+[providers.vercel]
+provider = "vercel"
+id = "bfl/flux-3.1-video"
+url = "https://vercel.com/ai-gateway/models/bfl/flux-3.1-video"
+source_url = "https://ai-gateway.vercel.sh/v1/models/bfl/flux-3.1-video/endpoints"
+type = "video"
+modalities = { input = ["text", "audio", "image", "video"], output = ["video"] }
+qualifications = [
+  { source_url = "https://ai-gateway.vercel.sh/v1/models/bfl/flux-3.1-video/endpoints", notes = "Lists text-to-video, image-to-video, reference-to-video and video-editing. At most eight total inputs and one output video." },
+  { source_url = "https://vercel.com/ai-gateway/models/bfl/flux-3.1-video", notes = "For 720p, 1080p, 2k and 4k, videoListDimensionPricing lists USD 0.12, 0.22, 0.28 and 0.41 per second for the base rows and 0.13, 0.23, 0.30 and 0.44 with hasVideoInput true. The rows lack a mode selector. Fast and image-only or audio-only reference prices remain unassigned." },
+]
+
+[provider_coverage]
+bfl = { disposition = "listed", source_url = "https://docs.bfl.ai/flux_3_1/flux31_video_overview" }
+fal = { disposition = "listed", source_url = "https://api.fal.ai/v1/models?q=flux-3.1&limit=100" }
+openrouter = { disposition = "listed", source_url = "https://openrouter.ai/api/v1/videos/models" }
+vercel = { disposition = "listed", source_url = "https://ai-gateway.vercel.sh/v1/models/bfl/flux-3.1-video/endpoints" }
