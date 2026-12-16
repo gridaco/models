@@ -2380,3 +2380,22 @@ Use the [Vercel Decisions contract](https://vercel.com/docs/ai-gateway/sdks-and-
 for the respective interfaces. Generic [Vercel](https://ai-gateway.vercel.sh/v1/models/google/gemini-decision-2/endpoints) reasoning metadata and
 [OpenRouter](https://openrouter.ai/api/v1/models/google/gemini-decision-2/endpoints) web search and completion metadata do not establish
 support for those operations on Decisions.
+
+## FLUX 3.1 Video (2026-12-16)
+
+The [BFL release index](https://bfl.ai/blog) dates the [API launch](https://bfl.ai/blog/flux-3-1-video) to December 9.
+Quality and Fast share [one native request schema](https://api.bfl.ai/openapi.json#/components/schemas/Flux31VideoInputs).
+The [poll result](https://api.bfl.ai/openapi.json#/paths/~1v1~1get_result) differs from the submission
+acknowledgment. [BFL list prices](https://bfl.ai/pricing) round partial output seconds up.
+[Reference billing](https://docs.bfl.ai/quick_start/pricing) applies even with only image references.
+
+[fal’s list prices](https://fal.ai/flux-3.1-video) apply separately to [six queue endpoints](https://api.fal.ai/v1/models?q=flux-3.1&limit=100).
+The reference routes use the required text prompt plus a mixed set of media.
+Each result link describes the completed video. [OpenRouter](https://openrouter.ai/black-forest-labs/flux-3-1-video) uses
+`quality` and [separate output and reference SKUs](https://openrouter.ai/api/v1/videos/models). Rounding is
+provider-specific. Only BFL’s components specify ceiling to a whole second.
+
+For [Vercel](https://vercel.com/ai-gateway/models/bfl/flux-3.1-video), the list rows distinguish video input but lack the
+selectors to resolve all [supported operations](https://ai-gateway.vercel.sh/v1/models/bfl/flux-3.1-video/endpoints) by mode. Keep those
+rows in qualifications. The live endpoint rates alone do not establish
+regular prices.
