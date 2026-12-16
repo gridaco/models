@@ -1592,6 +1592,22 @@ endpoints use output-second pricing instead: USD 0.03/0.10/0.15/0.30 at
 The stable variant is absent from OpenRouter video discovery and Vercel model
 discovery; Vercel's separately listed preview is not represented as stable 1.1.
 
+## Recraft Remove Background (2026-12-16)
+
+[Recraft](https://www.recraft.ai/docs/api-reference/tools/remove-background) publishes this unversioned operation. Keep
+`recraft-ai/recraft-remove-background` as the existing [Replicate identity](https://replicate.com/recraft-ai/recraft-remove-background).
+The [dated OpenRouter alias](https://openrouter.ai/api/v1/images/models/recraft/remove-background-20261203/endpoints) resolves to the same
+[OpenRouter endpoint](https://openrouter.ai/api/v1/images/models/recraft/remove-background/endpoints). Neither the alias nor a reseller listing dates
+the original release. The [Replicate endpoint history](https://replicate.com/recraft-ai/recraft-remove-background/versions) still has no
+verified release day in this catalogue.
+
+The legacy cost estimate remains separate from regular prices. Recraft charges
+per request, [fal](https://fal.ai/models/recraft/remove-background) per image, and [OpenRouter](https://openrouter.ai/api/v1/images/models/recraft/remove-background/endpoints) and
+[Replicate](https://replicate.com/recraft-ai/recraft-remove-background/api) per output image. Only Recraft and [fal](https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=recraft%2Fremove-background) explicitly
+document SVG output for SVG input. Recraft’s schema links describe JSON.
+The [same operation](https://www.recraft.ai/docs/api-reference/openapi.json#/paths/~1v1~1images~1removeBackground/post)
+also documents multipart file upload.
+
 ## Image endpoint qualifications (2026-10-15)
 
 [Muse Image](https://fal.ai/models/meta/muse-image/text-to-image/api) uses ratios
