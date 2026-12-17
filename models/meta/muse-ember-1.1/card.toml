@@ -1,0 +1,190 @@
+id = "meta/muse-ember-1.1"
+section = "text.catalog"
+vendor = "meta"
+label = "Muse Ember 1.1"
+type = "language"
+source_url = "https://dev.meta.ai/docs/muse-ember"
+reference_provider = "meta"
+modalities = { input = ["text", "image", "video", "audio", "pdf"], output = ["text"] }
+multimodal = true
+tool_call = true
+context_window = 1048576
+output_limit = 524288
+
+[release]
+date = "2026-12-08"
+basis = "model"
+source_url = "https://research.meta.ai/blog/muse-ember-1-1"
+
+[providers.meta]
+provider = "meta"
+id = "muse-ember-1.1"
+source_url = "https://dev.meta.ai/docs/muse-ember"
+modalities = { input = ["text", "image", "video", "audio", "pdf"], output = ["text"] }
+
+[providers.meta.token_pricing]
+source_url = "https://dev.meta.ai/docs/pricing-rate-limits"
+unit = "usd_per_token"
+input = "0.00000007"
+input_cache_read = "0.000000002"
+output = "0.00000035"
+scope = "Standard mode token rates at all context lengths."
+
+[providers.meta.published_pricing]
+source_url = "https://dev.meta.ai/docs/pricing-rate-limits"
+currency = "USD"
+components = [
+  { meter = "web_search_queries", unit = "search", usd_per_unit = "2.50", per_quantity = "1000" },
+]
+
+[providers.meta.capabilities]
+source_url = "https://dev.meta.ai/docs/muse-ember"
+image_input = true
+tools = true
+reasoning = true
+structured_output = true
+
+[providers.meta.limits]
+source_url = "https://dev.meta.ai/docs/muse-ember"
+context_tokens = 1048576
+max_output_tokens = 524288
+
+[[providers.meta.qualifications]]
+source_url = "https://dev.meta.ai/docs/muse-ember"
+notes = "Supports Responses, Chat Completions and Messages. Default reasoning effort is max."
+
+[[providers.meta.qualifications]]
+source_url = "https://dev.meta.ai/docs/reasoning"
+notes = "Native reasoning accepts minimal, low, medium, high, xhigh and max. The value none is rejected. Reasoning tokens use the output budget and are billed as output. Responses supports replay through reasoning.encrypted_content or previous_response_id."
+
+[[providers.meta.qualifications]]
+source_url = "https://dev.meta.ai/docs/pricing-rate-limits#rate-limits"
+notes = "Meta lists 3,000 requests and 4,000,000 tokens per minute per model per team."
+
+[providers.openrouter]
+provider = "openrouter"
+id = "meta/muse-ember-1.1"
+source_url = "https://openrouter.ai/api/v1/models/meta/muse-ember-1.1/endpoints"
+modalities = { input = ["text", "image", "video", "audio", "pdf"], output = ["text"] }
+
+[providers.openrouter.token_pricing]
+source_url = "https://openrouter.ai/api/v1/models/meta/muse-ember-1.1/endpoints"
+unit = "usd_per_token"
+input = "0.00000007"
+input_cache_read = "0.000000002"
+output = "0.00000035"
+
+[providers.openrouter.capabilities]
+source_url = "https://openrouter.ai/api/v1/models/meta/muse-ember-1.1/endpoints"
+image_input = true
+tools = true
+reasoning = true
+structured_output = true
+
+[providers.openrouter.limits]
+source_url = "https://openrouter.ai/api/v1/models/meta/muse-ember-1.1/endpoints"
+context_tokens = 1048576
+
+[[providers.openrouter.qualifications]]
+source_url = "https://openrouter.ai/api/v1/models/meta/muse-ember-1.1/endpoints"
+notes = "Discovery lists a 943,718-token completion limit on the Meta route and 524,288 on the Google route. Tool choice is advertised as auto on both routes."
+
+[providers.vercel]
+provider = "vercel"
+id = "meta/muse-ember-1.1"
+source_url = "https://ai-gateway.vercel.sh/v1/models"
+url = "https://vercel.com/ai-gateway/models/meta/muse-ember-1.1"
+modalities = { input = ["text", "image", "pdf"], output = ["text"] }
+
+[providers.vercel.token_pricing]
+source_url = "https://ai-gateway.vercel.sh/v1/models/meta/muse-ember-1.1/endpoints"
+unit = "usd_per_token"
+input = "0.00000007"
+input_cache_read = "0.000000002"
+output = "0.00000035"
+
+[providers.vercel.published_pricing]
+source_url = "https://ai-gateway.vercel.sh/v1/models/meta/muse-ember-1.1/endpoints"
+currency = "USD"
+components = [{ meter = "web_search_queries", unit = "search", usd_per_unit = "0.0025" }]
+
+[providers.vercel.capabilities]
+source_url = "https://ai-gateway.vercel.sh/v1/models/meta/muse-ember-1.1/endpoints"
+image_input = true
+tools = true
+reasoning = true
+structured_output = true
+
+[providers.vercel.limits]
+source_url = "https://ai-gateway.vercel.sh/v1/models/meta/muse-ember-1.1/endpoints"
+context_tokens = 1048576
+max_output_tokens = 1048576
+
+[[providers.vercel.qualifications]]
+source_url = "https://ai-gateway.vercel.sh/v1/models/meta/muse-ember-1.1/endpoints"
+notes = "The gateway advertises minimal, low, medium, high, xhigh and max, and a completion limit of 1,048,576 tokens for this binding."
+
+[providers.vertex]
+provider = "vertex"
+id = "muse-ember-1.1"
+source_url = "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-ember-1-1"
+modalities = { input = ["text", "image"], output = ["text"] }
+
+[providers.vertex.token_pricing]
+source_url = "https://cloud.google.com/model-garden/partner-models/pricing"
+unit = "usd_per_token"
+input = "0.00000007"
+input_cache_read = "0.000000002"
+output = "0.00000035"
+scope = "Regular global rates at all context lengths."
+
+[providers.vertex.capabilities]
+source_url = "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-ember-1-1"
+image_input = true
+tools = true
+reasoning = true
+structured_output = true
+
+[providers.vertex.limits]
+source_url = "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-ember-1-1"
+context_tokens = 1048576
+max_output_tokens = 524288
+
+[[providers.vertex.qualifications]]
+source_url = "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-ember-1-1"
+notes = "The global stateless Responses API serves this model in preview and accepts minimal, low, medium, high, xhigh and max. The Model Garden ID adds the meta/ prefix."
+
+[[providers.vertex.qualifications]]
+source_url = "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta"
+notes = "Google Cloud documents auto as the supported tool_choice value on its direct Responses API."
+
+[[providers.vertex.endpoints]]
+id = "muse-ember-1.1"
+input = "text"
+source_url = "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-ember-1-1"
+interface = "responses"
+
+[providers.cloudflare]
+provider = "cloudflare"
+id = "meta/muse-ember-1.1"
+source_url = "https://developers.cloudflare.com/ai/models/meta/muse-ember-1.1/"
+
+[providers.cloudflare.token_pricing]
+source_url = "https://developers.cloudflare.com/ai/models/meta/muse-ember-1.1/"
+unit = "usd_per_token"
+input = "0.00000007"
+input_cache_read = "0.000000002"
+output = "0.00000035"
+
+[[providers.cloudflare.qualifications]]
+source_url = "https://developers.cloudflare.com/ai/models/meta/muse-ember-1.1/"
+notes = "Cloudflare lists Responses and Chat Completions for this model."
+
+[provider_coverage]
+meta = { disposition = "listed", source_url = "https://dev.meta.ai/docs/muse-ember" }
+openrouter = { disposition = "listed", source_url = "https://openrouter.ai/api/v1/models/meta/muse-ember-1.1/endpoints" }
+vercel = { disposition = "listed", source_url = "https://ai-gateway.vercel.sh/v1/models/meta/muse-ember-1.1/endpoints" }
+vertex = { disposition = "listed", source_url = "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-ember-1-1" }
+cloudflare = { disposition = "listed", source_url = "https://developers.cloudflare.com/ai/models/meta/muse-ember-1.1/" }
+fal = { disposition = "excluded", source_url = "https://fal.ai/models", reason = "Catalogue coverage for fal is scoped to media." }
+grida = { disposition = "not_listed", source_url = "https://gateway.grida.ai/v1/models", reason = "The published Grida model list has no Muse Ember 1.1 entry." }

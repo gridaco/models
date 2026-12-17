@@ -1,0 +1,222 @@
+id = "meta/muse-wonder-1.0"
+section = "text.catalog"
+vendor = "meta"
+label = "Muse Wonder 1.0"
+type = "language"
+source_url = "https://dev.meta.ai/docs/muse-wonder"
+reference_provider = "meta"
+modalities = { input = ["text", "image", "video", "audio", "pdf"], output = ["text"] }
+multimodal = true
+tool_call = true
+context_window = 1048576
+
+[release]
+date = "2026-10-12"
+basis = "model"
+source_url = "https://dev.meta.ai/resources/blog/build-with-muse-wonder"
+
+[providers.meta]
+provider = "meta"
+id = "muse-wonder-1.0"
+source_url = "https://dev.meta.ai/docs/muse-wonder"
+modalities = { input = ["text", "image", "video", "audio", "pdf"], output = ["text"] }
+
+[providers.meta.token_pricing]
+source_url = "https://dev.meta.ai/docs/pricing-rate-limits"
+unit = "usd_per_token"
+input = "0.000004"
+input_cache_read = "0.0000002"
+output = "0.00002"
+scope = "Standard mode token rates at all context lengths."
+
+[providers.meta.published_pricing]
+source_url = "https://dev.meta.ai/docs/pricing-rate-limits"
+currency = "USD"
+components = [
+  { meter = "web_search_queries", unit = "search", usd_per_unit = "2.50", per_quantity = "1000" },
+]
+
+[providers.meta.capabilities]
+source_url = "https://dev.meta.ai/docs/muse-wonder"
+image_input = true
+tools = true
+reasoning = true
+structured_output = true
+
+[providers.meta.limits]
+source_url = "https://dev.meta.ai/docs/muse-wonder"
+context_tokens = 1048576
+
+[[providers.meta.qualifications]]
+source_url = "https://dev.meta.ai/docs/muse-wonder"
+notes = "Supports Responses, Chat Completions and Messages. Default reasoning effort is max."
+
+[[providers.meta.qualifications]]
+source_url = "https://dev.meta.ai/docs/reasoning"
+notes = "Native reasoning accepts minimal, low, medium, high, xhigh and max. The value none is rejected. Reasoning tokens use the output budget and are billed as output. Responses supports replay through reasoning.encrypted_content or previous_response_id."
+
+[[providers.meta.qualifications]]
+source_url = "https://dev.meta.ai/docs/pricing-rate-limits#rate-limits"
+notes = "Meta lists 3,000 requests and 4,000,000 tokens per minute per model per team."
+
+[[providers.meta.qualifications]]
+source_url = "https://dev.meta.ai/legal/geographic-use-policy"
+notes = "Meta's geographic policy excludes Muse Wonder in South Korea."
+
+[providers.openrouter]
+provider = "openrouter"
+id = "meta/muse-wonder"
+source_url = "https://openrouter.ai/api/v1/models/meta/muse-wonder/endpoints"
+modalities = { input = ["text", "image", "video", "audio", "pdf"], output = ["text"] }
+
+[providers.openrouter.token_pricing]
+source_url = "https://openrouter.ai/api/v1/models/meta/muse-wonder/endpoints"
+unit = "usd_per_token"
+input = "0.000004"
+input_cache_read = "0.0000002"
+output = "0.00002"
+
+[providers.openrouter.capabilities]
+source_url = "https://openrouter.ai/api/v1/models/meta/muse-wonder/endpoints"
+image_input = true
+tools = true
+reasoning = true
+structured_output = true
+
+[providers.openrouter.limits]
+source_url = "https://openrouter.ai/api/v1/models/meta/muse-wonder/endpoints"
+context_tokens = 1048576
+max_output_tokens = 943718
+
+[[providers.openrouter.qualifications]]
+source_url = "https://openrouter.ai/api/v1/models/meta/muse-wonder/endpoints"
+notes = "Discovery lists native web search at $0.0025 per search on the Meta route. The alias resolves to the advertised October 12 Wonder release."
+
+[providers.vercel]
+provider = "vercel"
+id = "meta/muse-wonder-1.0"
+source_url = "https://ai-gateway.vercel.sh/v1/models"
+url = "https://vercel.com/ai-gateway/models/meta/muse-wonder-1.0"
+modalities = { input = ["text", "image", "pdf"], output = ["text"] }
+
+[providers.vercel.token_pricing]
+source_url = "https://ai-gateway.vercel.sh/v1/models/meta/muse-wonder-1.0/endpoints"
+unit = "usd_per_token"
+input = "0.000004"
+input_cache_read = "0.0000002"
+output = "0.00002"
+
+[providers.vercel.published_pricing]
+source_url = "https://ai-gateway.vercel.sh/v1/models/meta/muse-wonder-1.0/endpoints"
+currency = "USD"
+components = [{ meter = "web_search_queries", unit = "search", usd_per_unit = "0.0025" }]
+
+[providers.vercel.capabilities]
+source_url = "https://ai-gateway.vercel.sh/v1/models/meta/muse-wonder-1.0/endpoints"
+image_input = true
+tools = true
+reasoning = true
+structured_output = true
+
+[providers.vercel.limits]
+source_url = "https://ai-gateway.vercel.sh/v1/models/meta/muse-wonder-1.0/endpoints"
+context_tokens = 1048576
+max_output_tokens = 1048576
+
+[[providers.vercel.qualifications]]
+source_url = "https://ai-gateway.vercel.sh/v1/models/meta/muse-wonder-1.0/endpoints"
+notes = "The gateway advertises minimal, low, medium, high, xhigh and max, and a completion limit of 1,048,576 tokens for this binding."
+
+[providers.vertex]
+provider = "vertex"
+id = "muse-wonder-1.0"
+source_url = "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-wonder-1-0"
+modalities = { input = ["text", "image"], output = ["text"] }
+
+[providers.vertex.token_pricing]
+source_url = "https://cloud.google.com/model-garden/partner-models/pricing"
+unit = "usd_per_token"
+input = "0.000004"
+input_cache_read = "0.0000002"
+output = "0.00002"
+scope = "Regular global rates at all context lengths."
+
+[providers.vertex.capabilities]
+source_url = "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-wonder-1-0"
+image_input = true
+tools = true
+reasoning = true
+structured_output = true
+
+[providers.vertex.limits]
+source_url = "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-wonder-1-0"
+context_tokens = 1048576
+
+[[providers.vertex.qualifications]]
+source_url = "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-wonder-1-0"
+notes = "The global stateless Responses API serves this model in preview and accepts minimal, low, medium, high and xhigh. The Model Garden ID adds the meta/ prefix."
+
+[[providers.vertex.qualifications]]
+source_url = "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta"
+notes = "Google Cloud documents auto as the supported tool_choice value on its direct Responses API."
+
+[[providers.vertex.endpoints]]
+id = "muse-wonder-1.0"
+input = "text"
+source_url = "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-wonder-1-0"
+interface = "responses"
+
+[providers.cloudflare]
+provider = "cloudflare"
+id = "meta/muse-wonder-1.0"
+source_url = "https://developers.cloudflare.com/ai/models/meta/muse-wonder-1.0/"
+
+[providers.cloudflare.token_pricing]
+source_url = "https://developers.cloudflare.com/ai/models/meta/muse-wonder-1.0/"
+unit = "usd_per_token"
+input = "0.000004"
+input_cache_read = "0.0000002"
+output = "0.00002"
+
+[[providers.cloudflare.qualifications]]
+source_url = "https://developers.cloudflare.com/ai/models/meta/muse-wonder-1.0/"
+notes = "Cloudflare lists Responses for this model."
+
+[providers.opencode]
+provider = "opencode"
+id = "muse-wonder-1.0"
+source_url = "https://opencode.ai/zen/v1/models"
+modalities = { input = ["text", "image", "video", "audio", "pdf"], output = ["text"] }
+
+[providers.opencode.token_pricing]
+source_url = "https://opencode.ai/zen/v1/models"
+unit = "usd_per_token"
+input = "0.000004"
+input_cache_read = "0.0000002"
+output = "0.00002"
+
+[providers.opencode.capabilities]
+source_url = "https://opencode.ai/zen/v1/models"
+image_input = true
+tools = true
+reasoning = true
+structured_output = true
+
+[providers.opencode.limits]
+source_url = "https://opencode.ai/zen/v1/models"
+context_tokens = 1048576
+max_output_tokens = 131072
+
+[[providers.opencode.qualifications]]
+source_url = "https://opencode.ai/zen/v1/models"
+notes = "The model feed lists the Responses API and accepts minimal, low, medium, high, xhigh and max."
+
+[provider_coverage]
+meta = { disposition = "listed", source_url = "https://dev.meta.ai/docs/muse-wonder" }
+openrouter = { disposition = "listed", source_url = "https://openrouter.ai/api/v1/models/meta/muse-wonder/endpoints" }
+vercel = { disposition = "listed", source_url = "https://ai-gateway.vercel.sh/v1/models/meta/muse-wonder-1.0/endpoints" }
+vertex = { disposition = "listed", source_url = "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-wonder-1-0" }
+cloudflare = { disposition = "listed", source_url = "https://developers.cloudflare.com/ai/models/meta/muse-wonder-1.0/" }
+opencode = { disposition = "listed", source_url = "https://opencode.ai/zen/v1/models" }
+fal = { disposition = "excluded", source_url = "https://fal.ai/models", reason = "Catalogue coverage for fal is scoped to media." }
+grida = { disposition = "not_listed", source_url = "https://gateway.grida.ai/v1/models", reason = "The published Grida model list has no Muse Wonder 1.0 entry." }
