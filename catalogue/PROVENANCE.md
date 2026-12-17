@@ -2446,3 +2446,60 @@ provider units. Each endpoint records the rate selected by its mode and
 input form. The six estimates cover one five-second 720p video each.
 The schemas also accept 1080p, 1440p and 2160p, with durations from 5 to
 20 whole seconds. Actual charges depend on measured usage.
+
+## `image.models["meta/muse-image-2.0"]` and `video.models["meta/muse-video-2.0"]`
+
+Use December 16, 2026 for broad availability of both models. The developer post displays
+December 15 and describes API availability. The December 16 Newsroom announcement and
+Meta AI Research launch agree on the broad rollout, and fal independently dates its
+public launch to December 16. There is no corroborating dated record for an earlier
+broad API rollout. [Meta for Developers](https://dev.meta.ai/resources/blog/build-with-muse-image-2-and-muse-video-2) ·
+[Meta Newsroom](https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/) ·
+[Meta AI Research](https://research.meta.ai/blog/muse-video2-and-image2) ·
+[fal launch](https://fal.ai/learn/devs/muse-image-2-and-muse-video-2)
+
+For Muse Image 2, the native pixel bounds apply to the validation area, calculated
+from rounded-up dimensions. Successful responses can carry the exact requested
+dimensions. For Vercel, the model-list image price is the published tariff, while
+the general endpoint feed reports a zero in its image price field.
+[Meta sizing](https://dev.meta.ai/docs/muse-image#size) ·
+[Vercel model list](https://ai-gateway.vercel.sh/v1/models) ·
+[Vercel endpoint feed](https://ai-gateway.vercel.sh/v1/models/meta/muse-image-2.0/endpoints)
+
+Muse Video 2 video-input billing covers both references used for editing and the
+previous clip used for continuation on Meta. The applicable per-second quantity
+can differ by provider. fal processes the last 30 seconds of a longer continuation
+input and sums processed input seconds for an edit with several clips. The native
+reference budget depends on the output duration and the mix of references.
+[Meta pricing](https://dev.meta.ai/docs/pricing-rate-limits) ·
+[Meta request reference](https://dev.meta.ai/docs/api-reference/videos/schemas#create-video-request) ·
+[fal continuation](https://fal.ai/models/meta/muse-video-2/continue-video/llms.txt) ·
+[fal editing](https://fal.ai/models/meta/muse-video-2/video-to-video/llms.txt)
+
+## `text.catalog["meta/muse-ember-1.1"]`
+
+Use December 8, 2026 for broad availability. The developer post displays December 7,
+and its dated introductory access window begins December 8. Meta AI Research gives
+December 8 with explicit same-day availability for the exact API ID, and Google
+Cloud records December 8 for its own preview. The card records the regular published
+token rates. OpenCode advertises the temporary `muse-ember-1.1-free` offer, outside
+the Standard bindings covered here.
+[Meta AI Research](https://research.meta.ai/blog/muse-ember-1-1) ·
+[Meta for Developers](https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1) ·
+[Google Cloud model card](https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-ember-1-1) ·
+[OpenCode Zen](https://opencode.ai/docs/zen/)
+
+## `text.catalog["meta/muse-wonder-1.0"]` and `text.catalog["meta/muse-spark-1.3"]`
+
+The native model references publish the context limit. Spark's GitHub agent
+example configures 131,072 output tokens, with the same count published as a
+binding limit by OpenCode for Wonder and Spark. The native Model API output
+limit remains unspecified for both cards. Cloudflare's own Spark cache-read
+rate is $0.16 per million tokens. Its pricing table gives no explanation for
+the difference from Meta's $0.15 rate.
+[Meta Muse Wonder](https://dev.meta.ai/docs/muse-wonder) ·
+[Meta Muse Spark](https://dev.meta.ai/docs/muse-spark) ·
+[Meta Spark example](https://dev.meta.ai/docs/cookbook/github-agent) ·
+[OpenCode model list](https://opencode.ai/zen/v1/models) ·
+[Cloudflare Muse Spark 1.3](https://developers.cloudflare.com/ai/models/meta/muse-spark-1.3/) ·
+[Meta pricing](https://dev.meta.ai/docs/pricing-rate-limits)

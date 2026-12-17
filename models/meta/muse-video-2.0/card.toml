@@ -1,0 +1,203 @@
+id = "meta/muse-video-2.0"
+section = "video.models"
+vendor = "meta"
+label = "Muse Video 2"
+type = "video"
+source_url = "https://dev.meta.ai/docs/muse-video"
+reference_provider = "meta"
+modalities = { input = ["text", "image", "video", "audio"], output = ["video"] }
+short_description = "Generates, edits, and continues video with synchronized audio."
+min_duration = 4
+max_duration = 30
+audio = true
+aspect_ratios = ["16:9", "9:16", "4:3", "3:4", "1:1", "21:9"]
+
+[release]
+date = "2026-12-16"
+basis = "model"
+source_url = "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+
+[providers.meta]
+provider = "meta"
+id = "muse-video-2.0"
+source_url = "https://dev.meta.ai/docs/muse-video"
+modalities = { input = ["text", "image", "video", "audio"], output = ["video"] }
+
+[[providers.meta.endpoints]]
+id = "/v1/videos"
+input = "text"
+source_url = "https://dev.meta.ai/docs/api-reference/videos/create-video"
+interface = "videos"
+
+[providers.meta.published_pricing]
+source_url = "https://dev.meta.ai/docs/pricing-rate-limits"
+currency = "USD"
+components = [
+  { meter = "video_output_seconds", unit = "second", usd_per_unit = "0.08" },
+  { meter = "video_input_seconds", unit = "second", usd_per_unit = "0.08" },
+]
+
+[[providers.meta.qualifications]]
+source_url = "https://dev.meta.ai/docs/muse-video"
+notes = "Submit a JSON video job, poll GET /v1/videos/{video_id}, and fetch the MP4 from GET /v1/videos/{video_id}/content. Each job produces one 720p H.264 clip at 24 fps with AAC audio. The duration defaults to 10 seconds within the 4–30 whole-second range, and the ratio defaults to 16:9. Meta retains the finished video for 30 days after the job ends."
+
+[[providers.meta.qualifications]]
+source_url = "https://dev.meta.ai/docs/api-reference/videos/schemas#create-video-request"
+notes = "The ordered reference_images, reference_videos and reference_audios arrays have per-kind maxima of 20, 5 and 5. Allowed combinations depend on the requested duration. Use previous_video to continue a clip and receive the new segment. Its dimensions must match the selected output size. Use reference_videos to edit or reference existing clips. Each input video is MP4 or MOV at a supported size and 24 fps, with display rotation baked into the pixels. Clips are at least four seconds and total at most 30 seconds, including previous_video. Media can use a matching URL or file ID, and completed project video IDs are accepted for video."
+
+[[providers.meta.qualifications]]
+source_url = "https://dev.meta.ai/legal/geographic-use-policy"
+notes = "Meta's geographic policy restricts use of this model and end-user access in Illinois and Texas."
+
+[providers.fal]
+provider = "fal"
+id = "meta/muse-video-2/text-to-video"
+source_url = "https://fal.ai/models/meta/muse-video-2/text-to-video/llms.txt"
+modalities = { input = ["text", "image", "video", "audio"], output = ["video"] }
+
+[[providers.fal.qualifications]]
+source_url = "https://fal.ai/learn/devs/muse-image-2-and-muse-video-2"
+notes = "fal serves five queue routes, with a five-second duration default. Image-to-video uses a required opening frame in image_url and defaults to the closest supported ratio to that image. Reference-to-video accepts up to 20 reference_image_urls and five reference_audio_urls."
+
+[[providers.fal.qualifications]]
+source_url = "https://fal.ai/models/meta/muse-video-2/continue-video/llms.txt"
+notes = "Continuation uses video_url, processes the last 30 seconds of longer clips, and returns the new segment. Image and audio references are optional."
+
+[[providers.fal.qualifications]]
+source_url = "https://fal.ai/models/meta/muse-video-2/video-to-video/llms.txt"
+notes = "Editing takes one to five video_urls, with optional image and audio references. Billing sums processed input clip durations."
+
+[[providers.fal.endpoints]]
+id = "meta/muse-video-2/text-to-video"
+input = "text"
+source_url = "https://fal.ai/models/meta/muse-video-2/text-to-video/llms.txt"
+interface = "queue"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Ftext-to-video#/components/schemas/MuseVideo2TextToVideoInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Ftext-to-video#/components/schemas/MuseVideo2TextToVideoOutput"
+
+[providers.fal.endpoints.published_pricing]
+source_url = "https://fal.ai/models/meta/muse-video-2/text-to-video/llms.txt"
+currency = "USD"
+components = [{ meter = "video_output_seconds", unit = "second", usd_per_unit = "0.08" }]
+
+[[providers.fal.endpoints]]
+id = "meta/muse-video-2/image-to-video"
+input = "image"
+source_url = "https://fal.ai/models/meta/muse-video-2/image-to-video/llms.txt"
+interface = "queue"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Fimage-to-video#/components/schemas/MuseVideo2ImageToVideoInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Fimage-to-video#/components/schemas/MuseVideo2ImageToVideoOutput"
+
+[providers.fal.endpoints.published_pricing]
+source_url = "https://fal.ai/models/meta/muse-video-2/image-to-video/llms.txt"
+currency = "USD"
+components = [{ meter = "video_output_seconds", unit = "second", usd_per_unit = "0.08" }]
+
+[[providers.fal.endpoints]]
+id = "meta/muse-video-2/reference-to-video"
+input = "text"
+source_url = "https://fal.ai/models/meta/muse-video-2/reference-to-video/llms.txt"
+interface = "queue"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Freference-to-video#/components/schemas/MuseVideo2ReferenceToVideoInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Freference-to-video#/components/schemas/MuseVideo2ReferenceToVideoOutput"
+
+[providers.fal.endpoints.published_pricing]
+source_url = "https://fal.ai/models/meta/muse-video-2/reference-to-video/llms.txt"
+currency = "USD"
+components = [{ meter = "video_output_seconds", unit = "second", usd_per_unit = "0.08" }]
+
+[[providers.fal.endpoints]]
+id = "meta/muse-video-2/continue-video"
+input = "video"
+source_url = "https://fal.ai/models/meta/muse-video-2/continue-video/llms.txt"
+interface = "queue"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Fcontinue-video#/components/schemas/MuseVideo2ContinueVideoInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Fcontinue-video#/components/schemas/MuseVideo2ContinueVideoOutput"
+
+[providers.fal.endpoints.published_pricing]
+source_url = "https://fal.ai/models/meta/muse-video-2/continue-video/llms.txt"
+currency = "USD"
+components = [
+  { meter = "video_output_seconds", unit = "second", usd_per_unit = "0.08" },
+  { meter = "processed_video_input_seconds", unit = "second", usd_per_unit = "0.08" },
+]
+
+[[providers.fal.endpoints]]
+id = "meta/muse-video-2/video-to-video"
+input = "video"
+source_url = "https://fal.ai/models/meta/muse-video-2/video-to-video/llms.txt"
+interface = "queue"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Fvideo-to-video#/components/schemas/MuseVideo2VideoToVideoInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Fvideo-to-video#/components/schemas/MuseVideo2VideoToVideoOutput"
+
+[providers.fal.endpoints.published_pricing]
+source_url = "https://fal.ai/models/meta/muse-video-2/video-to-video/llms.txt"
+currency = "USD"
+components = [
+  { meter = "video_output_seconds", unit = "second", usd_per_unit = "0.08" },
+  { meter = "processed_video_input_seconds", unit = "second", usd_per_unit = "0.08" },
+]
+
+[providers.openrouter]
+provider = "openrouter"
+id = "meta/muse-video-2"
+source_url = "https://openrouter.ai/api/v1/videos/models"
+url = "https://openrouter.ai/meta/muse-video-2"
+modalities = { input = ["text", "image", "video", "audio"], output = ["video"] }
+
+[providers.openrouter.published_pricing]
+source_url = "https://openrouter.ai/api/v1/videos/models"
+currency = "USD"
+components = [
+  { meter = "video_output_seconds_720p", unit = "second", usd_per_unit = "0.08" },
+  { meter = "video_input_seconds", unit = "second", usd_per_unit = "0.08" },
+]
+
+[[providers.openrouter.qualifications]]
+source_url = "https://openrouter.ai/api/v1/videos/models"
+notes = "Discovery requires text and lists image, video and audio inputs, generated audio, 720p, every whole-second duration from 4 to 30, and aspect ratios 16:9, 9:16, 1:1, 4:3, 3:4 and 21:9. The routing record publishes no frame-image selectors, named tasks or passthrough controls."
+
+[providers.vercel]
+provider = "vercel"
+id = "meta/muse-video-2.0"
+source_url = "https://ai-gateway.vercel.sh/v1/models/meta/muse-video-2.0/endpoints"
+url = "https://vercel.com/ai-gateway/models/meta/muse-video-2.0"
+modalities = { input = ["text", "image", "video"], output = ["video"] }
+
+[providers.vercel.published_pricing]
+source_url = "https://ai-gateway.vercel.sh/v1/models/meta/muse-video-2.0/endpoints"
+currency = "USD"
+components = [
+  { meter = "video_output_seconds_720p", unit = "second", usd_per_unit = "0.08" },
+  { meter = "video_input_seconds", unit = "second", usd_per_unit = "0.08" },
+]
+
+[[providers.vercel.qualifications]]
+source_url = "https://ai-gateway.vercel.sh/v1/models/meta/muse-video-2.0/endpoints"
+notes = "Structured discovery lists text-to-video, image-to-video using an opening frame, reference-to-video and extend-video. It advertises 720p at 24 fps with audio and 4–30 whole seconds. The description also mentions editing, and input limits include audio. The operation list contains no edit selector and the advertised input modalities are text, image and video."
+
+[providers.opencode]
+provider = "opencode"
+id = "muse-video-2.0"
+source_url = "https://opencode.ai/zen/v1/models"
+modalities = { input = ["text", "image", "video", "audio"], output = ["video"] }
+
+[providers.opencode.published_pricing]
+source_url = "https://opencode.ai/zen/v1/models"
+currency = "USD"
+components = [
+  { meter = "video_output_seconds", unit = "second", usd_per_unit = "0.08" },
+  { meter = "video_input_seconds", unit = "second", usd_per_unit = "0.08" },
+]
+
+[[providers.opencode.qualifications]]
+source_url = "https://opencode.ai/zen/v1/models"
+notes = "OpenCode lists a Meta-compatible Videos API with edits and continuations, returning MP4."
+
+[provider_coverage]
+meta = { disposition = "listed", source_url = "https://dev.meta.ai/docs/muse-video" }
+fal = { disposition = "listed", source_url = "https://fal.ai/models/meta/muse-video-2/text-to-video/llms.txt" }
+openrouter = { disposition = "listed", source_url = "https://openrouter.ai/api/v1/videos/models" }
+vercel = { disposition = "listed", source_url = "https://ai-gateway.vercel.sh/v1/models/meta/muse-video-2.0/endpoints" }
+opencode = { disposition = "listed", source_url = "https://opencode.ai/zen/v1/models" }
+grida = { disposition = "not_listed", source_url = "https://gateway.grida.ai/v1/models", reason = "The published Grida model list has no Muse Video 2 entry." }

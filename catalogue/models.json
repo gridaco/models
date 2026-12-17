@@ -4519,6 +4519,968 @@
         }
       }
     },
+    "meta/muse-ember-1.1": {
+      "id": "meta/muse-ember-1.1",
+      "vendor": "meta",
+      "label": "Muse Ember 1.1",
+      "type": "language",
+      "source_url": "https://dev.meta.ai/docs/muse-ember",
+      "reference_provider": "meta",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "multimodal": true,
+      "tool_call": true,
+      "context_window": 1048576,
+      "output_limit": 524288,
+      "release": {
+        "date": "2026-12-08",
+        "basis": "model",
+        "source_url": "https://research.meta.ai/blog/muse-ember-1-1"
+      },
+      "providers": {
+        "meta": {
+          "provider": "meta",
+          "id": "muse-ember-1.1",
+          "source_url": "https://dev.meta.ai/docs/muse-ember",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "token_pricing": {
+            "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+            "unit": "usd_per_token",
+            "input": "0.00000007",
+            "input_cache_read": "0.000000002",
+            "output": "0.00000035",
+            "scope": "Standard mode token rates at all context lengths."
+          },
+          "published_pricing": {
+            "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "web_search_queries",
+                "unit": "search",
+                "usd_per_unit": "2.50",
+                "per_quantity": "1000"
+              }
+            ]
+          },
+          "capabilities": {
+            "source_url": "https://dev.meta.ai/docs/muse-ember",
+            "image_input": true,
+            "tools": true,
+            "reasoning": true,
+            "structured_output": true
+          },
+          "limits": {
+            "source_url": "https://dev.meta.ai/docs/muse-ember",
+            "context_tokens": 1048576,
+            "max_output_tokens": 524288
+          },
+          "qualifications": [
+            {
+              "source_url": "https://dev.meta.ai/docs/muse-ember",
+              "notes": "Supports Responses, Chat Completions and Messages. Default reasoning effort is max."
+            },
+            {
+              "source_url": "https://dev.meta.ai/docs/reasoning",
+              "notes": "Native reasoning accepts minimal, low, medium, high, xhigh and max. The value none is rejected. Reasoning tokens use the output budget and are billed as output. Responses supports replay through reasoning.encrypted_content or previous_response_id."
+            },
+            {
+              "source_url": "https://dev.meta.ai/docs/pricing-rate-limits#rate-limits",
+              "notes": "Meta lists 3,000 requests and 4,000,000 tokens per minute per model per team."
+            }
+          ]
+        },
+        "openrouter": {
+          "provider": "openrouter",
+          "id": "meta/muse-ember-1.1",
+          "source_url": "https://openrouter.ai/api/v1/models/meta/muse-ember-1.1/endpoints",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "token_pricing": {
+            "source_url": "https://openrouter.ai/api/v1/models/meta/muse-ember-1.1/endpoints",
+            "unit": "usd_per_token",
+            "input": "0.00000007",
+            "input_cache_read": "0.000000002",
+            "output": "0.00000035"
+          },
+          "capabilities": {
+            "source_url": "https://openrouter.ai/api/v1/models/meta/muse-ember-1.1/endpoints",
+            "image_input": true,
+            "tools": true,
+            "reasoning": true,
+            "structured_output": true
+          },
+          "limits": {
+            "source_url": "https://openrouter.ai/api/v1/models/meta/muse-ember-1.1/endpoints",
+            "context_tokens": 1048576
+          },
+          "qualifications": [
+            {
+              "source_url": "https://openrouter.ai/api/v1/models/meta/muse-ember-1.1/endpoints",
+              "notes": "Discovery lists a 943,718-token completion limit on the Meta route and 524,288 on the Google route. Tool choice is advertised as auto on both routes."
+            }
+          ]
+        },
+        "vercel": {
+          "provider": "vercel",
+          "id": "meta/muse-ember-1.1",
+          "source_url": "https://ai-gateway.vercel.sh/v1/models",
+          "url": "https://vercel.com/ai-gateway/models/meta/muse-ember-1.1",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "token_pricing": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-ember-1.1/endpoints",
+            "unit": "usd_per_token",
+            "input": "0.00000007",
+            "input_cache_read": "0.000000002",
+            "output": "0.00000035"
+          },
+          "published_pricing": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-ember-1.1/endpoints",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "web_search_queries",
+                "unit": "search",
+                "usd_per_unit": "0.0025"
+              }
+            ]
+          },
+          "capabilities": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-ember-1.1/endpoints",
+            "image_input": true,
+            "tools": true,
+            "reasoning": true,
+            "structured_output": true
+          },
+          "limits": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-ember-1.1/endpoints",
+            "context_tokens": 1048576,
+            "max_output_tokens": 1048576
+          },
+          "qualifications": [
+            {
+              "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-ember-1.1/endpoints",
+              "notes": "The gateway advertises minimal, low, medium, high, xhigh and max, and a completion limit of 1,048,576 tokens for this binding."
+            }
+          ]
+        },
+        "vertex": {
+          "provider": "vertex",
+          "id": "muse-ember-1.1",
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-ember-1-1",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "token_pricing": {
+            "source_url": "https://cloud.google.com/model-garden/partner-models/pricing",
+            "unit": "usd_per_token",
+            "input": "0.00000007",
+            "input_cache_read": "0.000000002",
+            "output": "0.00000035",
+            "scope": "Regular global rates at all context lengths."
+          },
+          "capabilities": {
+            "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-ember-1-1",
+            "image_input": true,
+            "tools": true,
+            "reasoning": true,
+            "structured_output": true
+          },
+          "limits": {
+            "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-ember-1-1",
+            "context_tokens": 1048576,
+            "max_output_tokens": 524288
+          },
+          "qualifications": [
+            {
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-ember-1-1",
+              "notes": "The global stateless Responses API serves this model in preview and accepts minimal, low, medium, high, xhigh and max. The Model Garden ID adds the meta/ prefix."
+            },
+            {
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta",
+              "notes": "Google Cloud documents auto as the supported tool_choice value on its direct Responses API."
+            }
+          ],
+          "endpoints": [
+            {
+              "id": "muse-ember-1.1",
+              "input": "text",
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-ember-1-1",
+              "interface": "responses"
+            }
+          ]
+        },
+        "cloudflare": {
+          "provider": "cloudflare",
+          "id": "meta/muse-ember-1.1",
+          "source_url": "https://developers.cloudflare.com/ai/models/meta/muse-ember-1.1/",
+          "token_pricing": {
+            "source_url": "https://developers.cloudflare.com/ai/models/meta/muse-ember-1.1/",
+            "unit": "usd_per_token",
+            "input": "0.00000007",
+            "input_cache_read": "0.000000002",
+            "output": "0.00000035"
+          },
+          "qualifications": [
+            {
+              "source_url": "https://developers.cloudflare.com/ai/models/meta/muse-ember-1.1/",
+              "notes": "Cloudflare lists Responses and Chat Completions for this model."
+            }
+          ]
+        }
+      },
+      "provider_coverage": {
+        "meta": {
+          "disposition": "listed",
+          "source_url": "https://dev.meta.ai/docs/muse-ember"
+        },
+        "openrouter": {
+          "disposition": "listed",
+          "source_url": "https://openrouter.ai/api/v1/models/meta/muse-ember-1.1/endpoints"
+        },
+        "vercel": {
+          "disposition": "listed",
+          "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-ember-1.1/endpoints"
+        },
+        "vertex": {
+          "disposition": "listed",
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-ember-1-1"
+        },
+        "cloudflare": {
+          "disposition": "listed",
+          "source_url": "https://developers.cloudflare.com/ai/models/meta/muse-ember-1.1/"
+        },
+        "fal": {
+          "disposition": "excluded",
+          "source_url": "https://fal.ai/models",
+          "reason": "Catalogue coverage for fal is scoped to media."
+        },
+        "grida": {
+          "disposition": "not_listed",
+          "source_url": "https://gateway.grida.ai/v1/models",
+          "reason": "The published Grida model list has no Muse Ember 1.1 entry."
+        }
+      }
+    },
+    "meta/muse-spark-1.3": {
+      "id": "meta/muse-spark-1.3",
+      "vendor": "meta",
+      "label": "Muse Spark 1.3",
+      "type": "language",
+      "source_url": "https://dev.meta.ai/docs/muse-spark",
+      "reference_provider": "meta",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "multimodal": true,
+      "tool_call": true,
+      "context_window": 1048576,
+      "release": {
+        "date": "2026-09-02",
+        "basis": "model",
+        "source_url": "https://research.meta.ai/blog/introducing-muse-spark-1-3"
+      },
+      "providers": {
+        "meta": {
+          "provider": "meta",
+          "id": "muse-spark-1.3",
+          "source_url": "https://dev.meta.ai/docs/muse-spark",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "token_pricing": {
+            "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+            "unit": "usd_per_token",
+            "input": "0.00000125",
+            "input_cache_read": "0.00000015",
+            "output": "0.00000425",
+            "scope": "Standard mode token rates at all context lengths."
+          },
+          "published_pricing": {
+            "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "web_search_queries",
+                "unit": "search",
+                "usd_per_unit": "2.50",
+                "per_quantity": "1000"
+              }
+            ]
+          },
+          "capabilities": {
+            "source_url": "https://dev.meta.ai/docs/muse-spark",
+            "image_input": true,
+            "tools": true,
+            "reasoning": true,
+            "structured_output": true
+          },
+          "limits": {
+            "source_url": "https://dev.meta.ai/docs/muse-spark",
+            "context_tokens": 1048576
+          },
+          "qualifications": [
+            {
+              "source_url": "https://dev.meta.ai/docs/muse-spark",
+              "notes": "Supports Responses, Chat Completions and Messages. Default reasoning effort is high."
+            },
+            {
+              "source_url": "https://dev.meta.ai/docs/reasoning",
+              "notes": "Native reasoning accepts minimal, low, medium, high, xhigh and max. The value none is rejected. Reasoning tokens use the output budget and are billed as output. Responses supports replay through reasoning.encrypted_content or previous_response_id."
+            },
+            {
+              "source_url": "https://dev.meta.ai/docs/pricing-rate-limits#rate-limits",
+              "notes": "Meta lists 3,000 requests and 4,000,000 tokens per minute per model per team."
+            },
+            {
+              "source_url": "https://dev.meta.ai/docs/muse-spark",
+              "notes": "Meta documents lower audio understanding quality for this version."
+            }
+          ]
+        },
+        "openrouter": {
+          "provider": "openrouter",
+          "id": "meta/muse-spark-1.3",
+          "source_url": "https://openrouter.ai/api/v1/models/meta/muse-spark-1.3/endpoints",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "token_pricing": {
+            "source_url": "https://openrouter.ai/api/v1/models/meta/muse-spark-1.3/endpoints",
+            "unit": "usd_per_token",
+            "input": "0.00000125",
+            "input_cache_read": "0.00000015",
+            "output": "0.00000425"
+          },
+          "capabilities": {
+            "source_url": "https://openrouter.ai/api/v1/models/meta/muse-spark-1.3/endpoints",
+            "image_input": true,
+            "tools": true,
+            "reasoning": true,
+            "structured_output": true
+          },
+          "limits": {
+            "source_url": "https://openrouter.ai/api/v1/models/meta/muse-spark-1.3/endpoints",
+            "context_tokens": 1048576,
+            "max_output_tokens": 943718
+          },
+          "qualifications": [
+            {
+              "source_url": "https://openrouter.ai/api/v1/models/meta/muse-spark-1.3/endpoints",
+              "notes": "Discovery lists native web search at $0.0025 per search on the Meta route."
+            }
+          ]
+        },
+        "vercel": {
+          "provider": "vercel",
+          "id": "meta/muse-spark-1.3",
+          "source_url": "https://ai-gateway.vercel.sh/v1/models",
+          "url": "https://vercel.com/ai-gateway/models/meta/muse-spark-1.3",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "token_pricing": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-spark-1.3/endpoints",
+            "unit": "usd_per_token",
+            "input": "0.00000125",
+            "input_cache_read": "0.00000015",
+            "output": "0.00000425"
+          },
+          "published_pricing": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-spark-1.3/endpoints",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "web_search_queries",
+                "unit": "search",
+                "usd_per_unit": "0.0025"
+              }
+            ]
+          },
+          "capabilities": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-spark-1.3/endpoints",
+            "image_input": true,
+            "tools": true,
+            "reasoning": true,
+            "structured_output": true
+          },
+          "limits": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-spark-1.3/endpoints",
+            "context_tokens": 1048576,
+            "max_output_tokens": 1048576
+          },
+          "qualifications": [
+            {
+              "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-spark-1.3/endpoints",
+              "notes": "The gateway advertises minimal, low, medium, high, xhigh and max, and a completion limit of 1,048,576 tokens for this binding."
+            }
+          ]
+        },
+        "vertex": {
+          "provider": "vertex",
+          "id": "muse-spark-1.3",
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-spark-1-3",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "token_pricing": {
+            "source_url": "https://cloud.google.com/model-garden/partner-models/pricing",
+            "unit": "usd_per_token",
+            "input": "0.00000125",
+            "input_cache_read": "0.00000015",
+            "output": "0.00000425",
+            "scope": "Regular global rates at all context lengths."
+          },
+          "capabilities": {
+            "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-spark-1-3",
+            "image_input": true,
+            "tools": true,
+            "reasoning": true,
+            "structured_output": true
+          },
+          "limits": {
+            "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-spark-1-3",
+            "context_tokens": 1048576
+          },
+          "qualifications": [
+            {
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-spark-1-3",
+              "notes": "The global stateless Responses API serves this model in preview and accepts minimal, low, medium, high and xhigh. The Model Garden ID adds the meta/ prefix."
+            },
+            {
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta",
+              "notes": "Google Cloud documents auto as the supported tool_choice value on its direct Responses API."
+            }
+          ],
+          "endpoints": [
+            {
+              "id": "muse-spark-1.3",
+              "input": "text",
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-spark-1-3",
+              "interface": "responses"
+            }
+          ]
+        },
+        "cloudflare": {
+          "provider": "cloudflare",
+          "id": "meta/muse-spark-1.3",
+          "source_url": "https://developers.cloudflare.com/ai/models/meta/muse-spark-1.3/",
+          "token_pricing": {
+            "source_url": "https://developers.cloudflare.com/ai/models/meta/muse-spark-1.3/",
+            "unit": "usd_per_token",
+            "input": "0.00000125",
+            "input_cache_read": "0.00000016",
+            "output": "0.00000425"
+          },
+          "qualifications": [
+            {
+              "source_url": "https://developers.cloudflare.com/ai/models/meta/muse-spark-1.3/",
+              "notes": "Cloudflare lists Responses and publishes $0.16 per million cached input tokens."
+            }
+          ]
+        },
+        "opencode": {
+          "provider": "opencode",
+          "id": "muse-spark-1.3",
+          "source_url": "https://opencode.ai/zen/v1/models",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "token_pricing": {
+            "source_url": "https://opencode.ai/zen/v1/models",
+            "unit": "usd_per_token",
+            "input": "0.00000125",
+            "input_cache_read": "0.00000015",
+            "output": "0.00000425"
+          },
+          "capabilities": {
+            "source_url": "https://opencode.ai/zen/v1/models",
+            "image_input": true,
+            "tools": true,
+            "reasoning": true,
+            "structured_output": true
+          },
+          "limits": {
+            "source_url": "https://opencode.ai/zen/v1/models",
+            "context_tokens": 1048576,
+            "max_output_tokens": 131072
+          },
+          "qualifications": [
+            {
+              "source_url": "https://opencode.ai/zen/v1/models",
+              "notes": "The model feed lists the Responses API and accepts minimal, low, medium, high and xhigh."
+            }
+          ]
+        }
+      },
+      "provider_coverage": {
+        "meta": {
+          "disposition": "listed",
+          "source_url": "https://dev.meta.ai/docs/muse-spark"
+        },
+        "openrouter": {
+          "disposition": "listed",
+          "source_url": "https://openrouter.ai/api/v1/models/meta/muse-spark-1.3/endpoints"
+        },
+        "vercel": {
+          "disposition": "listed",
+          "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-spark-1.3/endpoints"
+        },
+        "vertex": {
+          "disposition": "listed",
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-spark-1-3"
+        },
+        "cloudflare": {
+          "disposition": "listed",
+          "source_url": "https://developers.cloudflare.com/ai/models/meta/muse-spark-1.3/"
+        },
+        "opencode": {
+          "disposition": "listed",
+          "source_url": "https://opencode.ai/zen/v1/models"
+        },
+        "fal": {
+          "disposition": "excluded",
+          "source_url": "https://fal.ai/models",
+          "reason": "Catalogue coverage for fal is scoped to media."
+        },
+        "grida": {
+          "disposition": "not_listed",
+          "source_url": "https://gateway.grida.ai/v1/models",
+          "reason": "The published Grida model list has no Muse Spark 1.3 entry."
+        }
+      }
+    },
+    "meta/muse-wonder-1.0": {
+      "id": "meta/muse-wonder-1.0",
+      "vendor": "meta",
+      "label": "Muse Wonder 1.0",
+      "type": "language",
+      "source_url": "https://dev.meta.ai/docs/muse-wonder",
+      "reference_provider": "meta",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "multimodal": true,
+      "tool_call": true,
+      "context_window": 1048576,
+      "release": {
+        "date": "2026-10-12",
+        "basis": "model",
+        "source_url": "https://dev.meta.ai/resources/blog/build-with-muse-wonder"
+      },
+      "providers": {
+        "meta": {
+          "provider": "meta",
+          "id": "muse-wonder-1.0",
+          "source_url": "https://dev.meta.ai/docs/muse-wonder",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "token_pricing": {
+            "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+            "unit": "usd_per_token",
+            "input": "0.000004",
+            "input_cache_read": "0.0000002",
+            "output": "0.00002",
+            "scope": "Standard mode token rates at all context lengths."
+          },
+          "published_pricing": {
+            "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "web_search_queries",
+                "unit": "search",
+                "usd_per_unit": "2.50",
+                "per_quantity": "1000"
+              }
+            ]
+          },
+          "capabilities": {
+            "source_url": "https://dev.meta.ai/docs/muse-wonder",
+            "image_input": true,
+            "tools": true,
+            "reasoning": true,
+            "structured_output": true
+          },
+          "limits": {
+            "source_url": "https://dev.meta.ai/docs/muse-wonder",
+            "context_tokens": 1048576
+          },
+          "qualifications": [
+            {
+              "source_url": "https://dev.meta.ai/docs/muse-wonder",
+              "notes": "Supports Responses, Chat Completions and Messages. Default reasoning effort is max."
+            },
+            {
+              "source_url": "https://dev.meta.ai/docs/reasoning",
+              "notes": "Native reasoning accepts minimal, low, medium, high, xhigh and max. The value none is rejected. Reasoning tokens use the output budget and are billed as output. Responses supports replay through reasoning.encrypted_content or previous_response_id."
+            },
+            {
+              "source_url": "https://dev.meta.ai/docs/pricing-rate-limits#rate-limits",
+              "notes": "Meta lists 3,000 requests and 4,000,000 tokens per minute per model per team."
+            },
+            {
+              "source_url": "https://dev.meta.ai/legal/geographic-use-policy",
+              "notes": "Meta's geographic policy excludes Muse Wonder in South Korea."
+            }
+          ]
+        },
+        "openrouter": {
+          "provider": "openrouter",
+          "id": "meta/muse-wonder",
+          "source_url": "https://openrouter.ai/api/v1/models/meta/muse-wonder/endpoints",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "token_pricing": {
+            "source_url": "https://openrouter.ai/api/v1/models/meta/muse-wonder/endpoints",
+            "unit": "usd_per_token",
+            "input": "0.000004",
+            "input_cache_read": "0.0000002",
+            "output": "0.00002"
+          },
+          "capabilities": {
+            "source_url": "https://openrouter.ai/api/v1/models/meta/muse-wonder/endpoints",
+            "image_input": true,
+            "tools": true,
+            "reasoning": true,
+            "structured_output": true
+          },
+          "limits": {
+            "source_url": "https://openrouter.ai/api/v1/models/meta/muse-wonder/endpoints",
+            "context_tokens": 1048576,
+            "max_output_tokens": 943718
+          },
+          "qualifications": [
+            {
+              "source_url": "https://openrouter.ai/api/v1/models/meta/muse-wonder/endpoints",
+              "notes": "Discovery lists native web search at $0.0025 per search on the Meta route. The alias resolves to the advertised October 12 Wonder release."
+            }
+          ]
+        },
+        "vercel": {
+          "provider": "vercel",
+          "id": "meta/muse-wonder-1.0",
+          "source_url": "https://ai-gateway.vercel.sh/v1/models",
+          "url": "https://vercel.com/ai-gateway/models/meta/muse-wonder-1.0",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "token_pricing": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-wonder-1.0/endpoints",
+            "unit": "usd_per_token",
+            "input": "0.000004",
+            "input_cache_read": "0.0000002",
+            "output": "0.00002"
+          },
+          "published_pricing": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-wonder-1.0/endpoints",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "web_search_queries",
+                "unit": "search",
+                "usd_per_unit": "0.0025"
+              }
+            ]
+          },
+          "capabilities": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-wonder-1.0/endpoints",
+            "image_input": true,
+            "tools": true,
+            "reasoning": true,
+            "structured_output": true
+          },
+          "limits": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-wonder-1.0/endpoints",
+            "context_tokens": 1048576,
+            "max_output_tokens": 1048576
+          },
+          "qualifications": [
+            {
+              "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-wonder-1.0/endpoints",
+              "notes": "The gateway advertises minimal, low, medium, high, xhigh and max, and a completion limit of 1,048,576 tokens for this binding."
+            }
+          ]
+        },
+        "vertex": {
+          "provider": "vertex",
+          "id": "muse-wonder-1.0",
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-wonder-1-0",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "token_pricing": {
+            "source_url": "https://cloud.google.com/model-garden/partner-models/pricing",
+            "unit": "usd_per_token",
+            "input": "0.000004",
+            "input_cache_read": "0.0000002",
+            "output": "0.00002",
+            "scope": "Regular global rates at all context lengths."
+          },
+          "capabilities": {
+            "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-wonder-1-0",
+            "image_input": true,
+            "tools": true,
+            "reasoning": true,
+            "structured_output": true
+          },
+          "limits": {
+            "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-wonder-1-0",
+            "context_tokens": 1048576
+          },
+          "qualifications": [
+            {
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-wonder-1-0",
+              "notes": "The global stateless Responses API serves this model in preview and accepts minimal, low, medium, high and xhigh. The Model Garden ID adds the meta/ prefix."
+            },
+            {
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta",
+              "notes": "Google Cloud documents auto as the supported tool_choice value on its direct Responses API."
+            }
+          ],
+          "endpoints": [
+            {
+              "id": "muse-wonder-1.0",
+              "input": "text",
+              "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-wonder-1-0",
+              "interface": "responses"
+            }
+          ]
+        },
+        "cloudflare": {
+          "provider": "cloudflare",
+          "id": "meta/muse-wonder-1.0",
+          "source_url": "https://developers.cloudflare.com/ai/models/meta/muse-wonder-1.0/",
+          "token_pricing": {
+            "source_url": "https://developers.cloudflare.com/ai/models/meta/muse-wonder-1.0/",
+            "unit": "usd_per_token",
+            "input": "0.000004",
+            "input_cache_read": "0.0000002",
+            "output": "0.00002"
+          },
+          "qualifications": [
+            {
+              "source_url": "https://developers.cloudflare.com/ai/models/meta/muse-wonder-1.0/",
+              "notes": "Cloudflare lists Responses for this model."
+            }
+          ]
+        },
+        "opencode": {
+          "provider": "opencode",
+          "id": "muse-wonder-1.0",
+          "source_url": "https://opencode.ai/zen/v1/models",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "token_pricing": {
+            "source_url": "https://opencode.ai/zen/v1/models",
+            "unit": "usd_per_token",
+            "input": "0.000004",
+            "input_cache_read": "0.0000002",
+            "output": "0.00002"
+          },
+          "capabilities": {
+            "source_url": "https://opencode.ai/zen/v1/models",
+            "image_input": true,
+            "tools": true,
+            "reasoning": true,
+            "structured_output": true
+          },
+          "limits": {
+            "source_url": "https://opencode.ai/zen/v1/models",
+            "context_tokens": 1048576,
+            "max_output_tokens": 131072
+          },
+          "qualifications": [
+            {
+              "source_url": "https://opencode.ai/zen/v1/models",
+              "notes": "The model feed lists the Responses API and accepts minimal, low, medium, high, xhigh and max."
+            }
+          ]
+        }
+      },
+      "provider_coverage": {
+        "meta": {
+          "disposition": "listed",
+          "source_url": "https://dev.meta.ai/docs/muse-wonder"
+        },
+        "openrouter": {
+          "disposition": "listed",
+          "source_url": "https://openrouter.ai/api/v1/models/meta/muse-wonder/endpoints"
+        },
+        "vercel": {
+          "disposition": "listed",
+          "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-wonder-1.0/endpoints"
+        },
+        "vertex": {
+          "disposition": "listed",
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-wonder-1-0"
+        },
+        "cloudflare": {
+          "disposition": "listed",
+          "source_url": "https://developers.cloudflare.com/ai/models/meta/muse-wonder-1.0/"
+        },
+        "opencode": {
+          "disposition": "listed",
+          "source_url": "https://opencode.ai/zen/v1/models"
+        },
+        "fal": {
+          "disposition": "excluded",
+          "source_url": "https://fal.ai/models",
+          "reason": "Catalogue coverage for fal is scoped to media."
+        },
+        "grida": {
+          "disposition": "not_listed",
+          "source_url": "https://gateway.grida.ai/v1/models",
+          "reason": "The published Grida model list has no Muse Wonder 1.0 entry."
+        }
+      }
+    },
     "openai/gpt-5.5": {
       "id": "openai/gpt-5.5",
       "vendor": "openai",
@@ -20522,6 +21484,261 @@
       "sizes": null,
       "constraints": null
     },
+    "meta/muse-image-2.0": {
+      "id": "meta/muse-image-2.0",
+      "vendor": "meta",
+      "label": "Muse Image 2",
+      "type": "image",
+      "source_url": "https://dev.meta.ai/docs/muse-image",
+      "reference_provider": "meta",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "short_description": "Generates images from text and edits or combines up to ten reference images.",
+      "release": {
+        "date": "2026-12-16",
+        "basis": "model",
+        "source_url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+      },
+      "providers": {
+        "meta": {
+          "provider": "meta",
+          "id": "muse-image-2.0",
+          "source_url": "https://dev.meta.ai/docs/muse-image",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "image"
+            ]
+          },
+          "published_pricing": {
+            "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "returned_images",
+                "unit": "image",
+                "usd_per_unit": "0.01"
+              }
+            ]
+          },
+          "qualifications": [
+            {
+              "source_url": "https://dev.meta.ai/docs/muse-image#size",
+              "notes": "Explicit size uses exact requested width and height at aspect ratios from 1:4 to 4:1. Meta checks an area of 262,144 to 4,608,000 pixels after rounding both dimensions up to multiples of 16 for validation. Automatic sizing chooses up to about 2.6 megapixels."
+            },
+            {
+              "source_url": "https://dev.meta.ai/docs/api-reference/images/schemas",
+              "notes": "Each request returns 1–10 images, defaulting to one. Results use data[].b64_json in WebP by default, with PNG and JPEG also supported. Edits accept 1–10 ordered references via multipart files or JSON file IDs or image URLs. Refer to them as @Image1, @Image2 and so on. Iterative edits can resubmit an earlier result."
+            }
+          ],
+          "endpoints": [
+            {
+              "id": "/v1/images/generations",
+              "input": "text",
+              "source_url": "https://dev.meta.ai/docs/api-reference/images/create-image",
+              "interface": "images.generations"
+            },
+            {
+              "id": "/v1/images/edits",
+              "input": "multi_image",
+              "source_url": "https://dev.meta.ai/docs/api-reference/images/edit-image",
+              "interface": "images.edits"
+            }
+          ]
+        },
+        "fal": {
+          "provider": "fal",
+          "id": "meta/muse-image-2",
+          "source_url": "https://fal.ai/models/meta/muse-image-2/llms.txt",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "image"
+            ]
+          },
+          "qualifications": [
+            {
+              "source_url": "https://fal.ai/models/meta/muse-image-2/edit/llms.txt",
+              "notes": "Set num_images to request 1–10 outputs, with one output by default. The edit route accepts 1–10 reference image URLs. image_size takes precedence over aspect_ratio, which on its own renders at roughly 2.4 megapixels. fal defaults to WebP and also supports PNG and JPEG."
+            }
+          ],
+          "endpoints": [
+            {
+              "id": "meta/muse-image-2",
+              "input": "text",
+              "source_url": "https://fal.ai/models/meta/muse-image-2/llms.txt",
+              "interface": "queue",
+              "request_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-image-2#/components/schemas/MuseImage2Input",
+              "result_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-image-2#/components/schemas/MuseImage2Output",
+              "published_pricing": {
+                "source_url": "https://fal.ai/models/meta/muse-image-2/llms.txt",
+                "currency": "USD",
+                "components": [
+                  {
+                    "meter": "generated_images",
+                    "unit": "image",
+                    "usd_per_unit": "0.01"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "meta/muse-image-2/edit",
+              "input": "multi_image",
+              "source_url": "https://fal.ai/models/meta/muse-image-2/edit/llms.txt",
+              "interface": "queue",
+              "request_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-image-2%2Fedit#/components/schemas/MuseImage2EditInput",
+              "result_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-image-2%2Fedit#/components/schemas/MuseImage2EditOutput",
+              "published_pricing": {
+                "source_url": "https://fal.ai/models/meta/muse-image-2/edit/llms.txt",
+                "currency": "USD",
+                "components": [
+                  {
+                    "meter": "generated_images",
+                    "unit": "image",
+                    "usd_per_unit": "0.01"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "openrouter": {
+          "provider": "openrouter",
+          "id": "meta/muse-image-2",
+          "source_url": "https://openrouter.ai/api/v1/images/models/meta/muse-image-2/endpoints",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "image"
+            ]
+          },
+          "published_pricing": {
+            "source_url": "https://openrouter.ai/api/v1/images/models/meta/muse-image-2/endpoints",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "output_image",
+                "unit": "image",
+                "usd_per_unit": "0.01"
+              }
+            ]
+          },
+          "qualifications": [
+            {
+              "source_url": "https://openrouter.ai/api/v1/images/models/meta/muse-image-2/endpoints",
+              "notes": "The non-streaming image endpoint advertises 1–10 outputs, 0–10 edit references, PNG, JPEG and WebP, and these aspect ratios: 1:1, 1:2, 1:3, 1:4, 1:8, 2:1, 2:3, 3:1, 2.35:1, 3:2, 3:4, 4:1, 4:3, 4:5, 5:2, 5:4, 5:7, 7:5, 8:1, 9:16, 16:9, 9:19.5, 19.5:9, 9:20, 20:9, 9:21, 21:9."
+            }
+          ]
+        },
+        "vercel": {
+          "provider": "vercel",
+          "id": "meta/muse-image-2.0",
+          "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-image-2.0/endpoints",
+          "url": "https://vercel.com/ai-gateway/models/meta/muse-image-2.0",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "image"
+            ]
+          },
+          "published_pricing": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "image",
+                "unit": "image",
+                "usd_per_unit": "0.01"
+              }
+            ]
+          },
+          "qualifications": [
+            {
+              "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-image-2.0/endpoints",
+              "notes": "The model entry describes image generation and editing with up to ten input images. The public model list's image rate supplies the tariff."
+            }
+          ]
+        },
+        "opencode": {
+          "provider": "opencode",
+          "id": "muse-image-2.0",
+          "source_url": "https://opencode.ai/zen/v1/models",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "image"
+            ]
+          },
+          "published_pricing": {
+            "source_url": "https://opencode.ai/zen/v1/models",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "output_images",
+                "unit": "image",
+                "usd_per_unit": "0.01"
+              }
+            ]
+          },
+          "qualifications": [
+            {
+              "source_url": "https://opencode.ai/zen/v1/models",
+              "notes": "The model list specifies the OpenAI-compatible Images API, PNG, JPEG and WebP input and output, and up to ten input images."
+            }
+          ]
+        }
+      },
+      "provider_coverage": {
+        "meta": {
+          "disposition": "listed",
+          "source_url": "https://dev.meta.ai/docs/muse-image"
+        },
+        "fal": {
+          "disposition": "listed",
+          "source_url": "https://fal.ai/models/meta/muse-image-2/llms.txt"
+        },
+        "openrouter": {
+          "disposition": "listed",
+          "source_url": "https://openrouter.ai/api/v1/images/models/meta/muse-image-2/endpoints"
+        },
+        "vercel": {
+          "disposition": "listed",
+          "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-image-2.0/endpoints"
+        },
+        "opencode": {
+          "disposition": "listed",
+          "source_url": "https://opencode.ai/zen/v1/models"
+        },
+        "grida": {
+          "disposition": "not_listed",
+          "source_url": "https://gateway.grida.ai/v1/models",
+          "reason": "The published Grida model list has no Muse Image 2 entry."
+        }
+      }
+    },
     "microsoft/mai-image-2.7": {
       "id": "microsoft/mai-image-2.7",
       "label": "MAI Image 2.7",
@@ -31538,6 +32755,377 @@
         "grida": {
           "disposition": "listed",
           "source_url": "https://gateway.grida.ai/v1/models"
+        }
+      }
+    },
+    "meta/muse-video-2.0": {
+      "id": "meta/muse-video-2.0",
+      "vendor": "meta",
+      "label": "Muse Video 2",
+      "type": "video",
+      "source_url": "https://dev.meta.ai/docs/muse-video",
+      "reference_provider": "meta",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "output": [
+          "video"
+        ]
+      },
+      "short_description": "Generates, edits, and continues video with synchronized audio.",
+      "min_duration": 4,
+      "max_duration": 30,
+      "audio": true,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4",
+        "1:1",
+        "21:9"
+      ],
+      "release": {
+        "date": "2026-12-16",
+        "basis": "model",
+        "source_url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+      },
+      "providers": {
+        "meta": {
+          "provider": "meta",
+          "id": "muse-video-2.0",
+          "source_url": "https://dev.meta.ai/docs/muse-video",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio"
+            ],
+            "output": [
+              "video"
+            ]
+          },
+          "endpoints": [
+            {
+              "id": "/v1/videos",
+              "input": "text",
+              "source_url": "https://dev.meta.ai/docs/api-reference/videos/create-video",
+              "interface": "videos"
+            }
+          ],
+          "published_pricing": {
+            "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "video_output_seconds",
+                "unit": "second",
+                "usd_per_unit": "0.08"
+              },
+              {
+                "meter": "video_input_seconds",
+                "unit": "second",
+                "usd_per_unit": "0.08"
+              }
+            ]
+          },
+          "qualifications": [
+            {
+              "source_url": "https://dev.meta.ai/docs/muse-video",
+              "notes": "Submit a JSON video job, poll GET /v1/videos/{video_id}, and fetch the MP4 from GET /v1/videos/{video_id}/content. Each job produces one 720p H.264 clip at 24 fps with AAC audio. The duration defaults to 10 seconds within the 4–30 whole-second range, and the ratio defaults to 16:9. Meta retains the finished video for 30 days after the job ends."
+            },
+            {
+              "source_url": "https://dev.meta.ai/docs/api-reference/videos/schemas#create-video-request",
+              "notes": "The ordered reference_images, reference_videos and reference_audios arrays have per-kind maxima of 20, 5 and 5. Allowed combinations depend on the requested duration. Use previous_video to continue a clip and receive the new segment. Its dimensions must match the selected output size. Use reference_videos to edit or reference existing clips. Each input video is MP4 or MOV at a supported size and 24 fps, with display rotation baked into the pixels. Clips are at least four seconds and total at most 30 seconds, including previous_video. Media can use a matching URL or file ID, and completed project video IDs are accepted for video."
+            },
+            {
+              "source_url": "https://dev.meta.ai/legal/geographic-use-policy",
+              "notes": "Meta's geographic policy restricts use of this model and end-user access in Illinois and Texas."
+            }
+          ]
+        },
+        "fal": {
+          "provider": "fal",
+          "id": "meta/muse-video-2/text-to-video",
+          "source_url": "https://fal.ai/models/meta/muse-video-2/text-to-video/llms.txt",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio"
+            ],
+            "output": [
+              "video"
+            ]
+          },
+          "qualifications": [
+            {
+              "source_url": "https://fal.ai/learn/devs/muse-image-2-and-muse-video-2",
+              "notes": "fal serves five queue routes, with a five-second duration default. Image-to-video uses a required opening frame in image_url and defaults to the closest supported ratio to that image. Reference-to-video accepts up to 20 reference_image_urls and five reference_audio_urls."
+            },
+            {
+              "source_url": "https://fal.ai/models/meta/muse-video-2/continue-video/llms.txt",
+              "notes": "Continuation uses video_url, processes the last 30 seconds of longer clips, and returns the new segment. Image and audio references are optional."
+            },
+            {
+              "source_url": "https://fal.ai/models/meta/muse-video-2/video-to-video/llms.txt",
+              "notes": "Editing takes one to five video_urls, with optional image and audio references. Billing sums processed input clip durations."
+            }
+          ],
+          "endpoints": [
+            {
+              "id": "meta/muse-video-2/text-to-video",
+              "input": "text",
+              "source_url": "https://fal.ai/models/meta/muse-video-2/text-to-video/llms.txt",
+              "interface": "queue",
+              "request_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Ftext-to-video#/components/schemas/MuseVideo2TextToVideoInput",
+              "result_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Ftext-to-video#/components/schemas/MuseVideo2TextToVideoOutput",
+              "published_pricing": {
+                "source_url": "https://fal.ai/models/meta/muse-video-2/text-to-video/llms.txt",
+                "currency": "USD",
+                "components": [
+                  {
+                    "meter": "video_output_seconds",
+                    "unit": "second",
+                    "usd_per_unit": "0.08"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "meta/muse-video-2/image-to-video",
+              "input": "image",
+              "source_url": "https://fal.ai/models/meta/muse-video-2/image-to-video/llms.txt",
+              "interface": "queue",
+              "request_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Fimage-to-video#/components/schemas/MuseVideo2ImageToVideoInput",
+              "result_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Fimage-to-video#/components/schemas/MuseVideo2ImageToVideoOutput",
+              "published_pricing": {
+                "source_url": "https://fal.ai/models/meta/muse-video-2/image-to-video/llms.txt",
+                "currency": "USD",
+                "components": [
+                  {
+                    "meter": "video_output_seconds",
+                    "unit": "second",
+                    "usd_per_unit": "0.08"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "meta/muse-video-2/reference-to-video",
+              "input": "text",
+              "source_url": "https://fal.ai/models/meta/muse-video-2/reference-to-video/llms.txt",
+              "interface": "queue",
+              "request_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Freference-to-video#/components/schemas/MuseVideo2ReferenceToVideoInput",
+              "result_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Freference-to-video#/components/schemas/MuseVideo2ReferenceToVideoOutput",
+              "published_pricing": {
+                "source_url": "https://fal.ai/models/meta/muse-video-2/reference-to-video/llms.txt",
+                "currency": "USD",
+                "components": [
+                  {
+                    "meter": "video_output_seconds",
+                    "unit": "second",
+                    "usd_per_unit": "0.08"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "meta/muse-video-2/continue-video",
+              "input": "video",
+              "source_url": "https://fal.ai/models/meta/muse-video-2/continue-video/llms.txt",
+              "interface": "queue",
+              "request_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Fcontinue-video#/components/schemas/MuseVideo2ContinueVideoInput",
+              "result_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Fcontinue-video#/components/schemas/MuseVideo2ContinueVideoOutput",
+              "published_pricing": {
+                "source_url": "https://fal.ai/models/meta/muse-video-2/continue-video/llms.txt",
+                "currency": "USD",
+                "components": [
+                  {
+                    "meter": "video_output_seconds",
+                    "unit": "second",
+                    "usd_per_unit": "0.08"
+                  },
+                  {
+                    "meter": "processed_video_input_seconds",
+                    "unit": "second",
+                    "usd_per_unit": "0.08"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "meta/muse-video-2/video-to-video",
+              "input": "video",
+              "source_url": "https://fal.ai/models/meta/muse-video-2/video-to-video/llms.txt",
+              "interface": "queue",
+              "request_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Fvideo-to-video#/components/schemas/MuseVideo2VideoToVideoInput",
+              "result_schema_url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meta%2Fmuse-video-2%2Fvideo-to-video#/components/schemas/MuseVideo2VideoToVideoOutput",
+              "published_pricing": {
+                "source_url": "https://fal.ai/models/meta/muse-video-2/video-to-video/llms.txt",
+                "currency": "USD",
+                "components": [
+                  {
+                    "meter": "video_output_seconds",
+                    "unit": "second",
+                    "usd_per_unit": "0.08"
+                  },
+                  {
+                    "meter": "processed_video_input_seconds",
+                    "unit": "second",
+                    "usd_per_unit": "0.08"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "openrouter": {
+          "provider": "openrouter",
+          "id": "meta/muse-video-2",
+          "source_url": "https://openrouter.ai/api/v1/videos/models",
+          "url": "https://openrouter.ai/meta/muse-video-2",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio"
+            ],
+            "output": [
+              "video"
+            ]
+          },
+          "published_pricing": {
+            "source_url": "https://openrouter.ai/api/v1/videos/models",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "video_output_seconds_720p",
+                "unit": "second",
+                "usd_per_unit": "0.08"
+              },
+              {
+                "meter": "video_input_seconds",
+                "unit": "second",
+                "usd_per_unit": "0.08"
+              }
+            ]
+          },
+          "qualifications": [
+            {
+              "source_url": "https://openrouter.ai/api/v1/videos/models",
+              "notes": "Discovery requires text and lists image, video and audio inputs, generated audio, 720p, every whole-second duration from 4 to 30, and aspect ratios 16:9, 9:16, 1:1, 4:3, 3:4 and 21:9. The routing record publishes no frame-image selectors, named tasks or passthrough controls."
+            }
+          ]
+        },
+        "vercel": {
+          "provider": "vercel",
+          "id": "meta/muse-video-2.0",
+          "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-video-2.0/endpoints",
+          "url": "https://vercel.com/ai-gateway/models/meta/muse-video-2.0",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "video"
+            ]
+          },
+          "published_pricing": {
+            "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-video-2.0/endpoints",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "video_output_seconds_720p",
+                "unit": "second",
+                "usd_per_unit": "0.08"
+              },
+              {
+                "meter": "video_input_seconds",
+                "unit": "second",
+                "usd_per_unit": "0.08"
+              }
+            ]
+          },
+          "qualifications": [
+            {
+              "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-video-2.0/endpoints",
+              "notes": "Structured discovery lists text-to-video, image-to-video using an opening frame, reference-to-video and extend-video. It advertises 720p at 24 fps with audio and 4–30 whole seconds. The description also mentions editing, and input limits include audio. The operation list contains no edit selector and the advertised input modalities are text, image and video."
+            }
+          ]
+        },
+        "opencode": {
+          "provider": "opencode",
+          "id": "muse-video-2.0",
+          "source_url": "https://opencode.ai/zen/v1/models",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio"
+            ],
+            "output": [
+              "video"
+            ]
+          },
+          "published_pricing": {
+            "source_url": "https://opencode.ai/zen/v1/models",
+            "currency": "USD",
+            "components": [
+              {
+                "meter": "video_output_seconds",
+                "unit": "second",
+                "usd_per_unit": "0.08"
+              },
+              {
+                "meter": "video_input_seconds",
+                "unit": "second",
+                "usd_per_unit": "0.08"
+              }
+            ]
+          },
+          "qualifications": [
+            {
+              "source_url": "https://opencode.ai/zen/v1/models",
+              "notes": "OpenCode lists a Meta-compatible Videos API with edits and continuations, returning MP4."
+            }
+          ]
+        }
+      },
+      "provider_coverage": {
+        "meta": {
+          "disposition": "listed",
+          "source_url": "https://dev.meta.ai/docs/muse-video"
+        },
+        "fal": {
+          "disposition": "listed",
+          "source_url": "https://fal.ai/models/meta/muse-video-2/text-to-video/llms.txt"
+        },
+        "openrouter": {
+          "disposition": "listed",
+          "source_url": "https://openrouter.ai/api/v1/videos/models"
+        },
+        "vercel": {
+          "disposition": "listed",
+          "source_url": "https://ai-gateway.vercel.sh/v1/models/meta/muse-video-2.0/endpoints"
+        },
+        "opencode": {
+          "disposition": "listed",
+          "source_url": "https://opencode.ai/zen/v1/models"
+        },
+        "grida": {
+          "disposition": "not_listed",
+          "source_url": "https://gateway.grida.ai/v1/models",
+          "reason": "The published Grida model list has no Muse Video 2 entry."
         }
       }
     },
