@@ -103,6 +103,18 @@
     "name": "Ideogram",
     "url": "https://ideogram.ai/"
   },
+  "meshy": {
+    "id": "meshy",
+    "name": "Meshy",
+    "url": "https://www.meshy.ai/",
+    "logo": {
+      "path": "logos/meshy.svg",
+      "media_type": "image/svg+xml",
+      "kind": "wordmark",
+      "source_url": "https://docs.meshy.ai/en",
+      "retrieved": "2026-12-10"
+    }
+  },
   "meta": {
     "id": "meta",
     "name": "Meta",
