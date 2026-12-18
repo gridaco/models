@@ -2503,3 +2503,50 @@ the difference from Meta's $0.15 rate.
 [OpenCode model list](https://opencode.ai/zen/v1/models) ·
 [Cloudflare Muse Spark 1.3](https://developers.cloudflare.com/ai/models/meta/muse-spark-1.3/) ·
 [Meta pricing](https://dev.meta.ai/docs/pricing-rate-limits)
+
+## Gemini Omni 1.2 Flash on fal (2026-12-18)
+
+fal lists six endpoints for `google/gemini-omni-flash/v1.2`. Each link on the
+card points to the submit input and the final result for the same endpoint.
+The queue submission response is a job status. The final result provides
+one video file reference.
+
+fal lists 3–15-second generation with a 720p default, including when a first
+frame is supplied. An optional last frame caps the input duration at 10
+seconds. The reference endpoint accepts up to ten images and up to three
+videos of up to 15 seconds each. Those are fal's published constraints.
+Google's Gemini API separately describes six reference images, reference
+videos up to three seconds, and a lower video count for longer generations.
+
+- https://fal.ai/models/google/gemini-omni-flash/v1.2/image-to-video/api
+- https://fal.ai/models/google/gemini-omni-flash/v1.2/reference-to-video/api
+- https://aistudio.google.com/docs/omni
+
+Text, image, references, edit and extend each publish resolution-specific
+video-second prices of USD 0.0273, 0.0819, 0.1229 and 0.2457 for 360p, 720p,
+1080p and 4K. Edit uses the edited video length. Extend uses only the
+new continuation length. The USD 1.50 per million input tokens published
+for text, image, edit and extend is a separate rate. The image and extend
+pages also describe the source media as unbilled, so those pages do not
+establish how their broad token wording applies to the source. The reference
+page describes separate input and text/thought output token charges without
+stating exact prices. The card records the established rates without treating
+the output video component as the complete cost.
+
+- https://fal.ai/models/google/gemini-omni-flash/v1.2/text-to-video
+- https://fal.ai/models/google/gemini-omni-flash/v1.2/image-to-video
+- https://fal.ai/models/google/gemini-omni-flash/v1.2/reference-to-video
+- https://fal.ai/models/google/gemini-omni-flash/v1.2/edit
+- https://fal.ai/models/google/gemini-omni-flash/v1.2/extend
+
+For upscaling, the request schema declares a source video and a target
+resolution. The overview mentions a text instruction, but the request
+schema declares no prompt field. fal publishes rates for particular
+source/target pairs, including 1080p to 4K, which Google Cloud expressly
+excludes from its own standalone upscale contract. The two services'
+statements are kept separate. The fal request has no source-resolution
+field, so the pair-dependent rates are recorded in sourced qualifications.
+
+- https://fal.ai/models/google/gemini-omni-flash/v1.2/upscale
+- https://fal.ai/models/google/gemini-omni-flash/v1.2/upscale/api
+- https://docs.cloud.google.com/gemini/platform/models/video/upscale-videos

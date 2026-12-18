@@ -35,15 +35,24 @@ url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/text-to-video"
 source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/text-to-video"
 pricing = { type = "per_second", usd_per_second = { "360p" = { audio = 0.0273 }, "720p" = { audio = 0.0819 }, "1080p" = { audio = 0.1229 }, "4k" = { audio = 0.2457 } }, source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/text-to-video" }
 qualifications = [
-  { source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/text-to-video", notes = "Per-second output video rates include native audio." },
-  { source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/image-to-video", notes = "Input images are not billed separately. Output video uses the same resolution-specific per-second rates as text-to-video." },
-  { source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/image-to-video/api", notes = "The image endpoint requires a first image. When end_image_url is provided, duration is capped at 10 seconds, even though single-frame generation supports up to 15 seconds." },
+  { source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/text-to-video", notes = "The binding summary covers text and frame-conditioned output video seconds with native audio. Use the endpoint-specific components for other operations. The text endpoint also publishes a separate input-token rate." },
+  { source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/image-to-video", notes = "fal describes input images as unbilled and separately quotes an input-token rate. The page does not clarify how those statements apply to image tokens. No separate per-image rate is recorded." },
+  { source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/image-to-video/api", notes = "A first frame is required. Supplying end_image_url caps the duration at 10 seconds. With only the first frame, generation supports up to 15 seconds." },
+  { source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/reference-to-video/api", notes = "The native lists image_urls and reference_video_urls accept up to 10 images and 3 videos, each video at most 15 seconds. fal sends the reference media in list order before the prompt. Its example uses <IMAGE_REF_0> and <VIDEO_REF_0>." },
+  { source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/reference-to-video", notes = "The published per-second rate covers video with native audio. The page also describes input and text/thought output token charges without stating their rates. No separate rate by source-video second is stated." },
+  { source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/edit/api", notes = "Edit requires a prompt and a source video at most 15 seconds long. The request has no duration control." },
+  { source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/extend/api", notes = "The operation uses the final 10 seconds of the source as context and appends a 3–10-second continuation. The duration field denotes the continuation length." },
+  { source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/extend", notes = "The per-second rate applies to the newly generated segment. fal describes the source video as unbilled and separately publishes an input-token rate. The page does not clarify which source-video tokens, if any, are billed." },
+  { source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/upscale/api", notes = "The request schema declares video_url and target resolution. It caps source length at 15 seconds and requires a higher target resolution. The model overview mentions an optional instruction, which is absent from the request schema." },
+  { source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/upscale", notes = "The published rate depends on source and target resolution. fal quotes about USD 0.041 per second for 360p to 720p or 720p to 1080p, USD 0.0819 for 360p to 1080p, and USD 0.1638 for 720p or 1080p to 4K. No direct 360p to 4K rate is stated. Source resolution is not a request parameter." },
 ]
 
 [[providers.fal.endpoints]]
 id = "google/gemini-omni-flash/v1.2/text-to-video"
 input = "text"
-source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/text-to-video/api"
+source_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Ftext-to-video"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Ftext-to-video#/components/schemas/GeminiOmniFlashV12TextToVideoInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Ftext-to-video#/components/schemas/GeminiOmniFlashV12TextToVideoOutput"
 
 [providers.fal.endpoints.parameters]
 prompt = { type = "string", max_length = 20000 }
@@ -51,10 +60,29 @@ duration = { type = "integer", minimum = 3, maximum = 15 }
 aspect_ratio = { type = "string", enum = ["16:9", "9:16"] }
 resolution = { type = "string", enum = ["360p", "720p", "1080p", "4k"] }
 
+[providers.fal.endpoints.published_pricing]
+source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/text-to-video"
+currency = "USD"
+components = [
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.0273", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "360p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.0819", when = { properties = { resolution = { const = "720p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.1229", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1080p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.2457", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "4k" } } } },
+  { meter = "input_tokens", unit = "token", per_quantity = "1000000", usd_per_unit = "1.50" },
+]
+
 [[providers.fal.endpoints]]
 id = "google/gemini-omni-flash/v1.2/image-to-video"
 input = "image"
-source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/image-to-video/api"
+source_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Fimage-to-video"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Fimage-to-video#/components/schemas/GeminiOmniFlashV12ImageToVideoInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Fimage-to-video#/components/schemas/GeminiOmniFlashV12ImageToVideoOutput"
 
 [providers.fal.endpoints.parameters]
 prompt = { type = "string", max_length = 20000 }
@@ -63,6 +91,101 @@ end_image_url = { type = "string" }
 duration = { type = "integer", minimum = 3, maximum = 15 }
 aspect_ratio = { type = "string", enum = ["16:9", "9:16"] }
 resolution = { type = "string", enum = ["360p", "720p", "1080p", "4k"] }
+
+[providers.fal.endpoints.published_pricing]
+source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/image-to-video"
+currency = "USD"
+components = [
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.0273", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "360p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.0819", when = { properties = { resolution = { const = "720p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.1229", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1080p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.2457", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "4k" } } } },
+  { meter = "input_tokens", unit = "token", per_quantity = "1000000", usd_per_unit = "1.50" },
+]
+
+[[providers.fal.endpoints]]
+id = "google/gemini-omni-flash/v1.2/reference-to-video"
+input = "text"
+source_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Freference-to-video"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Freference-to-video#/components/schemas/GeminiOmniFlashV12ReferenceToVideoInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Freference-to-video#/components/schemas/GeminiOmniFlashV12ReferenceToVideoOutput"
+
+[providers.fal.endpoints.published_pricing]
+source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/reference-to-video"
+currency = "USD"
+components = [
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.0273", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "360p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.0819", when = { properties = { resolution = { const = "720p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.1229", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1080p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.2457", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "4k" } } } },
+]
+
+[[providers.fal.endpoints]]
+id = "google/gemini-omni-flash/v1.2/edit"
+input = "video"
+source_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Fedit"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Fedit#/components/schemas/GeminiOmniFlashV12EditInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Fedit#/components/schemas/GeminiOmniFlashV12EditOutput"
+
+[providers.fal.endpoints.published_pricing]
+source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/edit"
+currency = "USD"
+components = [
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.0273", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "360p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.0819", when = { properties = { resolution = { const = "720p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.1229", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1080p" } } } },
+  { meter = "output_seconds", unit = "second", usd_per_unit = "0.2457", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "4k" } } } },
+  { meter = "input_tokens", unit = "token", per_quantity = "1000000", usd_per_unit = "1.50" },
+]
+
+[[providers.fal.endpoints]]
+id = "google/gemini-omni-flash/v1.2/extend"
+input = "video"
+source_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Fextend"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Fextend#/components/schemas/GeminiOmniFlashV12ExtendInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Fextend#/components/schemas/GeminiOmniFlashV12ExtendOutput"
+
+[providers.fal.endpoints.published_pricing]
+source_url = "https://fal.ai/models/google/gemini-omni-flash/v1.2/extend"
+currency = "USD"
+components = [
+  { meter = "continuation_seconds", unit = "second", usd_per_unit = "0.0273", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "360p" } } } },
+  { meter = "continuation_seconds", unit = "second", usd_per_unit = "0.0819", when = { properties = { resolution = { const = "720p" } } } },
+  { meter = "continuation_seconds", unit = "second", usd_per_unit = "0.1229", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "1080p" } } } },
+  { meter = "continuation_seconds", unit = "second", usd_per_unit = "0.2457", when = { required = [
+    "resolution",
+  ], properties = { resolution = { const = "4k" } } } },
+  { meter = "input_tokens", unit = "token", per_quantity = "1000000", usd_per_unit = "1.50" },
+]
+
+[[providers.fal.endpoints]]
+id = "google/gemini-omni-flash/v1.2/upscale"
+input = "video"
+source_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Fupscale"
+request_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Fupscale#/components/schemas/GeminiOmniFlashV12UpscaleInput"
+result_schema_url = "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google%2Fgemini-omni-flash%2Fv1.2%2Fupscale#/components/schemas/GeminiOmniFlashV12UpscaleOutput"
 
 [providers.openrouter]
 provider = "openrouter"
