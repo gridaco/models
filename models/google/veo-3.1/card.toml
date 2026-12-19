@@ -58,6 +58,14 @@ url = "https://openrouter.ai/google/veo-3.1"
 type = "per_second"
 usd_per_second = { 720p = { audio = 0.4 }, 1080p = { audio = 0.4 } }
 
+[[providers.openrouter.endpoints]]
+id = "google/veo-3.1"
+input = "text"
+source_url = "https://openrouter.ai/api/v1/videos/models"
+
+[providers.openrouter.endpoints.parameters]
+duration = { type = "integer", enum = [4, 6, 8] }
+
 [[providers.fal.endpoints]]
 id = "fal-ai/veo3.1"
 input = "text"
