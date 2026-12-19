@@ -1,0 +1,68 @@
+name: Model request
+description: Add or update a catalogue model using public provider evidence.
+title: "Model request: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use first-party release notes, model references, API schemas, pricing pages, and read-only discovery metadata. Link the source for each fact and include the date you checked it.
+
+        Mark missing or conflicting facts explicitly. Filing a request requires no paid inference. Include public information only.
+
+  - type: dropdown
+    id: request-type
+    attributes:
+      label: Request type
+      description: Choose the closest category. A newly released model can fit the existing catalogue.
+      options:
+        - Regular catalogue addition or update
+        - New capability with no clear catalogue precedent
+        - Possible catalogue schema change
+        - Unsure
+    validations:
+      required: true
+
+  - type: textarea
+    id: model-and-release
+    attributes:
+      label: Model and release
+      description: Give the name, lab, exact model or version ID, what is changing, and the release date and status where published. For open weights, link the official distribution and license.
+      placeholder: "Model and exact ID, release or deprecation date, predecessor if relevant, and first-party links"
+    validations:
+      required: true
+
+  - type: textarea
+    id: catalogue-fit
+    attributes:
+      label: Catalogue fit
+      description: |
+        Link the closest existing card or state that you found no precedent. Explain what the current schema can represent. If a field, enum, or shape is missing, include a minimal published request, result, or schema link. Describe the smallest change and any affected readers. Schema and model data changes are reviewed separately.
+    validations:
+      required: true
+
+  - type: textarea
+    id: provider-contracts
+    attributes:
+      label: Provider contracts
+      description: |
+        Cover the native API and each relevant provider separately. Record exact callable IDs and interfaces, input and output modalities and shape, options, defaults, and limits. Preserve provider differences and link the relevant documentation or schema. Include Grida availability only with a published listing.
+      placeholder: "Provider | Exact ID and endpoint | Modalities, capabilities and limits | Public source"
+    validations:
+      required: true
+
+  - type: textarea
+    id: published-pricing
+    attributes:
+      label: Published pricing
+      description: |
+        Record regular prices by provider, currency, meter, and billing unit. Include applicable tiers, cache rates, rounding, and any documented minimum or maximum. Identify promotions and estimates separately. Use Unknown where regular pricing is unverified, and cite a source for any zero rate.
+      placeholder: "Provider | Tier or conditions | Amount and exact unit | Public pricing source"
+    validations:
+      required: true
+
+  - type: textarea
+    id: remaining-evidence
+    attributes:
+      label: Remaining evidence
+      description: |
+        List unresolved facts and which public sources you checked. Suggest a free way to resolve them where possible. If published evidence cannot answer a material question, explain what remains unknown before proposing any live measurement.
