@@ -198,6 +198,14 @@ qualifications = [
   { source_url = "https://openrouter.ai/api/v1/videos/models", notes = "Video discovery lists durations 3–15 seconds, 16:9 and 9:16 output, native audio, and first/last-frame inputs. Video-output prices are distinct from the model page's input and text-output token prices." },
 ]
 
+[[providers.openrouter.endpoints]]
+id = "google/gemini-omni-1.2-flash"
+input = "text"
+source_url = "https://openrouter.ai/api/v1/videos/models"
+
+[providers.openrouter.endpoints.parameters]
+duration = { type = "integer", minimum = 3, maximum = 15 }
+
 [providers.vercel]
 provider = "vercel"
 id = "google/gemini-omni-1.2-flash"
