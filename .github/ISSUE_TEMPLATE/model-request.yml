@@ -1,10 +1,13 @@
 name: Model request
 description: Add or update a catalogue model using public provider evidence.
-title: "Model request: "
+title: "Model request: <lab/model>"
+labels: ["model request"]
 body:
   - type: markdown
     attributes:
       value: |
+        Use the canonical model ID in the title, for example `Model request: google/gemini-helium`.
+
         Use first-party release notes, model references, API schemas, pricing pages, and read-only discovery metadata. Link the source for each fact and include the date you checked it.
 
         Mark missing or conflicting facts explicitly. Filing a request requires no paid inference. Include public information only.
@@ -19,6 +22,15 @@ body:
         - New capability with no clear catalogue precedent
         - Possible catalogue schema change
         - Unsure
+    validations:
+      required: true
+
+  - type: input
+    id: canonical-model-id
+    attributes:
+      label: Canonical model ID
+      description: Use the catalogue's lab/model ID, or propose one in the existing lab namespace for a new model. List provider-specific IDs under Provider contracts.
+      placeholder: google/gemini-helium
     validations:
       required: true
 
