@@ -135,9 +135,23 @@ source_url = "https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.6/en
 context_tokens = 1000000
 max_output_tokens = 128000
 
+[providers.grida]
+provider = "grida"
+id = "anthropic/claude-sonnet-5.6"
+url = "https://gateway.grida.ai/v1/models"
+endpoints = [
+  { "id" = "anthropic/claude-sonnet-5.6", "input" = "text", "source_url" = "https://gateway.grida.ai/v1/models", "published_pricing" = { "source_url" = "https://gateway.grida.ai/v1/models", "currency" = "USD", "components" = [
+    { "id" = "input_tokens", "meter" = "input_tokens", "unit" = "token", "per_quantity" = "1", "when" = {}, "quantity_rounding" = { "mode" = "none" }, "usd_per_unit" = "0.000002" },
+    { "id" = "cached_input_tokens", "meter" = "cached_input_tokens", "unit" = "token", "per_quantity" = "1", "when" = {}, "quantity_rounding" = { "mode" = "none" }, "usd_per_unit" = "0.0000001" },
+    { "id" = "output_tokens", "meter" = "output_tokens", "unit" = "token", "per_quantity" = "1", "when" = {}, "quantity_rounding" = { "mode" = "none" }, "usd_per_unit" = "0.00001" },
+  ] } },
+]
+capabilities = { "source_url" = "https://gateway.grida.ai/v1/models", "image_input" = true, "tools" = true, "reasoning" = true, "structured_output" = true }
+limits = { "source_url" = "https://gateway.grida.ai/v1/models", "context_tokens" = 1000000, "max_output_tokens" = 128000 }
+
 [provider_coverage]
 anthropic = { disposition = "listed", source_url = "https://platform.claude.com/docs/en/models/sonnet-5-6/overview" }
 vercel = { disposition = "listed", source_url = "https://ai-gateway.vercel.sh/v1/models/anthropic/claude-sonnet-5.6/endpoints" }
 openrouter = { disposition = "listed", source_url = "https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.6/endpoints" }
 fal = { disposition = "excluded", source_url = "https://fal.ai/models", reason = "Catalogue coverage for fal is scoped to media." }
-grida = { disposition = "not_listed", source_url = "https://gateway.grida.ai/v1/models", reason = "The public model list has no Claude Sonnet 5.6 entry." }
+grida = { disposition = "listed", source_url = "https://gateway.grida.ai/v1/models" }
