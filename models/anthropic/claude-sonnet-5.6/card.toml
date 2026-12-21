@@ -1,0 +1,143 @@
+id = "anthropic/claude-sonnet-5.6"
+section = "text.catalog"
+vendor = "anthropic"
+reference_provider = "anthropic"
+
+label = "Claude Sonnet 5.6"
+short_label = "Sonnet 5.6"
+source_url = "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+type = "language"
+modalities = { input = ["text", "image", "pdf"], output = ["text"] }
+multimodal = true
+image_input_mimes = ["image/jpeg", "image/png", "image/gif", "image/webp"]
+tool_call = true
+context_window = 1_000_000
+output_limit = 128_000
+cost = { input = 2, output = 10, cache_read = 0.1, cache_write = 2.5 }
+
+[release]
+date = "2026-12-21"
+basis = "model"
+source_url = "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+
+[vision_tokenization]
+source_url = "https://platform.claude.com/docs/en/build-with-claude/vision"
+patch_size_px = 28
+maximum_tokens_per_image = 4784
+detail_maximum_edges = { "default" = 2576 }
+
+[providers.anthropic]
+provider = "anthropic"
+id = "claude-sonnet-5-6"
+url = "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+source_url = "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+type = "language"
+modalities = { input = ["text", "image", "pdf"], output = ["text"] }
+endpoints = [
+  { id = "claude-sonnet-5-6", input = "text", interface = "messages", source_url = "https://platform.claude.com/docs/en/api/messages/create" },
+]
+qualifications = [
+  { source_url = "https://platform.claude.com/docs/en/build-with-claude/effort", notes = "Adaptive thinking is always on. Effort defaults to medium and accepts low, medium, high, xhigh and max." },
+  { source_url = "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide", notes = "Forced tool choice (any or tool) returns HTTP 400." },
+  { source_url = "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6", notes = "Replaying thinking blocks after changing the preceding conversation, system prompt or tools can return HTTP 400. Structured outputs and strict tool calls can stop with schema_enforcement_failed." },
+  { source_url = "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6", notes = "The between_tools thinking setting from Sonnet 5.5 returns HTTP 400." },
+]
+
+[providers.anthropic.token_pricing]
+source_url = "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+unit = "usd_per_token"
+input = "0.000002"
+output = "0.00001"
+input_cache_read = "0.0000001"
+input_cache_write = "0.0000025"
+input_cache_write_1h = "0.000004"
+scope = "Standard global synchronous rates with five-minute and one-hour cache writes. Batch, optional tools and regional premiums are excluded."
+
+[providers.anthropic.capabilities]
+source_url = "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6"
+image_input = true
+tools = true
+reasoning = true
+structured_output = true
+streaming = true
+
+[providers.anthropic.limits]
+source_url = "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+context_tokens = 1000000
+max_output_tokens = 128000
+
+[providers.vercel]
+provider = "vercel"
+id = "anthropic/claude-sonnet-5.6"
+url = "https://ai-gateway.vercel.sh/v1/models"
+source_url = "https://ai-gateway.vercel.sh/v1/models"
+type = "language"
+modalities = { input = ["text", "image", "pdf"], output = ["text"] }
+endpoints = [
+  { id = "anthropic/claude-sonnet-5.6", input = "text", source_url = "https://ai-gateway.vercel.sh/v1/models/anthropic/claude-sonnet-5.6/endpoints" },
+]
+
+[providers.vercel.token_pricing]
+source_url = "https://ai-gateway.vercel.sh/v1/models/anthropic/claude-sonnet-5.6/endpoints"
+unit = "usd_per_token"
+input = "0.000002"
+output = "0.00001"
+input_cache_read = "0.0000001"
+input_cache_write = "0.0000025"
+scope = "Standard global token rates. Batch, optional tools and regional premiums are excluded."
+
+[providers.vercel.capabilities]
+source_url = "https://ai-gateway.vercel.sh/v1/models"
+image_input = true
+tools = true
+reasoning = true
+structured_output = true
+
+[providers.vercel.limits]
+source_url = "https://ai-gateway.vercel.sh/v1/models"
+context_tokens = 1000000
+max_output_tokens = 128000
+
+[providers.openrouter]
+provider = "openrouter"
+id = "anthropic/claude-sonnet-5.6"
+url = "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+source_url = "https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.6/endpoints"
+type = "language"
+modalities = { input = ["text", "image", "pdf"], output = ["text"] }
+endpoints = [
+  { id = "anthropic/claude-sonnet-5.6", input = "text", source_url = "https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.6/endpoints" },
+]
+qualifications = [
+  { source_url = "https://openrouter.ai/docs/guides/overview/multimodal/pdfs", notes = "OpenRouter accepts PDF input as a file through Chat Completions and Responses." },
+  { source_url = "https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.6/endpoints", notes = "The Anthropic endpoint lists structured_outputs. The Claude Platform on AWS and Amazon Bedrock endpoints list response_format but omit structured_outputs." },
+]
+
+[providers.openrouter.token_pricing]
+source_url = "https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.6/endpoints"
+unit = "usd_per_token"
+input = "0.000002"
+output = "0.00001"
+input_cache_read = "0.0000001"
+input_cache_write = "0.0000025"
+input_cache_write_1h = "0.000004"
+scope = "Standard token rates with five-minute and one-hour cache writes. Optional tools, regional premiums and alternate service tiers are excluded."
+
+[providers.openrouter.capabilities]
+source_url = "https://openrouter.ai/api/v1/models"
+image_input = true
+tools = true
+reasoning = true
+structured_output = true
+
+[providers.openrouter.limits]
+source_url = "https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.6/endpoints"
+context_tokens = 1000000
+max_output_tokens = 128000
+
+[provider_coverage]
+anthropic = { disposition = "listed", source_url = "https://platform.claude.com/docs/en/models/sonnet-5-6/overview" }
+vercel = { disposition = "listed", source_url = "https://ai-gateway.vercel.sh/v1/models/anthropic/claude-sonnet-5.6/endpoints" }
+openrouter = { disposition = "listed", source_url = "https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.6/endpoints" }
+fal = { disposition = "excluded", source_url = "https://fal.ai/models", reason = "Catalogue coverage for fal is scoped to media." }
+grida = { disposition = "not_listed", source_url = "https://gateway.grida.ai/v1/models", reason = "The public model list has no Claude Sonnet 5.6 entry." }

@@ -139,7 +139,7 @@ license, and are used under each owner's guidelines.
 | Agent `client_version`                      | Optional latest observed stable client release, with a three-part numeric `version` string and a release-specific `source_url`.    |
 | `models`                                    | Map keyed by the exact selectable ID for that agent. Preserve spelling and case. Order carries no meaning.                         |
 | Model `canonical_model_id` and `source_url` | The referenced `text.catalog` ID in the same snapshot's `models.json` and first-party evidence for the selector on this surface.   |
-| `minimal_client_version`                    | Optional minimum Codex client version published for this exact selector. The selector's `source_url` covers the value.             |
+| `minimal_client_version`                    | Optional minimum client version published for this exact selector. The selector's `source_url` covers the value.                   |
 | `service_tiers`                             | Optional map with `fast`, `ultrafast`, or both. Each entry records the native `service_tier` value and a first-party `source_url`. |
 
 Agent cards contain only reviewed entries. An omitted selector or service tier is
@@ -164,8 +164,10 @@ Existing cards remain valid. Older closed schemas can reject new fields on agent
 and selectors. Use `agents.json` and `schemas/agents.schema.json` from the same
 snapshot and update strict decoders before reading populated records.
 
-Claude Code exposes Fast through `/fast` and the `fastMode` setting. Its card lists model
-selectors only. [Claude Code Fast mode](https://code.claude.com/docs/en/fast-mode#toggle-fast-mode)
+[Claude Code model configuration](https://code.claude.com/docs/en/model-config) specifies
+v2.1.354 or later for Opus 5.6 and Sonnet 5.6.
+Claude Code exposes Fast through `/fast` and the `fastMode` setting. Its card
+omits service tiers. [Claude Code Fast mode](https://code.claude.com/docs/en/fast-mode#toggle-fast-mode)
 
 Author one card per agent at `agents/<agent-id>.toml`. The filename supplies the agent ID.
 The card requires `label`, `source_url`, and `models`. For Claude Code, check its supported
