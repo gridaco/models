@@ -1,4 +1,4 @@
-# Exact model IDs are documented by the Claude Help Center and checked against
+# Check the Claude Help Center and tagged Claude Code releases against
 # the model lifecycle dates that apply to Claude Code with a Claude plan.
 # https://platform.claude.com/docs/en/about-claude/model-deprecations#model-status
 # https://code.claude.com/docs/en/changelog
@@ -33,6 +33,11 @@ source_url = "https://support.claude.com/en/articles/11940350-claude-code-model-
 canonical_model_id = "anthropic/claude-opus-5.5"
 source_url = "https://support.claude.com/en/articles/11940350-claude-code-model-configuration"
 
+[models."claude-opus-5-6"]
+canonical_model_id = "anthropic/claude-opus-5.6"
+source_url = "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+minimal_client_version = "2.1.354"
+
 [models."claude-sonnet-5"]
 canonical_model_id = "anthropic/claude-sonnet-5"
 source_url = "https://support.claude.com/en/articles/11940350-claude-code-model-configuration"
@@ -40,3 +45,8 @@ source_url = "https://support.claude.com/en/articles/11940350-claude-code-model-
 [models."claude-sonnet-5-5"]
 canonical_model_id = "anthropic/claude-sonnet-5.5"
 source_url = "https://support.claude.com/en/articles/11940350-claude-code-model-configuration"
+
+[models."claude-sonnet-5-6"]
+canonical_model_id = "anthropic/claude-sonnet-5.6"
+source_url = "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+minimal_client_version = "2.1.354"

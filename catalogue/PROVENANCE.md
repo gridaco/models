@@ -66,6 +66,38 @@ which is the release fact relevant to this route card.
 https://openai.com/products/release-notes/
 https://vercel.com/ai-gateway/models/gpt-6-astra
 
+## `anthropic/claude-opus-5.6` and `anthropic/claude-sonnet-5.6`
+
+Anthropic released [Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview)
+and [Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) on
+December 21, 2026. The model summaries list text and image inputs. The Messages
+API also accepts [PDFs on all active models](https://platform.claude.com/docs/en/build-with-claude/pdf-support)
+and supports [streaming](https://platform.claude.com/docs/en/build-with-claude/streaming).
+The [vision guide](https://platform.claude.com/docs/en/build-with-claude/vision)
+places both in the high-resolution group.
+
+The [standard rates](https://platform.claude.com/docs/en/about-claude/pricing)
+use five-minute writes for `cost.cache_write`. The Claude API binding also
+records one-hour writes. [Vercel's feed](https://ai-gateway.vercel.sh/v1/models)
+lists separate Batch IDs. The standard bindings exclude those rates.
+On OpenRouter, the [Opus endpoints](https://openrouter.ai/api/v1/models/anthropic/claude-opus-5.6/endpoints)
+and [Sonnet endpoints](https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.6/endpoints)
+confirm both cache durations. The default [model feed](https://openrouter.ai/api/v1/models)
+and those exact listings took precedence over the [all-modalities feed](https://openrouter.ai/api/v1/models?output_modalities=all),
+which initially omitted both models.
+
+The [Opus](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6)
+and [Sonnet](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6)
+migration notes confirm that the extended batch output beta no longer raises
+the 128K limit.
+
+[Claude Code v2.1.354](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)
+introduced `claude-opus-5-6` and `claude-sonnet-5-6`. [Model configuration](https://code.claude.com/docs/en/model-config)
+specifies that version or later. Enterprise access depends on administrator settings.
+[Fast mode](https://code.claude.com/docs/en/fast-mode#opus-5-6-and-fast-mode)
+can keep a Claude plan session on Opus 5.5. The release's Google Cloud Fast
+support does not establish a general Claude API Fast tier for Opus 5.6.
+
 ## `"anthropic/claude-opus-5.5": {`
 
 Anthropic API ID `claude-opus-5-5`; this is the Vercel AI Gateway ID, whose
