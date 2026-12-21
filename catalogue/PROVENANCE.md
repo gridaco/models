@@ -98,6 +98,16 @@ specifies that version or later. Enterprise access depends on administrator sett
 can keep a Claude plan session on Opus 5.5. The release's Google Cloud Fast
 support does not establish a general Claude API Fast tier for Opus 5.6.
 
+[Grida discovery](https://gateway.grida.ai/v1/models) lists both Standard models
+for Chat Completions and Responses with text and image input. Both accept
+`auto` and `none` for tool choice. Grida publishes rates in USD mills per token.
+The cards divide each rate by 1,000 to express USD per token. Per million
+input, cached input and output tokens, respectively,
+[Opus 5.6](https://gateway.grida.ai/v1/models/anthropic/claude-opus-5.6)
+costs $4, $0.20 and $20, and
+[Sonnet 5.6](https://gateway.grida.ai/v1/models/anthropic/claude-sonnet-5.6)
+costs $2, $0.10 and $10.
+
 ## `"anthropic/claude-opus-5.5": {`
 
 Anthropic API ID `claude-opus-5-5`; this is the Vercel AI Gateway ID, whose
