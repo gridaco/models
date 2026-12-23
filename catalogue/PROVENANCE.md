@@ -2401,6 +2401,13 @@ input tokens. The Fast offering records the rates for requests served Fast.
 [Fast discovery](https://gateway.grida.ai/v1/models/openai/gpt-6.3-astra-fast) ·
 [Grida Gateway reference](https://gateway.grida.ai/llms.txt#fast-mode).
 
+On December 23, 2026, Grida Gateway [Standard discovery](https://gateway.grida.ai/v1/models/openai/gpt-6.3-astra)
+listed audio input for [Responses](https://gateway.grida.ai/llms.txt#audio-questions-through-responses).
+The [audio request](https://gateway.grida.ai/schemas/text.json#/$defs/AstraAudioRequest)
+pairs one inline mono 16 kHz PCM16 WAV of up to 30 seconds with a text question.
+The answer is text. Audio counts once toward Standard input tokens.
+Chat Completions and [Fast](https://gateway.grida.ai/v1/models/openai/gpt-6.3-astra-fast) remain text-only.
+
 ## Google Lyria 4 (2026-12-16)
 
 [Google’s release notes](https://aistudio.google.com/docs/changelog#12-15-2026) establish general availability on

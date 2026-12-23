@@ -16230,6 +16230,22 @@
           "provider": "grida",
           "id": "openai/gpt-6.3-astra",
           "url": "https://gateway.grida.ai/v1/models",
+          "source_url": "https://gateway.grida.ai/v1/models",
+          "modalities": {
+            "input": [
+              "audio",
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "qualifications": [
+            {
+              "source_url": "https://gateway.grida.ai/llms.txt#audio-questions-through-responses",
+              "notes": "Only Standard Responses accepts one inline 16 kHz mono PCM16 WAV of up to 30 seconds with one text question. Chat Completions and Fast remain text-only."
+            }
+          ],
           "endpoints": [
             {
               "id": "openai/gpt-6.3-astra",
